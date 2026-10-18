@@ -9,7 +9,7 @@ export function IDConfigTable() {
   const configList = Object.values(configs);
 
   return (
-    <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
+    <div className="bg-white border border-border rounded-2xl overflow-hidden ">
       <div className="p-8 border-b border-divider bg-page-bg">
         <div className="flex items-center gap-3">
           <Settings2 className="w-5 h-5 text-accent" />

@@ -145,7 +145,7 @@ const ForgotPasswordContent = () => {
   };
 
   return (
-    <div className="bg-surface-white border border-border rounded-2xl shadow-sm p-10 w-full max-w-[440px] relative overflow-hidden">
+    <div className="bg-surface-white border border-border rounded-2xl  p-10 w-full max-w-[440px] relative overflow-hidden">
       {/* Error Alert Box */}
       <AnimatePresence>
         {errorMessage && (
@@ -403,7 +403,7 @@ export const ForgotPasswordCard = () => {
   return (
     <Suspense
       fallback={
-        <div className="bg-surface-white border border-border rounded-2xl shadow-sm p-10 w-full max-w-[440px] flex items-center justify-center min-h-[300px]">
+        <div className="bg-surface-white border border-border rounded-2xl  p-10 w-full max-w-[440px] flex items-center justify-center min-h-[300px]">
           <Loader2 className="w-8 h-8 text-accent animate-spin" />
         </div>
       }

@@ -37,7 +37,7 @@ export function ConvertToClientModal({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-lg bg-bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+          className="relative w-full max-w-lg bg-bg-surface border border-border rounded-2xl overflow-hidden -[0_20px_50px_rgba(0,0,0,0.5)]"
         >
           {/* Header */}
           <div className="p-6 border-b border-border flex items-center justify-between bg-bg-card">
@@ -107,7 +107,7 @@ export function ConvertToClientModal({
             </button>
             <button
               onClick={() => onConfirm({ id: generatedId })}
-              className="flex-1 px-6 py-4 rounded-xl bg-accent text-[#050505] font-bold text-[13px] shadow-[0_0_20px_rgba(0,229,255,0.3)] hover:shadow-[0_0_30px_rgba(0,229,255,0.5)] transition-all"
+              className="flex-1 px-6 py-4 rounded-xl bg-accent text-[#050505] font-bold text-[13px] -[0_0_20px_rgba(0,229,255,0.3)] hover:-[0_0_30px_rgba(0,229,255,0.5)] transition-all"
             >
               Confirm Conversion
             </button>

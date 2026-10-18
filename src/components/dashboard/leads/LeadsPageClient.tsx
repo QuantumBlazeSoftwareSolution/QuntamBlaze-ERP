@@ -54,7 +54,7 @@ export default function LeadsPageClient({ initialLeads }: LeadsPageClientProps) 
             Track and nurture potential business opportunities.
           </p>
         </div>
-        <button className="flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white font-bold rounded-xl hover:bg-accent/90 transition-all shadow-sm shadow-accent/20 shrink-0">
+        <button className="flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white font-bold rounded-xl hover:bg-accent/90 transition-all  -accent/20 shrink-0">
           <Plus className="w-5 h-5" />
           Create New Lead
         </button>
@@ -68,7 +68,7 @@ export default function LeadsPageClient({ initialLeads }: LeadsPageClientProps) 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="bg-white border border-border rounded-2xl p-6 shadow-sm flex items-center gap-5"
+            className="bg-white border border-border rounded-2xl p-6  flex items-center gap-5"
           >
             <div
               className={cn(
@@ -89,7 +89,7 @@ export default function LeadsPageClient({ initialLeads }: LeadsPageClientProps) 
       </div>
 
       {/* Table Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 border border-border rounded-2xl shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 border border-border rounded-2xl ">
         <div className="flex items-center gap-2 flex-1 max-w-md bg-page-bg border border-divider rounded-xl px-4 py-2">
           <Search className="w-4 h-4 text-text-muted" />
           <input
@@ -108,7 +108,7 @@ export default function LeadsPageClient({ initialLeads }: LeadsPageClientProps) 
                 className={cn(
                   "px-4 py-1.5 text-[11px] font-bold rounded-md transition-all uppercase tracking-wider",
                   statusFilter === tab
-                    ? "bg-white text-accent shadow-sm border border-divider"
+                    ? "bg-white text-accent  border border-divider"
                     : "text-text-secondary hover:text-text-primary"
                 )}
               >

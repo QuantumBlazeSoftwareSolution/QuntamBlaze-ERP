@@ -274,6 +274,11 @@ export async function getTemplateCategoriesAction(): Promise<{
         }
       );
 
+      // Sort subcategories alphabetically A-Z by name
+      subCategoriesWithStats.sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      );
+
       return {
         ...cat,
         subCategoryCount: catSubCategories.length,
@@ -282,6 +287,11 @@ export async function getTemplateCategoriesAction(): Promise<{
         isPermanent: isPermanentCat,
       };
     });
+
+    // Sort main categories alphabetically A-Z by name
+    categoriesWithStats.sort((a, b) =>
+      a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+    );
 
     return { success: true, categories: categoriesWithStats };
   } catch (error: any) {

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function TeamMembersTable({ members }: { members: TeamMember[] }) {
   return (
-    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden shadow-xl mb-12">
+    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden  mb-12">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
@@ -94,7 +94,7 @@ export function TeamMembersTable({ members }: { members: TeamMember[] }) {
                       className={cn(
                         "w-1.5 h-1.5 rounded-full",
                         member.status === "Active"
-                          ? "bg-accent shadow-[0_0_8px_rgba(0,229,255,0.5)]"
+                          ? "bg-accent -[0_0_8px_rgba(0,229,255,0.5)]"
                           : "bg-text-muted"
                       )}
                     />

@@ -67,7 +67,7 @@ export function AssetsTab({ employee }: AssetsTabProps) {
             </div>
             <h3 className="text-[#0F172A] font-bold">Physical Assets Inventory</h3>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-widest shadow-lg shadow-[#0F172A]/10 hover:scale-[1.02] transition-all">
+          <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-widest  -[#0F172A]/10 hover:scale-[1.02] transition-all">
             + Assign Asset
           </button>
         </div>
@@ -78,7 +78,7 @@ export function AssetsTab({ employee }: AssetsTabProps) {
             return (
               <div
                 key={asset.id}
-                className="bg-white border border-[#F1F5F9] rounded-2xl p-6 hover:shadow-md transition-all group"
+                className="bg-white border border-[#F1F5F9] rounded-2xl p-6  transition-all group"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-[#F1F5F9] flex items-center justify-center text-[#94A3B8] group-hover:bg-blue-50 group-hover:text-blue-500 transition-all">
@@ -122,7 +122,7 @@ export function AssetsTab({ employee }: AssetsTabProps) {
           <h3 className="text-[#0F172A] font-bold">Digital Licenses & SaaS Access</h3>
         </div>
 
-        <div className="bg-white border border-[#F1F5F9] rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-white border border-[#F1F5F9] rounded-2xl overflow-hidden ">
           <table className="w-full text-left">
             <thead>
               <tr className="bg-[#F8FAFC] border-b border-[#F1F5F9] text-[10px] text-[#94A3B8] font-black uppercase tracking-widest">

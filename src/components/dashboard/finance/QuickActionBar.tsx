@@ -37,7 +37,7 @@ export function QuickActionBar() {
             transition={{ delay: 0.1 + index * 0.1 }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className={`flex flex-col items-start p-6 bg-white border border-border rounded-xl shadow-sm transition-all text-left group ${action.color}`}
+            className={`flex flex-col items-start p-6 bg-white border border-border rounded-xl  transition-all text-left group ${action.color}`}
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-lg bg-page-bg border border-border flex items-center justify-center group-hover:bg-accent/10 transition-all">

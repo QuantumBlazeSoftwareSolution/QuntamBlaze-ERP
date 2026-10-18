@@ -21,7 +21,7 @@ const KPIS = [
 
 export function KpiMetricTracker() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">
@@ -47,7 +47,7 @@ export function KpiMetricTracker() {
               <div className="flex items-center gap-3">
                 <div
                   className={cn(
-                    "w-8 h-8 rounded-lg flex items-center justify-center shadow-sm",
+                    "w-8 h-8 rounded-lg flex items-center justify-center ",
                     kpi.status === "high"
                       ? "bg-emerald-500/20 text-emerald-400"
                       : kpi.status === "risk"
@@ -100,7 +100,7 @@ export function KpiMetricTracker() {
         ))}
       </div>
 
-      <button className="w-full mt-10 py-3 rounded-2xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+      <button className="w-full mt-10 py-3 rounded-2xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all  -blue-600/20 flex items-center justify-center gap-2">
         Full Appraisal Report
         <ArrowRight className="w-3.5 h-3.5" />
       </button>

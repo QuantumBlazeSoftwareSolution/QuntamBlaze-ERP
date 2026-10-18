@@ -97,7 +97,7 @@ export const CommandMenu = ({ onClose }: CommandMenuProps) => {
       initial={{ opacity: 0, scale: 0.98, y: -10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.98, y: -10 }}
-      className="w-full max-w-[650px] overflow-hidden rounded-2xl bg-white border border-border shadow-[0_32px_64px_-12px_rgba(0,0,0,0.14)] z-[200]"
+      className="w-full max-w-[650px] overflow-hidden rounded-2xl bg-white border border-border -[0_32px_64px_-12px_rgba(0,0,0,0.14)] z-[200]"
       onClick={(e) => e.stopPropagation()}
     >
       <Command label="Global Search" className="flex flex-col w-full h-full bg-transparent">

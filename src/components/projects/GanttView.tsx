@@ -90,7 +90,7 @@ export function GanttView() {
   };
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden flex flex-col h-[600px] shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden flex flex-col h-[600px] ">
       {/* Gantt Header / Controls */}
       <div className="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-white z-20">
         <div className="flex items-center gap-4">
@@ -107,7 +107,7 @@ export function GanttView() {
                 className={cn(
                   "px-3 py-1 rounded-md text-[10px] font-black uppercase tracking-widest transition-all",
                   viewMode === mode
-                    ? "bg-white text-[#10B981] shadow-sm"
+                    ? "bg-white text-[#10B981] "
                     : "text-[#94A3B8] hover:text-[#475569]"
                 )}
               >
@@ -134,7 +134,7 @@ export function GanttView() {
         {/* Left: Task List */}
         <div
           ref={taskListRef}
-          className="w-[320px] border-r border-[#E2E8F0] bg-white overflow-hidden flex flex-col z-10 shadow-[4px_0_12px_rgba(0,0,0,0.02)]"
+          className="w-[320px] border-r border-[#E2E8F0] bg-white overflow-hidden flex flex-col z-10 -[4px_0_12px_rgba(0,0,0,0.02)]"
         >
           <div className="h-12 border-b border-[#E2E8F0] bg-[#F8FAFC] flex items-center px-4 shrink-0">
             <span className="text-[10px] font-black text-[#94A3B8] uppercase tracking-widest">
@@ -214,7 +214,7 @@ export function GanttView() {
                 className="absolute top-0 bottom-0 w-px bg-[#10B981] z-10 pointer-events-none"
                 style={{ left: getPositionFromDate(today, startDate, dayWidth) }}
               >
-                <div className="absolute -top-1 -left-1.5 px-1.5 py-0.5 bg-[#10B981] text-white text-[8px] font-black uppercase rounded shadow-sm">
+                <div className="absolute -top-1 -left-1.5 px-1.5 py-0.5 bg-[#10B981] text-white text-[8px] font-black uppercase rounded ">
                   Today
                 </div>
               </div>
@@ -239,15 +239,15 @@ export function GanttView() {
                       transition={{ delay: idx * 0.1, duration: 0.5, ease: "easeOut" }}
                       style={{ left, width, originX: 0 }}
                       className={cn(
-                        "absolute h-7 rounded-lg shadow-sm border border-black/5 flex items-center px-3 group cursor-pointer transition-all hover:brightness-110 hover:shadow-md z-10",
+                        "absolute h-7 rounded-lg  border border-black/5 flex items-center px-3 group cursor-pointer transition-all hover:brightness-110  z-10",
                         STATUS_COLORS[task.status]
                       )}
                     >
-                      <span className="text-[10px] font-bold text-white truncate drop-shadow-sm">
+                      <span className="text-[10px] font-bold text-white truncate drop-">
                         {task.name}
                       </span>
                       {task.assignee && (
-                        <div className="absolute -right-1 -top-1 w-5 h-5 rounded-full border-2 border-white bg-white shadow-sm flex items-center justify-center overflow-hidden scale-0 group-hover:scale-100 transition-transform">
+                        <div className="absolute -right-1 -top-1 w-5 h-5 rounded-full border-2 border-white bg-white  flex items-center justify-center overflow-hidden scale-0 group-hover:scale-100 transition-transform">
                           <div
                             className={cn(
                               "w-full h-full flex items-center justify-center text-white text-[7px] font-black",

@@ -89,7 +89,7 @@ export function HRCalendar() {
   const prevMonth = () => setCurrentMonth(subMonths(currentMonth, 1));
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-sm flex flex-col h-full">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden  flex flex-col h-full">
       {/* Calendar Header */}
       <div className="p-6 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
         <div className="flex items-center gap-4">
@@ -120,7 +120,7 @@ export function HRCalendar() {
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-xl border border-[#E2E8F0]">
-            <button className="px-4 py-1.5 text-xs font-bold rounded-lg bg-white text-[#10B981] shadow-sm">
+            <button className="px-4 py-1.5 text-xs font-bold rounded-lg bg-white text-[#10B981] ">
               Month
             </button>
             <button className="px-4 py-1.5 text-xs font-bold rounded-lg text-[#64748B] hover:text-[#475569]">

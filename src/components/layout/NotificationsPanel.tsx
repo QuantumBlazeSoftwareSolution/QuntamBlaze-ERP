@@ -49,7 +49,7 @@ export function NotificationsPanel() {
             animate={{ x: 0 }}
             exit={{ x: 420 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 bottom-0 z-[70] w-[400px] bg-white border-l border-divider shadow-2xl flex flex-col"
+            className="fixed top-0 right-0 bottom-0 z-[70] w-[400px] bg-white border-l border-divider  flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-divider bg-page-bg shrink-0">

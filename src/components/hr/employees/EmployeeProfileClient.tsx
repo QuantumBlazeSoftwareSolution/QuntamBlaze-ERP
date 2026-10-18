@@ -70,7 +70,7 @@ export function EmployeeProfileClient({ employee, departments }: EmployeeProfile
 
         {/* Tab Navigation */}
         <div className="flex items-center gap-2 mt-8 mb-8 overflow-x-auto pb-2 scrollbar-hide">
-          <div className="flex items-center gap-1 bg-white p-1.5 rounded-2xl border border-[#E2E8F0] shadow-sm">
+          <div className="flex items-center gap-1 bg-white p-1.5 rounded-2xl border border-[#E2E8F0] ">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -82,7 +82,7 @@ export function EmployeeProfileClient({ employee, departments }: EmployeeProfile
                   className={cn(
                     "flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap",
                     isActive
-                      ? "bg-[#0F172A] text-white shadow-lg shadow-[#0F172A]/20"
+                      ? "bg-[#0F172A] text-white  -[#0F172A]/20"
                       : "text-[#64748B] hover:bg-[#F8FAFC]"
                   )}
                 >

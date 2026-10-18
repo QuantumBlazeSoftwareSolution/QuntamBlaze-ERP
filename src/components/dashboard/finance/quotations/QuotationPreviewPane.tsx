@@ -17,7 +17,7 @@ export function QuotationPreviewPane({ data }: { data: QuotationFormData }) {
     <div className="flex-1 bg-[#0F0F0F] p-12 overflow-y-auto flex justify-center">
       <motion.div
         layout
-        className="w-full max-w-[800px] bg-white rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-12 text-[#1A1A1A] min-h-[1000px] flex flex-col"
+        className="w-full max-w-[800px] bg-white rounded-sm -[0_20px_50px_rgba(0,0,0,0.5)] p-12 text-[#1A1A1A] min-h-[1000px] flex flex-col"
       >
         {/* Header */}
         <div className="flex justify-between items-start mb-16">

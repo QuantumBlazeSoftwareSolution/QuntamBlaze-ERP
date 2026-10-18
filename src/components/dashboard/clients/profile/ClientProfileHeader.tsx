@@ -23,7 +23,7 @@ export function ClientProfileHeader({ client }: ClientProfileHeaderProps) {
         <div className="flex flex-col md:flex-row items-center gap-8">
           {/* Logo / Avatar */}
           <div
-            className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl font-black text-[#050505] shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-white/10"
+            className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl font-black text-[#050505] -[0_10px_30px_rgba(0,0,0,0.3)] border border-white/10"
             style={{ backgroundColor: getColorFromString(client.name) }}
           >
             {getInitials(client.name)}
@@ -47,7 +47,7 @@ export function ClientProfileHeader({ client }: ClientProfileHeaderProps) {
                   className={cn(
                     "inline-block w-1.5 h-1.5 rounded-full mr-1.5",
                     client.status === "Active"
-                      ? "bg-success shadow-[0_0_8px_rgba(0,200,150,0.5)]"
+                      ? "bg-success -[0_0_8px_rgba(0,200,150,0.5)]"
                       : "bg-text-muted"
                   )}
                 />

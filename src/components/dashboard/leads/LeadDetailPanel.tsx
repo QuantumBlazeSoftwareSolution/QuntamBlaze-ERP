@@ -66,7 +66,7 @@ export function LeadDetailPanel({ lead, onConvert }: LeadDetailPanelProps) {
               </button>
               <button
                 onClick={onConvert}
-                className="px-6 py-3 rounded-lg bg-accent text-[#050505] font-bold text-[13px] shadow-[0_0_20px_rgba(0,229,255,0.2)] hover:shadow-[0_0_30px_rgba(0,229,255,0.4)] transition-all flex items-center gap-2"
+                className="px-6 py-3 rounded-lg bg-accent text-[#050505] font-bold text-[13px] -[0_0_20px_rgba(0,229,255,0.2)] hover:-[0_0_30px_rgba(0,229,255,0.4)] transition-all flex items-center gap-2"
               >
                 Convert to Client
               </button>

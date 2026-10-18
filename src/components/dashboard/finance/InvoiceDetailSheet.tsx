@@ -53,7 +53,7 @@ export const InvoiceDetailSheet = ({ invoice, onClose }: InvoiceDetailSheetProps
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 220 }}
-            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-[520px] bg-white flex flex-col border-l border-divider shadow-2xl"
+            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-[520px] bg-white flex flex-col border-l border-divider "
           >
             {/* Header */}
             <div
@@ -297,7 +297,7 @@ export const InvoiceDetailSheet = ({ invoice, onClose }: InvoiceDetailSheetProps
             {/* Footer Actions */}
             <div className="p-6 border-t border-divider bg-page-bg shrink-0 space-y-3">
               {invoice.status !== "Paid" && (
-                <button className="w-full flex items-center justify-center gap-2 py-3 bg-accent text-white font-bold text-sm rounded-xl hover:bg-accent/90 transition-all shadow-sm shadow-accent/20">
+                <button className="w-full flex items-center justify-center gap-2 py-3 bg-accent text-white font-bold text-sm rounded-xl hover:bg-accent/90 transition-all  -accent/20">
                   <CheckCircle className="w-4 h-4" />
                   Mark as Paid
                 </button>

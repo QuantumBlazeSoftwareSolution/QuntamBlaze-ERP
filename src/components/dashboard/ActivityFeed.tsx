@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 export const ActivityFeed = ({ activities }: { activities: ActivityItem[] }) => {
   return (
-    <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
+    <div className="bg-white border border-border rounded-xl  overflow-hidden">
       <div className="px-5 py-4 border-b border-divider bg-page-bg">
         <h3 className="text-text-primary font-bold text-sm uppercase tracking-wider">
           Recent Activity

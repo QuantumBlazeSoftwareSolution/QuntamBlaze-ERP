@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function ShiftRuleConfig() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Shift & Overtime Rules</h3>
@@ -14,7 +14,7 @@ export function ShiftRuleConfig() {
             Global Configuration for Workforce Logs
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-600/20 hover:scale-[1.02] transition-all">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest  -blue-600/20 hover:scale-[1.02] transition-all">
           <Save className="w-3.5 h-3.5" />
           Save Changes
         </button>
@@ -81,7 +81,7 @@ export function ShiftRuleConfig() {
           </section>
 
           <div className="p-5 rounded-2xl bg-amber-50 border border-amber-100 flex gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-amber-600 shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-amber-600 shrink-0 ">
               <Bell className="w-5 h-5" />
             </div>
             <div>

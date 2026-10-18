@@ -13,7 +13,7 @@ export const ProjectStatusDonut = ({ data }: { data: StatusDistribution[] }) => 
   const total = data.reduce((acc, item) => acc + item.value, 0);
 
   return (
-    <div className="bg-white border border-border rounded-xl p-5 shadow-sm flex flex-col">
+    <div className="bg-white border border-border rounded-xl p-5  flex flex-col">
       <h3 className="text-text-primary font-bold text-xs uppercase tracking-wider mb-4">
         Project Status
       </h3>

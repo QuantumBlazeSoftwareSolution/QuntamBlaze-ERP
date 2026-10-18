@@ -174,7 +174,7 @@ export function AddEmployeeDrawer({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: "100%", opacity: 0.5 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-[101] flex flex-col border-l border-slate-200"
+            className="fixed top-0 right-0 h-full w-full max-w-md bg-white  z-[101] flex flex-col border-l border-slate-200"
           >
             {/* Header */}
             <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
@@ -423,7 +423,7 @@ export function AddEmployeeDrawer({
                     "flex-1 py-3 bg-emerald-500 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all",
                     loading
                       ? "opacity-70 cursor-not-allowed"
-                      : "hover:bg-emerald-600 hover:scale-[1.02] shadow-lg shadow-emerald-500/25"
+                      : "hover:bg-emerald-600 hover:scale-[1.02]  -emerald-500/25"
                   )}
                 >
                   {loading ? (

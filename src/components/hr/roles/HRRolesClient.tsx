@@ -189,13 +189,13 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
   // Predefined gorgeous gradient patterns for card badges based on index or code
   const getBadgeGradient = (code: string) => {
     const c = code.toUpperCase();
-    if (c === "PM") return "from-violet-500 to-indigo-600 shadow-indigo-100";
-    if (c === "SE") return "from-emerald-400 to-teal-600 shadow-teal-100";
-    if (c === "QA") return "from-pink-500 to-rose-600 shadow-rose-100";
-    if (c === "DESIGNER" || c === "DESIGN") return "from-cyan-400 to-blue-600 shadow-blue-100";
-    if (c === "DEVOPS") return "from-amber-400 to-orange-600 shadow-orange-100";
-    if (c === "HR") return "from-fuchsia-500 to-purple-700 shadow-fuchsia-100";
-    return "from-slate-500 to-slate-700 shadow-slate-100";
+    if (c === "PM") return "from-violet-500 to-indigo-600 -indigo-100";
+    if (c === "SE") return "from-emerald-400 to-teal-600 -teal-100";
+    if (c === "QA") return "from-pink-500 to-rose-600 -rose-100";
+    if (c === "DESIGNER" || c === "DESIGN") return "from-cyan-400 to-blue-600 -blue-100";
+    if (c === "DEVOPS") return "from-amber-400 to-orange-600 -orange-100";
+    if (c === "HR") return "from-fuchsia-500 to-purple-700 -fuchsia-100";
+    return "from-slate-500 to-slate-700 -slate-100";
   };
 
   return (
@@ -208,7 +208,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
           <div>
             <div className="flex items-center gap-3 mb-1">
               <h1 className="text-[#0F172A] text-2xl font-bold">Roles Management</h1>
-              <div className="bg-[#10B981]/10 text-[#10B981] text-[10px] font-bold px-2.5 py-1 rounded-lg border border-[#10B981]/20 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+              <div className="bg-[#10B981]/10 text-[#10B981] text-[10px] font-bold px-2.5 py-1 rounded-lg border border-[#10B981]/20 uppercase tracking-wider flex items-center gap-1.5 ">
                 <BookmarkCheck className="w-3.5 h-3.5" />
                 {totalRoles} Active Functional Roles
               </div>
@@ -221,7 +221,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
 
           <button
             onClick={openAddDrawer}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
             <Plus className="w-4.5 h-4.5" />
             <span>Define New Role</span>
@@ -230,7 +230,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
 
         {/* Dynamic Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div className="bg-white p-5 rounded-2xl border border-slate-100  flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
               <Briefcase className="w-6 h-6" />
             </div>
@@ -242,7 +242,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div className="bg-white p-5 rounded-2xl border border-slate-100  flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
               <Users className="w-6 h-6" />
             </div>
@@ -256,7 +256,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+          <div className="bg-white p-5 rounded-2xl border border-slate-100  flex items-center gap-4">
             <div
               className={cn(
                 "w-12 h-12 rounded-xl flex items-center justify-center shrink-0",
@@ -278,7 +278,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
         </div>
 
         {/* Search Bar Filter */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm mb-6 flex items-center gap-3">
+        <div className="bg-white p-4 rounded-2xl border border-slate-100  mb-6 flex items-center gap-3">
           <Search className="w-5 h-5 text-slate-400 shrink-0" />
           <input
             type="text"
@@ -308,7 +308,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
               <motion.div
                 key={role.id}
                 layoutId={`role-card-${role.id}`}
-                className="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md hover:border-slate-200 transition-all overflow-hidden flex flex-col group h-full"
+                className="bg-white rounded-3xl border border-slate-100   hover:border-slate-200 transition-all overflow-hidden flex flex-col group h-full"
               >
                 {/* Accent line */}
                 <div className="h-1 bg-gradient-to-r from-slate-100 to-slate-200 group-hover:from-[#10B981] group-hover:to-emerald-400 transition-all duration-300" />
@@ -320,14 +320,14 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
                       <div className="flex items-center gap-2">
                         <span
                           className={cn(
-                            "px-3 py-1 rounded-xl text-white text-xs font-extrabold tracking-wider bg-gradient-to-br shadow-md shrink-0 uppercase",
+                            "px-3 py-1 rounded-xl text-white text-xs font-extrabold tracking-wider bg-gradient-to-br  shrink-0 uppercase",
                             getBadgeGradient(role.code)
                           )}
                         >
                           {role.code}
                         </span>
                         {role.baseRole && role.baseRole !== "None" && (
-                          <span className="text-[10px] font-bold bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm">
+                          <span className="text-[10px] font-bold bg-[#10B981]/10 text-[#10B981] border border-[#10B981]/20 px-2 py-0.5 rounded-lg flex items-center gap-1 ">
                             ⚡ {role.baseRole}
                           </span>
                         )}
@@ -378,7 +378,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
                         <div
                           key={emp.id}
                           className={cn(
-                            "w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-bold text-xs bg-slate-100 text-slate-600 overflow-hidden shadow-sm shrink-0",
+                            "w-8 h-8 rounded-full border-2 border-white flex items-center justify-center font-bold text-xs bg-slate-100 text-slate-600 overflow-hidden  shrink-0",
                             idx > 0 && "-ml-2.5"
                           )}
                           title={emp.name}
@@ -400,7 +400,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
                         </div>
                       ))}
                       {extraCount > 0 && (
-                        <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-800 text-white flex items-center justify-center font-extrabold text-[10px] -ml-2.5 shadow-sm shrink-0">
+                        <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-800 text-white flex items-center justify-center font-extrabold text-[10px] -ml-2.5  shrink-0">
                           +{extraCount}
                         </div>
                       )}
@@ -448,7 +448,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "100%", opacity: 0.5 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-[101] flex flex-col border-l border-slate-200"
+              className="fixed top-0 right-0 h-full w-full max-w-md bg-white  z-[101] flex flex-col border-l border-slate-200"
             >
               {/* Drawer Header */}
               <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
@@ -617,7 +617,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
                       "flex-1 py-3 bg-emerald-500 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer",
                       isPending
                         ? "opacity-75 cursor-not-allowed"
-                        : "hover:bg-emerald-600 hover:scale-[1.02] shadow-lg shadow-emerald-500/20"
+                        : "hover:bg-emerald-600 hover:scale-[1.02]  -emerald-500/20"
                     )}
                   >
                     {isPending ? (
@@ -655,7 +655,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: "spring", damping: 30, stiffness: 350 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 z-[111]"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-3xl p-6  border border-slate-100 z-[111]"
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center shrink-0">
@@ -699,7 +699,7 @@ export function HRRolesClient({ roles, employees }: HRRolesClientProps) {
                   onClick={handleDeleteConfirm}
                   disabled={isPending}
                   className={cn(
-                    "px-5 py-2 text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-xl transition-all flex items-center gap-1.5 shadow-md shadow-rose-500/20 cursor-pointer",
+                    "px-5 py-2 text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-xl transition-all flex items-center gap-1.5  -rose-500/20 cursor-pointer",
                     isPending && "opacity-75 cursor-not-allowed"
                   )}
                 >

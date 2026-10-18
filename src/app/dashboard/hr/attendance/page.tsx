@@ -30,7 +30,7 @@ export default function AttendanceDashboardPage() {
 
       <div className="p-8 max-w-[1600px] mx-auto w-full flex-1">
         {/* Sub-Tabs for Attendance/Shifts */}
-        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 shadow-sm">
+        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 ">
           <TabButton
             active={activeTab === "overview"}
             onClick={() => setActiveTab("overview")}
@@ -68,11 +68,11 @@ export default function AttendanceDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] transition-all bg-white shadow-sm">
+            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] transition-all bg-white ">
               <Download className="w-4 h-4 text-[#94A3B8]" />
               <span>Download Logs</span>
             </button>
-            <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-bold shadow-lg shadow-[#0F172A]/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+            <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-bold  -[#0F172A]/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
               <CalendarIcon className="w-4 h-4" />
               <span>Manage Shifts</span>
             </button>
@@ -168,7 +168,7 @@ function TabButton({
       className={cn(
         "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
         active
-          ? "bg-[#0F172A] text-white shadow-lg shadow-[#0F172A]/20"
+          ? "bg-[#0F172A] text-white  -[#0F172A]/20"
           : "text-[#64748B] hover:text-[#0F172A]"
       )}
     >

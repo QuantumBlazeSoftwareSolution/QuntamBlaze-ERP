@@ -30,7 +30,7 @@ const CustomTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const d = payload[0].payload as TopClientEntry;
     return (
-      <div className="bg-white border border-border rounded-xl p-4 shadow-lg">
+      <div className="bg-white border border-border rounded-xl p-4 ">
         <p className="text-[12px] font-bold text-text-primary mb-1">{d.name}</p>
         <p className="text-[10px] font-mono text-text-muted mb-2">{d.clientId}</p>
         <p className="text-[13px] font-bold font-mono text-accent">{formatM(d.revenue)}</p>
@@ -42,7 +42,7 @@ const CustomTooltip = ({ active, payload }: any) => {
 
 export function TopClientsBar({ data }: TopClientsBarProps) {
   return (
-    <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+    <div className="bg-white border border-border rounded-2xl p-6 ">
       <div className="mb-6">
         <h3 className="text-sm font-bold text-text-primary">Top Clients by Revenue</h3>
         <p className="text-[12px] text-text-muted mt-0.5">

@@ -100,7 +100,7 @@ export function ProjectFinancialsTab() {
 
       {/* Burn Rate Chart & Budget Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+        <div className="lg:col-span-2 bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
           <div className="flex items-center justify-between mb-8">
             <div>
               <h3 className="text-lg font-black text-[#0F172A] tracking-tight uppercase">
@@ -139,7 +139,7 @@ export function ProjectFinancialsTab() {
                 initial={{ width: 0 }}
                 animate={{ width: `${percentage}%` }}
                 transition={{ duration: 1, ease: "easeOut" }}
-                className="absolute h-full bg-[#10B981] rounded-full shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                className="absolute h-full bg-[#10B981] rounded-full -[0_0_20px_rgba(16,185,129,0.3)]"
               />
             </div>
 
@@ -163,7 +163,7 @@ export function ProjectFinancialsTab() {
           </div>
         </div>
 
-        <div className="bg-[#111827] rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl">
+        <div className="bg-[#111827] rounded-3xl p-8 text-white relative overflow-hidden ">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#10B981]/10 rounded-full -mr-16 -mt-16 blur-3xl" />
           <div className="relative z-10">
             <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#94A3B8] mb-6">
@@ -200,7 +200,7 @@ export function ProjectFinancialsTab() {
       </div>
 
       {/* Ledger Table */}
-      <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden ">
         <div className="px-8 py-6 border-b border-[#F1F5F9] flex items-center justify-between">
           <h3 className="text-sm font-black text-[#0F172A] uppercase tracking-widest">
             Transaction Ledger
@@ -301,11 +301,11 @@ function FinanceCard({
   color: string;
 }) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm group hover:border-[#10B981]/20 transition-all">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6  group hover:border-[#10B981]/20 transition-all">
       <div className="flex items-center justify-between mb-4">
         <div
           className={cn(
-            "w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-lg",
+            "w-12 h-12 rounded-2xl flex items-center justify-center text-white ",
             color
           )}
         >

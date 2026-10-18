@@ -124,7 +124,7 @@ export function EmployeeCreationSelectorModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ type: "spring", damping: 25, stiffness: 350 }}
-            className="fixed inset-0 m-auto h-fit w-full max-w-lg bg-white rounded-2xl shadow-2xl z-[101] flex flex-col border border-slate-100 overflow-hidden"
+            className="fixed inset-0 m-auto h-fit w-full max-w-lg bg-white rounded-2xl  z-[101] flex flex-col border border-slate-100 overflow-hidden"
           >
             {/* Screen 1: Selection Dashboard */}
             {screen === "selection" && (
@@ -266,7 +266,7 @@ export function EmployeeCreationSelectorModal({
                         <button
                           key={candidate.id}
                           onClick={() => handleCandidateClick(candidate)}
-                          className="w-full text-left p-4 bg-white border border-slate-200 hover:border-emerald-500 rounded-xl transition-all flex items-start gap-3.5 group shadow-sm hover:shadow-md cursor-pointer"
+                          className="w-full text-left p-4 bg-white border border-slate-200 hover:border-emerald-500 rounded-xl transition-all flex items-start gap-3.5 group   cursor-pointer"
                         >
                           {/* Avatar */}
                           <div className="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-700 text-sm font-black flex items-center justify-center shrink-0">

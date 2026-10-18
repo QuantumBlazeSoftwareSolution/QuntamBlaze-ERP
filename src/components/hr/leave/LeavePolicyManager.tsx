@@ -52,7 +52,7 @@ const MOCK_POLICIES = [
 
 export function LeavePolicyManager() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Leave Policy Engine</h3>
@@ -69,7 +69,7 @@ export function LeavePolicyManager() {
               className="pl-10 pr-4 py-2 rounded-xl border border-[#F1F5F9] bg-[#F8FAFC] text-xs font-bold w-64 focus:outline-none focus:ring-2 focus:ring-blue-500/10 transition-all"
             />
           </div>
-          <button className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-lg shadow-[#0F172A]/20">
+          <button className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all  -[#0F172A]/20">
             <Plus className="w-4 h-4" />
             New Policy
           </button>
@@ -81,7 +81,7 @@ export function LeavePolicyManager() {
           {MOCK_POLICIES.map((policy) => (
             <div
               key={policy.id}
-              className="p-6 rounded-3xl border border-[#F1F5F9] bg-[#F8FAFC] hover:border-blue-200 hover:shadow-md transition-all group cursor-pointer"
+              className="p-6 rounded-3xl border border-[#F1F5F9] bg-[#F8FAFC] hover:border-blue-200  transition-all group cursor-pointer"
             >
               <div className="flex items-start justify-between mb-6">
                 <div>
@@ -130,7 +130,7 @@ export function LeavePolicyManager() {
       </div>
 
       <div className="mt-10 p-6 rounded-3xl bg-blue-50 border border-blue-100 flex items-center gap-6">
-        <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-blue-600 shadow-sm shrink-0">
+        <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-blue-600  shrink-0">
           <Clock className="w-6 h-6" />
         </div>
         <div className="flex-1">

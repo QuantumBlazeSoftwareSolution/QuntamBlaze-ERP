@@ -89,7 +89,7 @@ export default function RecruitmentPage() {
             </button>
             <button
               onClick={() => setIsNewJobModalOpen(true)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>New Job Opening</span>
@@ -99,13 +99,13 @@ export default function RecruitmentPage() {
 
         {/* Toolbar Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-2 bg-white p-1 rounded-xl border border-[#E2E8F0] shadow-sm w-fit">
+          <div className="flex items-center gap-2 bg-white p-1 rounded-xl border border-[#E2E8F0]  w-fit">
             <button
               onClick={() => setView("pipeline")}
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer",
                 view === "pipeline"
-                  ? "bg-[#10B981] text-white shadow-md shadow-[#10B981]/20"
+                  ? "bg-[#10B981] text-white  -[#10B981]/20"
                   : "text-[#64748B] hover:bg-[#F8FAFC]"
               )}
             >
@@ -117,7 +117,7 @@ export default function RecruitmentPage() {
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all cursor-pointer",
                 view === "table"
-                  ? "bg-[#10B981] text-white shadow-md shadow-[#10B981]/20"
+                  ? "bg-[#10B981] text-white  -[#10B981]/20"
                   : "text-[#64748B] hover:bg-[#F8FAFC]"
               )}
             >
@@ -145,7 +145,7 @@ export default function RecruitmentPage() {
 
         {/* Content Section */}
         {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center min-h-[400px] bg-white/50 border border-[#E2E8F0] rounded-2xl shadow-sm">
+          <div className="flex-1 flex flex-col items-center justify-center min-h-[400px] bg-white/50 border border-[#E2E8F0] rounded-2xl ">
             <RefreshCw className="w-10 h-10 text-[#10B981] animate-spin mb-4" />
             <p className="text-sm font-bold text-[#64748B] uppercase tracking-wider animate-pulse">
               Loading Live Recruitment Dashboard...

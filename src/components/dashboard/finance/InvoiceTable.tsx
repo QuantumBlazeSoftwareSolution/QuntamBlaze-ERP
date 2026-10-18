@@ -138,7 +138,7 @@ export function InvoiceTable({ data }: { data: Invoice[] }) {
 
   return (
     <>
-      <div className="w-full bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
+      <div className="w-full bg-white border border-border rounded-2xl overflow-hidden ">
         <div className="p-6 border-b border-divider flex items-center justify-between bg-page-bg">
           <h2 className="text-[14px] font-bold text-text-primary tracking-tight">Invoice Ledger</h2>
           <div className="flex items-center gap-4">

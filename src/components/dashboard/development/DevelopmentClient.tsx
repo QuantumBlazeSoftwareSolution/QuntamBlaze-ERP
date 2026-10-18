@@ -589,7 +589,7 @@ export function DevelopmentClient({
 
   if (!isConfigured) {
     return (
-      <div className="bg-white border border-border rounded-2xl p-12 text-center max-w-2xl mx-auto space-y-6 shadow-md backdrop-blur-md bg-white/70">
+      <div className="bg-white border border-border rounded-2xl p-12 text-center max-w-2xl mx-auto space-y-6  backdrop-blur-md bg-white/70">
         <div className="mx-auto w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-800 border border-border">
           <GitBranch className="w-8 h-8" />
         </div>
@@ -619,7 +619,7 @@ export function DevelopmentClient({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             className={cn(
-              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border shadow-sm leading-relaxed",
+              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border  leading-relaxed",
               notification.type === "success"
                 ? "bg-emerald-50 border-emerald-100 text-emerald-600"
                 : "bg-danger/10 border-danger/25 text-danger"
@@ -646,13 +646,13 @@ export function DevelopmentClient({
         {/* Left 2 Cols: Repository Management Hub */}
         <div className="lg:col-span-2 space-y-6">
           {/* Main Action Tabs */}
-          <div className="bg-white border border-border rounded-2xl p-4 flex gap-2 shadow-sm">
+          <div className="bg-white border border-border rounded-2xl p-4 flex gap-2 ">
             <button
               onClick={() => setActiveTab("repos")}
               className={cn(
                 "flex-1 py-3 px-4 rounded-xl text-[12px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                 activeTab === "repos"
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-950/20"
+                  ? "bg-slate-900 text-white  -slate-950/20"
                   : "bg-page-bg text-text-secondary hover:text-text-primary"
               )}
             >
@@ -664,7 +664,7 @@ export function DevelopmentClient({
               className={cn(
                 "flex-1 py-3 px-4 rounded-xl text-[12px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                 activeTab === "issues"
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-950/20"
+                  ? "bg-slate-900 text-white  -slate-950/20"
                   : "bg-page-bg text-text-secondary hover:text-text-primary"
               )}
             >
@@ -676,7 +676,7 @@ export function DevelopmentClient({
               className={cn(
                 "flex-1 py-3 px-4 rounded-xl text-[12px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                 activeTab === "prs"
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-950/20"
+                  ? "bg-slate-900 text-white  -slate-950/20"
                   : "bg-page-bg text-text-secondary hover:text-text-primary"
               )}
             >
@@ -688,7 +688,7 @@ export function DevelopmentClient({
               className={cn(
                 "flex-1 py-3 px-4 rounded-xl text-[12px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2",
                 activeTab === "org"
-                  ? "bg-slate-900 text-white shadow-md shadow-slate-950/20"
+                  ? "bg-slate-900 text-white  -slate-950/20"
                   : "bg-page-bg text-text-secondary hover:text-text-primary"
               )}
             >
@@ -708,7 +708,7 @@ export function DevelopmentClient({
               >
                 {/* Repo Provisioner */}
                 {data.unlinkedProjects.length > 0 && (
-                  <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4">
+                  <div className="bg-white border border-border rounded-2xl p-6  space-y-4">
                     <h3 className="text-lg font-bold text-text-primary flex items-center gap-2">
                       <Plus className="w-5 h-5 text-accent animate-pulse" />
                       Provision Project Repository
@@ -773,7 +773,7 @@ export function DevelopmentClient({
                         <button
                           type="submit"
                           disabled={isCreatingRepo || !selectedProjectId}
-                          className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest shadow-lg shadow-slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
+                          className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
                         >
                           {isCreatingRepo ? (
                             <>
@@ -791,7 +791,7 @@ export function DevelopmentClient({
                 )}
 
                 {/* Linked Repos Catalog */}
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-6">
+                <div className="bg-white border border-border rounded-2xl p-6  space-y-6">
                   <div className="flex items-center justify-between pb-4 border-b border-divider">
                     <h3 className="text-lg font-bold text-text-primary flex items-center gap-2">
                       <BookOpen className="w-5 h-5 text-accent" />
@@ -820,7 +820,7 @@ export function DevelopmentClient({
                           className={cn(
                             "p-5 rounded-2xl border transition-all cursor-pointer space-y-4",
                             selectedRepoId === repo.projectId
-                              ? "bg-slate-50 border-accent shadow-sm"
+                              ? "bg-slate-50 border-accent "
                               : "bg-white border-border hover:border-accent/40"
                           )}
                           onClick={() => setSelectedRepoId(repo.projectId)}
@@ -1034,7 +1034,7 @@ export function DevelopmentClient({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-6"
+                className="bg-white border border-border rounded-2xl p-6  space-y-6"
               >
                 <div>
                   <h3 className="text-lg font-bold text-text-primary flex items-center gap-2">
@@ -1128,7 +1128,7 @@ export function DevelopmentClient({
                     <button
                       type="submit"
                       disabled={isCreatingIssue || !issueRepoId || !issueTitle.trim()}
-                      className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest shadow-lg shadow-slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isCreatingIssue ? (
                         <>
@@ -1154,7 +1154,7 @@ export function DevelopmentClient({
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
                 {/* PR Creator */}
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4">
+                <div className="bg-white border border-border rounded-2xl p-6  space-y-4">
                   <div>
                     <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
                       <GitPullRequest className="w-5 h-5 text-accent" />
@@ -1298,7 +1298,7 @@ export function DevelopmentClient({
                     <button
                       type="submit"
                       disabled={isCreatingPr || !prRepoId || !prTitle.trim() || !prHead.trim()}
-                      className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest shadow-lg shadow-slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isCreatingPr ? "Opening PR..." : "Open Pull Request"}
                     </button>
@@ -1306,7 +1306,7 @@ export function DevelopmentClient({
                 </div>
 
                 {/* PR Merger */}
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-white border border-border rounded-2xl p-6  space-y-4 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div>
                       <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
@@ -1356,7 +1356,7 @@ export function DevelopmentClient({
                       <button
                         type="submit"
                         disabled={isMergingPr || !mergeRepoId || !mergePrNumber}
-                        className="w-full flex items-center justify-center gap-2 h-11 bg-emerald-600 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest shadow-lg shadow-emerald-600/20 hover:scale-[1.01] hover:bg-emerald-700 transition-all disabled:opacity-50 cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 h-11 bg-emerald-600 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest  -emerald-600/20 hover:scale-[1.01] hover:bg-emerald-700 transition-all disabled:opacity-50 cursor-pointer"
                       >
                         {isMergingPr ? "Merging..." : "Merge Pull Request"}
                       </button>
@@ -1383,7 +1383,7 @@ export function DevelopmentClient({
                 className="grid grid-cols-1 md:grid-cols-2 gap-6"
               >
                 {/* Organization Members List */}
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4">
+                <div className="bg-white border border-border rounded-2xl p-6  space-y-4">
                   <div>
                     <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
                       <Users className="w-5 h-5 text-accent" />
@@ -1442,7 +1442,7 @@ export function DevelopmentClient({
                 </div>
 
                 {/* Organization Member Invites */}
-                <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+                <div className="bg-white border border-border rounded-2xl p-6  space-y-4 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div>
                       <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
@@ -1473,7 +1473,7 @@ export function DevelopmentClient({
                       <button
                         type="submit"
                         disabled={isInvitingOrg || !inviteEmail.trim()}
-                        className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest shadow-lg shadow-slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer border-0"
+                        className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer border-0"
                       >
                         {isInvitingOrg ? (
                           <>
@@ -1503,7 +1503,7 @@ export function DevelopmentClient({
         {/* Right Column: Profile OAuth and Task Branching */}
         <div className="space-y-6">
           {/* Personal Developer Profile OAuth Link Card */}
-          <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-border rounded-2xl p-6  space-y-4">
             <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
               <GitBranch className="w-5 h-5 text-accent animate-pulse" />
               Personal Developer Link
@@ -1542,7 +1542,7 @@ export function DevelopmentClient({
                 </div>
                 <button
                   onClick={handleOAuthConnect}
-                  className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest shadow-md shadow-slate-950/20 hover:scale-[1.01] transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all cursor-pointer"
                 >
                   Pair GitHub Profile
                 </button>
@@ -1551,7 +1551,7 @@ export function DevelopmentClient({
           </div>
 
           {/* Task Branching Center */}
-          <div className="bg-white border border-border rounded-2xl p-6 shadow-sm space-y-4">
+          <div className="bg-white border border-border rounded-2xl p-6  space-y-4">
             <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
               <GitBranch className="w-5 h-5 text-accent" />
               One-Click Branching Center

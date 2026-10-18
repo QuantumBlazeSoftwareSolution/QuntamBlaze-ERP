@@ -48,7 +48,7 @@ const MOCK_STRUCTURES = [
 
 export function SalaryStructureManager() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm flex flex-col h-full">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  flex flex-col h-full">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Salary Structure Config</h3>
@@ -65,7 +65,7 @@ export function SalaryStructureManager() {
               className="pl-10 pr-4 py-2 rounded-xl border border-[#F1F5F9] bg-[#F8FAFC] text-xs font-bold w-64 focus:outline-none focus:ring-2 focus:ring-blue-500/10 transition-all"
             />
           </div>
-          <button className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-lg shadow-[#0F172A]/20">
+          <button className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all  -[#0F172A]/20">
             <Plus className="w-4 h-4" />
             New Structure
           </button>
@@ -77,7 +77,7 @@ export function SalaryStructureManager() {
           {MOCK_STRUCTURES.map((structure) => (
             <div
               key={structure.id}
-              className="p-6 rounded-3xl border border-[#F1F5F9] bg-[#F8FAFC] hover:border-blue-200 hover:shadow-md transition-all group cursor-pointer"
+              className="p-6 rounded-3xl border border-[#F1F5F9] bg-[#F8FAFC] hover:border-blue-200  transition-all group cursor-pointer"
             >
               <div className="flex items-start justify-between mb-6">
                 <div>
@@ -87,7 +87,7 @@ export function SalaryStructureManager() {
                     {structure.grade}
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-2xl bg-white border border-[#F1F5F9] flex items-center justify-center text-blue-600 shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-white border border-[#F1F5F9] flex items-center justify-center text-blue-600 ">
                   <Briefcase className="w-5 h-5" />
                 </div>
               </div>

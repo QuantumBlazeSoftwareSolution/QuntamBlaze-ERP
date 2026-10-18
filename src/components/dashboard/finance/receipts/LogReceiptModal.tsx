@@ -41,7 +41,7 @@ export function LogReceiptModal({ isOpen, onClose, onLog }: LogReceiptModalProps
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-lg bg-bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
+          className="relative w-full max-w-lg bg-bg-card border border-border rounded-2xl  overflow-hidden"
         >
           {/* Header */}
           <div className="p-6 border-b border-border flex items-center justify-between bg-bg-surface/50">
@@ -143,7 +143,7 @@ export function LogReceiptModal({ isOpen, onClose, onLog }: LogReceiptModalProps
 
             <button
               type="submit"
-              className="w-full py-4 bg-accent text-[#050505] font-bold rounded-xl shadow-[0_0_20px_rgba(0,229,255,0.2)] hover:shadow-[0_0_30px_rgba(0,229,255,0.4)] transition-all flex items-center justify-center gap-2"
+              className="w-full py-4 bg-accent text-[#050505] font-bold rounded-xl -[0_0_20px_rgba(0,229,255,0.2)] hover:-[0_0_30px_rgba(0,229,255,0.4)] transition-all flex items-center justify-center gap-2"
             >
               <Receipt className="w-4 h-4" />
               Log Receipt

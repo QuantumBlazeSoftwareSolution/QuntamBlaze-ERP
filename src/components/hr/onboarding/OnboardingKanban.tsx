@@ -72,7 +72,7 @@ export function OnboardingKanban() {
               {stageHires.map((hire) => (
                 <div
                   key={hire.id}
-                  className="bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-sm hover:shadow-md transition-all group"
+                  className="bg-white border border-[#E2E8F0] rounded-xl p-4   transition-all group"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <IDChip id={hire.id} size="xs" />

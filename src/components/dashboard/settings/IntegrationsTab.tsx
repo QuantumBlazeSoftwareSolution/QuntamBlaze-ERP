@@ -863,7 +863,7 @@ export function IntegrationsTab() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             className={cn(
-              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border shadow-sm",
+              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border ",
               urlNotification.type === "success"
                 ? "bg-emerald-50 border-emerald-100 text-emerald-600"
                 : "bg-danger/10 border-danger/20 text-danger"
@@ -887,7 +887,7 @@ export function IntegrationsTab() {
           <motion.div
             key={integration.id}
             whileHover={{ y: -4 }}
-            className="bg-white border border-border rounded-2xl p-6 flex flex-col justify-between group hover:border-accent/30 transition-all shadow-sm hover:shadow-md"
+            className="bg-white border border-border rounded-2xl p-6 flex flex-col justify-between group hover:border-accent/30 transition-all  "
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -982,7 +982,7 @@ export function IntegrationsTab() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 z-[1000] w-full max-w-lg bg-white border-l border-border shadow-2xl p-8 flex flex-col justify-between overflow-y-auto"
+              className="fixed inset-y-0 right-0 z-[1000] w-full max-w-lg bg-white border-l border-border  p-8 flex flex-col justify-between overflow-y-auto"
             >
               {/* Header */}
               <div className="space-y-6">
@@ -1089,7 +1089,7 @@ export function IntegrationsTab() {
                       /* 1-Click Connection Mode */
                       <div className="space-y-6">
                         <div className="p-6 bg-slate-50 border border-border rounded-2xl text-center space-y-4">
-                          <div className="w-14 h-14 rounded-2xl bg-white border border-border shadow-sm flex items-center justify-center mx-auto text-blue-500">
+                          <div className="w-14 h-14 rounded-2xl bg-white border border-border  flex items-center justify-center mx-auto text-blue-500">
                             <HardDrive className="w-7 h-7" />
                           </div>
                           <div className="space-y-1">
@@ -1106,7 +1106,7 @@ export function IntegrationsTab() {
                         <button
                           type="button"
                           onClick={handleConnectAccount}
-                          className="w-full flex items-center justify-center gap-3 h-13 bg-white hover:bg-slate-50 text-slate-700 font-bold border border-slate-200 rounded-xl text-[13px] shadow-sm hover:shadow transition-all cursor-pointer"
+                          className="w-full flex items-center justify-center gap-3 h-13 bg-white hover:bg-slate-50 text-slate-700 font-bold border border-slate-200 rounded-xl text-[13px]  hover: transition-all cursor-pointer"
                         >
                           <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                             <path
@@ -1392,7 +1392,7 @@ export function IntegrationsTab() {
                     <button
                       type="submit"
                       disabled={isSavingPusherConfig}
-                      className="w-full flex items-center justify-center gap-2 h-12 bg-accent text-white font-bold rounded-xl text-[12px] uppercase tracking-widest shadow-lg shadow-accent/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 h-12 bg-accent text-white font-bold rounded-xl text-[12px] uppercase tracking-widest  -accent/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isSavingPusherConfig ? (
                         <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1538,7 +1538,7 @@ export function IntegrationsTab() {
                     <button
                       type="submit"
                       disabled={isSavingGithubConfig}
-                      className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest shadow-lg shadow-slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 h-12 bg-slate-900 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest  -slate-950/20 hover:scale-[1.01] transition-all disabled:opacity-50 cursor-pointer"
                     >
                       {isSavingGithubConfig ? (
                         <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1714,7 +1714,7 @@ export function IntegrationsTab() {
                         <button
                           type="submit"
                           disabled={isSavingGeminiConfig || !geminiApiKeyInput}
-                          className="flex-1 flex items-center justify-center gap-2 h-12 bg-teal-600 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest shadow-lg shadow-teal-600/20 hover:bg-teal-700 transition-all disabled:opacity-50 cursor-pointer"
+                          className="flex-1 flex items-center justify-center gap-2 h-12 bg-teal-600 text-white font-bold rounded-xl text-[11px] uppercase tracking-widest  -teal-600/20 hover:bg-teal-700 transition-all disabled:opacity-50 cursor-pointer"
                         >
                           {isSavingGeminiConfig ? (
                             <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1862,7 +1862,7 @@ export function IntegrationsTab() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="relative max-w-2xl w-full bg-white border border-border rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden z-[2001]"
+              className="relative max-w-2xl w-full bg-white border border-border rounded-3xl  flex flex-col max-h-[85vh] overflow-hidden z-[2001]"
             >
               {/* Header */}
               <div className="p-6 md:p-8 border-b border-divider flex items-center justify-between bg-slate-50/50">
@@ -2026,7 +2026,7 @@ export function IntegrationsTab() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="relative max-w-2xl w-full bg-white border border-border rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden z-[2001]"
+              className="relative max-w-2xl w-full bg-white border border-border rounded-3xl  flex flex-col max-h-[85vh] overflow-hidden z-[2001]"
             >
               {/* Header */}
               <div className="p-6 md:p-8 border-b border-divider flex items-center justify-between bg-slate-50/50">

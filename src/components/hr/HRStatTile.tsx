@@ -39,7 +39,7 @@ export function HRStatTile({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06 }}
-      className="bg-white border border-[#E2E8F0] rounded-xl p-5 hover:shadow-md transition-shadow"
+      className="bg-white border border-[#E2E8F0] rounded-xl p-5  transition-"
     >
       <div
         className={cn(

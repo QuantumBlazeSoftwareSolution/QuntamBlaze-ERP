@@ -47,7 +47,7 @@ export default function PayrollManagementPage() {
               <History className="w-4 h-4 text-[#94A3B8]" />
               Past Runs
             </button>
-            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-600/20 hover:scale-[1.02] transition-all">
+            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold  -blue-600/20 hover:scale-[1.02] transition-all">
               <Calculator className="w-4 h-4" />
               Run Payroll (JUN)
             </button>
@@ -55,7 +55,7 @@ export default function PayrollManagementPage() {
         </div>
 
         {/* Workspace Navigation */}
-        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 shadow-sm">
+        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 ">
           <TabButton
             active={activeTab === "structures"}
             onClick={() => setActiveTab("structures")}
@@ -94,7 +94,7 @@ export default function PayrollManagementPage() {
 
             {(activeTab === "structures" || activeTab === "statutory") && (
               <>
-                <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+                <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
                   <h4 className="text-sm font-black text-[#0F172A] uppercase tracking-widest mb-8 flex items-center justify-between">
                     Payroll Health
                     <TrendingUp className="w-4 h-4 text-[#10B981]" />
@@ -106,7 +106,7 @@ export default function PayrollManagementPage() {
                   </div>
                 </div>
 
-                <div className="bg-[#0F172A] rounded-3xl p-8 text-white relative overflow-hidden group cursor-pointer hover:scale-[1.02] transition-all shadow-xl">
+                <div className="bg-[#0F172A] rounded-3xl p-8 text-white relative overflow-hidden group cursor-pointer hover:scale-[1.02] transition-all ">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-bl-full group-hover:scale-110 transition-transform" />
                   <h4 className="text-base font-black mb-2 flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-[#10B981]" />
@@ -145,7 +145,7 @@ function TabButton({
       className={cn(
         "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
         active
-          ? "bg-[#0F172A] text-white shadow-lg shadow-[#0F172A]/20"
+          ? "bg-[#0F172A] text-white  -[#0F172A]/20"
           : "text-[#64748B] hover:text-[#0F172A]"
       )}
     >

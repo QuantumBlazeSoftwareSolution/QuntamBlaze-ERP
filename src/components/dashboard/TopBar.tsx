@@ -73,7 +73,7 @@ export const TopBar = ({ title }: { title: string }) => {
   const initials = getInitials(displayName);
 
   return (
-    <header className="h-16 border-b border-divider bg-white px-8 flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+    <header className="h-16 border-b border-divider bg-white px-8 flex items-center justify-between sticky top-0 z-30 -[0_1px_2px_rgba(0,0,0,0.02)]">
       <h1 className="text-text-primary text-xl font-bold font-outfit">{title}</h1>
 
       <div className="flex items-center gap-6">
@@ -134,7 +134,7 @@ export const TopBar = ({ title }: { title: string }) => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute right-0 mt-3 w-64 bg-white/95 backdrop-blur-md border border-border/80 rounded-xl shadow-xl py-2 z-50 origin-top-right overflow-hidden"
+                  className="absolute right-0 mt-3 w-64 bg-white/95 backdrop-blur-md border border-border/80 rounded-xl  py-2 z-50 origin-top-right overflow-hidden"
                 >
                   {/* Dropdown Header */}
                   <div className="px-4 py-3 border-b border-divider bg-page-bg/30">

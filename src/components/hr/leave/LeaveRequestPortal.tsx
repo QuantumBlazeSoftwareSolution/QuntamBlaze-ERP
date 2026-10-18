@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function LeaveRequestPortal() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Apply for Leave</h3>
@@ -82,7 +82,7 @@ export function LeaveRequestPortal() {
         </div>
       </div>
 
-      <button className="w-full mt-10 py-4 rounded-2xl bg-blue-600 text-white text-[11px] font-black uppercase tracking-widest shadow-lg shadow-blue-600/20 hover:scale-[1.01] transition-all flex items-center justify-center gap-2">
+      <button className="w-full mt-10 py-4 rounded-2xl bg-blue-600 text-white text-[11px] font-black uppercase tracking-widest  -blue-600/20 hover:scale-[1.01] transition-all flex items-center justify-center gap-2">
         <Send className="w-4 h-4" />
         Submit Request
       </button>

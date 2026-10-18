@@ -165,7 +165,7 @@ function ToastCard({ toast, onClose }: { toast: ActiveToast; onClose: () => void
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-      className="w-full pointer-events-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-4 rounded-2xl flex gap-3.5 relative overflow-hidden"
+      className="w-full pointer-events-auto bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 -[0_12px_32px_rgba(0,0,0,0.12)] p-4 rounded-2xl flex gap-3.5 relative overflow-hidden"
     >
       {/* Dynamic side accent */}
       <div className={cn("w-1 rounded-full shrink-0", color.replace("text-", "bg-"))} />
@@ -173,7 +173,7 @@ function ToastCard({ toast, onClose }: { toast: ActiveToast; onClose: () => void
       {/* Icon frame */}
       <div
         className={cn(
-          "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm",
+          "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ",
           bg
         )}
       >

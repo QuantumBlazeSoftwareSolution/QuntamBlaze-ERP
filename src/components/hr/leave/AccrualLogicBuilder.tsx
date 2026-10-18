@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export function AccrualLogicBuilder() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">
@@ -63,7 +63,7 @@ export function AccrualLogicBuilder() {
               </div>
             </div>
             <div className="w-10 h-5 bg-[#10B981] rounded-full relative">
-              <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full shadow-sm" />
+              <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full " />
             </div>
           </div>
 
@@ -92,7 +92,7 @@ export function AccrualLogicBuilder() {
         </div>
       </div>
 
-      <button className="w-full mt-10 py-3 rounded-2xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 transition-all shadow-lg shadow-blue-600/20">
+      <button className="w-full mt-10 py-3 rounded-2xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest hover:bg-blue-500 transition-all  -blue-600/20">
         Deploy Logic Sequence
       </button>
     </div>

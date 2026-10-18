@@ -289,7 +289,7 @@ export function ProjectDocumentsTab({ project }: ProjectDocumentsTabProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             className={cn(
-              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border shadow-sm",
+              "flex items-center gap-3 px-6 py-4 rounded-xl text-[13px] font-bold border ",
               notification.type === "success"
                 ? "bg-emerald-50 border-emerald-100 text-emerald-600"
                 : "bg-danger/10 border-danger/20 text-danger"
@@ -331,7 +331,7 @@ export function ProjectDocumentsTab({ project }: ProjectDocumentsTabProps) {
         <motion.div
           initial={{ opacity: 0, y: -5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white border border-amber-200 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
+          className="bg-white border border-amber-200 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 "
         >
           <div className="flex items-start gap-4">
             <div className="p-3 bg-amber-50 rounded-xl text-amber-500 border border-amber-100 flex-shrink-0">
@@ -383,7 +383,7 @@ export function ProjectDocumentsTab({ project }: ProjectDocumentsTabProps) {
           <button
             onClick={handleUploadClick}
             disabled={uploading}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#10B981] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-[#10B981] text-white rounded-xl text-xs font-black uppercase tracking-widest  -[#10B981]/20 hover:scale-[1.02] active:scale-95 disabled:opacity-50 transition-all cursor-pointer"
           >
             {uploading ? (
               <>
@@ -437,7 +437,7 @@ export function ProjectDocumentsTab({ project }: ProjectDocumentsTabProps) {
       </div>
 
       {/* Documents List */}
-      <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-sm relative min-h-[250px]">
+      <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden  relative min-h-[250px]">
         {loading ? (
           <div className="absolute inset-0 bg-white/70 backdrop-blur-sm flex flex-col items-center justify-center gap-3 z-10">
             <Loader2 className="w-8 h-8 animate-spin text-[#10B981]" />
@@ -555,7 +555,7 @@ function DocStatCard({
   isActive?: boolean;
 }) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm relative overflow-hidden">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6  relative overflow-hidden">
       <p className="text-[10px] font-black text-[#94A3B8] uppercase tracking-[0.2em] mb-1">
         {label}
       </p>

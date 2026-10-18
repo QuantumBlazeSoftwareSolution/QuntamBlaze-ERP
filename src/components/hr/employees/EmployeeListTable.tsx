@@ -20,7 +20,7 @@ interface EmployeeListTableProps {
 
 export function EmployeeListTable({ employees }: EmployeeListTableProps) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden ">
       <div className="overflow-x-auto">
         <table className="w-full text-left">
           <thead>
@@ -38,7 +38,7 @@ export function EmployeeListTable({ employees }: EmployeeListTableProps) {
               <tr key={employee.id} className="hover:bg-[#FBFCFD] transition-colors group">
                 <td className="px-6 py-5">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm shrink-0">
+                    <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#E2E8F0]  shrink-0">
                       {employee.avatar ? (
                         <img
                           src={employee.avatar}

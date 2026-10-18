@@ -105,19 +105,19 @@ export function ProjectActivityTab() {
             {/* Icon Bubble */}
             <div
               className={cn(
-                "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-4 border-white shadow-sm",
-                activity.type === "task" && "bg-blue-500 text-white shadow-blue-500/20",
-                activity.type === "document" && "bg-emerald-500 text-white shadow-emerald-500/20",
-                activity.type === "financial" && "bg-amber-500 text-white shadow-amber-500/20",
-                activity.type === "system" && "bg-slate-900 text-white shadow-slate-900/20",
-                activity.type === "communication" && "bg-violet-500 text-white shadow-violet-500/20"
+                "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-4 border-white ",
+                activity.type === "task" && "bg-blue-500 text-white -blue-500/20",
+                activity.type === "document" && "bg-emerald-500 text-white -emerald-500/20",
+                activity.type === "financial" && "bg-amber-500 text-white -amber-500/20",
+                activity.type === "system" && "bg-slate-900 text-white -slate-900/20",
+                activity.type === "communication" && "bg-violet-500 text-white -violet-500/20"
               )}
             >
               <ActivityIcon type={activity.type} />
             </div>
 
             {/* Content Card */}
-            <div className="flex-1 bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex-1 bg-white border border-[#E2E8F0] rounded-2xl p-6   transition-">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <div

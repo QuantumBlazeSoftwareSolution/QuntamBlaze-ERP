@@ -490,7 +490,7 @@ export function ChatWorkspaceClient({
   return (
     <div
       className={cn(
-        "flex bg-[#F8FAFC] border border-border rounded-3xl overflow-hidden shadow-sm",
+        "flex bg-[#F8FAFC] border border-border rounded-3xl overflow-hidden ",
         hideSidebar ? "h-[650px]" : "h-full"
       )}
     >
@@ -569,11 +569,11 @@ export function ChatWorkspaceClient({
         {selectedProject ? (
           <>
             {/* Chat Room Header */}
-            <div className="px-8 py-5 border-b border-border bg-white flex items-center justify-between z-10 shadow-sm shadow-slate-100/50">
+            <div className="px-8 py-5 border-b border-border bg-white flex items-center justify-between z-10  -slate-100/50">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setSelectedProjectId("")}
-                  className="p-2 text-text-secondary hover:text-accent transition-all rounded-xl hover:bg-slate-100 flex items-center justify-center shrink-0 border border-slate-200 bg-slate-50/50 cursor-pointer shadow-sm active:scale-95 duration-200"
+                  className="p-2 text-text-secondary hover:text-accent transition-all rounded-xl hover:bg-slate-100 flex items-center justify-center shrink-0 border border-slate-200 bg-slate-50/50 cursor-pointer  active:scale-95 duration-200"
                   title="Back to Channels"
                 >
                   <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
@@ -678,7 +678,7 @@ export function ChatWorkspaceClient({
                       >
                         {/* Avatar */}
                         <div
-                          className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white text-[12px] font-black border border-white/10 shadow-sm"
+                          className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-white text-[12px] font-black border border-white/10 "
                           style={{ backgroundColor: msg.roleColor || "#10B981" }}
                         >
                           {nameInitials}
@@ -735,7 +735,7 @@ export function ChatWorkspaceClient({
                           {/* Chat Bubble */}
                           <div
                             className={cn(
-                              "px-5 py-3.5 rounded-2xl text-[13px] leading-relaxed shadow-sm",
+                              "px-5 py-3.5 rounded-2xl text-[13px] leading-relaxed ",
                               isSelf
                                 ? "bg-accent text-white rounded-tr-none"
                                 : "bg-white text-text-secondary border border-border rounded-tl-none"
@@ -763,7 +763,7 @@ export function ChatWorkspaceClient({
                                       target="_blank"
                                       rel="noreferrer"
                                       className={cn(
-                                        "flex items-center justify-between gap-4 p-3 rounded-2xl border transition-all text-left group w-full max-w-[320px] shadow-sm",
+                                        "flex items-center justify-between gap-4 p-3 rounded-2xl border transition-all text-left group w-full max-w-[320px] ",
                                         isSelf
                                           ? "bg-white/10 border-white/15 text-white hover:bg-white/20 hover:border-white/25"
                                           : "bg-slate-50 border-slate-200/60 text-text-primary hover:bg-slate-100 hover:border-slate-300"
@@ -772,7 +772,7 @@ export function ChatWorkspaceClient({
                                       <div className="flex items-center gap-3 truncate min-w-0">
                                         <div
                                           className={cn(
-                                            "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-colors",
+                                            "w-10 h-10 rounded-xl flex items-center justify-center shrink-0  transition-colors",
                                             isSelf
                                               ? "bg-white/10 group-hover:bg-white/15"
                                               : "bg-emerald-500/10 group-hover:bg-emerald-500/15"
@@ -824,7 +824,7 @@ export function ChatWorkspaceClient({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="p-4 bg-emerald-50/40 border border-emerald-500/10 backdrop-blur-md rounded-2xl flex flex-col gap-3 shadow-sm max-w-md"
+                    className="p-4 bg-emerald-50/40 border border-emerald-500/10 backdrop-blur-md rounded-2xl flex flex-col gap-3  max-w-md"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 truncate">
@@ -934,7 +934,7 @@ export function ChatWorkspaceClient({
                 <button
                   type="submit"
                   disabled={uploadingFile || (!inputValue.trim() && attachmentsQueue.length === 0)}
-                  className="h-12 px-6 bg-accent text-white font-bold rounded-xl text-[12px] uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01] shadow-lg shadow-accent/15 transition-all disabled:opacity-40 shrink-0 cursor-pointer"
+                  className="h-12 px-6 bg-accent text-white font-bold rounded-xl text-[12px] uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01]  -accent/15 transition-all disabled:opacity-40 shrink-0 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send</span>

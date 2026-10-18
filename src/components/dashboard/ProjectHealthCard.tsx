@@ -12,7 +12,7 @@ export const ProjectHealthCard = ({ project }: { project: ProjectHealth }) => {
 
   return (
     <Link href={`/dashboard/projects/${project.id}`} className="block">
-      <div className="bg-white border border-border rounded-xl p-5 shadow-sm hover:shadow-md hover:border-accent/30 transition-all cursor-pointer group">
+      <div className="bg-white border border-border rounded-xl p-5   hover:border-accent/30 transition-all cursor-pointer group">
         <div className="flex justify-between items-start mb-4">
           <IDChip id={project.id} size="xs" />
           <span

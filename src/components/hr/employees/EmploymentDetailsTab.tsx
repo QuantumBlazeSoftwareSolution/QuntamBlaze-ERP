@@ -141,7 +141,7 @@ export function EmploymentDetailsTab({ employee }: EmploymentDetailsTabProps) {
 
 function MetricCard({ label, value, subtext, icon: Icon, color, bg }: any) {
   return (
-    <div className="bg-white border border-[#F1F5F9] rounded-2xl p-5 shadow-sm">
+    <div className="bg-white border border-[#F1F5F9] rounded-2xl p-5 ">
       <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center mb-4", bg, color)}>
         <Icon className="w-5 h-5" />
       </div>

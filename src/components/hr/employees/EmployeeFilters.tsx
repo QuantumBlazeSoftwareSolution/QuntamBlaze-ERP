@@ -49,13 +49,13 @@ export function EmployeeFilters({
               placeholder="Search by name, EMP-ID, or role..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all shadow-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all "
             />
           </div>
           <button
             onClick={() => setIsPanelOpen(!isPanelOpen)}
             className={cn(
-              "flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all shadow-sm cursor-pointer",
+              "flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-bold transition-all  cursor-pointer",
               isPanelOpen
                 ? "border-[#10B981] bg-[#10B981]/5 text-[#10B981]"
                 : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F8FAFC]"
@@ -72,7 +72,7 @@ export function EmployeeFilters({
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-xl border border-[#E2E8F0] shadow-sm">
+          <div className="flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-xl border border-[#E2E8F0] ">
             <ViewButton
               active={view === "grid"}
               onClick={() => setView("grid")}
@@ -99,7 +99,7 @@ export function EmployeeFilters({
             onClick={onExportCsv}
             disabled={isExportingCsv}
             className={cn(
-              "flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold transition-all shadow-lg shadow-[#0F172A]/20 cursor-pointer",
+              "flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold transition-all  -[#0F172A]/20 cursor-pointer",
               isExportingCsv
                 ? "opacity-70 cursor-not-allowed"
                 : "hover:scale-[1.02] active:scale-[0.98]"
@@ -121,7 +121,7 @@ export function EmployeeFilters({
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="mt-4 p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div className="mt-4 p-5 bg-white border border-[#E2E8F0] rounded-2xl  grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
               {/* Department Filter */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
@@ -203,7 +203,7 @@ function ViewButton({ active, onClick, icon: Icon, label }: any) {
       onClick={onClick}
       className={cn(
         "flex items-center gap-2 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer",
-        active ? "bg-white text-[#10B981] shadow-sm" : "text-[#94A3B8] hover:text-[#475569]"
+        active ? "bg-white text-[#10B981] " : "text-[#94A3B8] hover:text-[#475569]"
       )}
     >
       <Icon className="w-4 h-4" />

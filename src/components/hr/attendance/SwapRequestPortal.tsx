@@ -26,7 +26,7 @@ const MOCK_SWAPS = [
 
 export function SwapRequestPortal() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6  h-full flex flex-col">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Shift Swap Portal</h3>
@@ -91,7 +91,7 @@ export function SwapRequestPortal() {
             </div>
 
             <div className="flex items-center gap-2">
-              <button className="flex-1 py-2 rounded-xl bg-[#10B981] text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-[#10B981]/10 hover:scale-[1.02] transition-all">
+              <button className="flex-1 py-2 rounded-xl bg-[#10B981] text-white text-[10px] font-black uppercase tracking-widest  -[#10B981]/10 hover:scale-[1.02] transition-all">
                 Approve Swap
               </button>
               <button className="flex-1 py-2 rounded-xl bg-white border border-red-100 text-red-500 text-[10px] font-black uppercase tracking-widest hover:bg-red-50 transition-all">

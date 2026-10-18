@@ -30,7 +30,7 @@ const SHIFTS = {
 
 export function ShiftRotationMatrix() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden shadow-sm flex flex-col h-full">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl overflow-hidden  flex flex-col h-full">
       <div className="p-6 border-b border-[#F1F5F9] flex items-center justify-between bg-[#FBFCFD]">
         <div className="flex items-center gap-4">
           <h3 className="text-[#0F172A] font-bold">Shift Rotation Matrix</h3>

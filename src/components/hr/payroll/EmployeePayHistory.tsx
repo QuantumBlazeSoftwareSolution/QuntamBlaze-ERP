@@ -51,7 +51,7 @@ const MOCK_HISTORY = [
 
 export function EmployeePayHistory() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Historical Compensation</h3>
@@ -82,7 +82,7 @@ export function EmployeePayHistory() {
               className="p-5 rounded-2xl border border-[#F1F5F9] bg-[#F8FAFC] hover:border-blue-200 transition-all group flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white border border-[#F1F5F9] flex items-center justify-center text-blue-600 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all">
+                <div className="w-10 h-10 rounded-xl bg-white border border-[#F1F5F9] flex items-center justify-center text-blue-600  group-hover:bg-blue-600 group-hover:text-white transition-all">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
@@ -120,7 +120,7 @@ export function EmployeePayHistory() {
         </div>
       </div>
 
-      <div className="mt-8 p-6 rounded-2xl bg-[#0F172A] text-white flex items-center justify-between shadow-xl">
+      <div className="mt-8 p-6 rounded-2xl bg-[#0F172A] text-white flex items-center justify-between ">
         <div className="flex items-center gap-4">
           <TrendingUp className="w-6 h-6 text-emerald-400" />
           <div>

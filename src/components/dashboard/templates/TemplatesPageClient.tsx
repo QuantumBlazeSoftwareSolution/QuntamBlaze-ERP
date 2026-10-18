@@ -46,17 +46,11 @@ export function TemplatesPageClient({ initialCategories }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
 
   // Navigation / View states
-  // Active Main Category
-  const [selectedCategory, setSelectedCategory] = useState<CategoryWithStats | null>(
-    categories.length > 0 ? categories[0] : null
-  );
+  // Active Main Category (null = Main categories overview view, selected = sub-directory view)
+  const [selectedCategory, setSelectedCategory] = useState<CategoryWithStats | null>(null);
 
   // Active Sub Category inside the selected main category
-  const [selectedSubCategory, setSelectedSubCategory] = useState<SubCategoryWithStats | null>(
-    categories.length > 0 && categories[0].subCategories.length > 0
-      ? categories[0].subCategories[0]
-      : null
-  );
+  const [selectedSubCategory, setSelectedSubCategory] = useState<SubCategoryWithStats | null>(null);
 
   // Modals
   const [isCreateCategoryModalOpen, setIsCreateCategoryModalOpen] = useState(false);
@@ -84,36 +78,56 @@ export function TemplatesPageClient({ initialCategories }: Props) {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  // Filter Categories by search
-  const filteredCategories = categories.filter((c) => {
-    const query = searchQuery.toLowerCase();
-    const matchCat =
-      c.name.toLowerCase().includes(query) ||
-      (c.description && c.description.toLowerCase().includes(query));
-    const matchSub = c.subCategories.some(
-      (s) =>
-        s.name.toLowerCase().includes(query) ||
-        (s.subtitle && s.subtitle.toLowerCase().includes(query)) ||
-        (s.description && s.description.toLowerCase().includes(query)) ||
-        s.files.some((f) => f.name.toLowerCase().includes(query))
+  // Filter Categories by search and sort alphabetically (A-Z)
+  const filteredCategories = categories
+    .filter((c) => {
+      const query = searchQuery.toLowerCase();
+      const matchCat =
+        c.name.toLowerCase().includes(query) ||
+        (c.description && c.description.toLowerCase().includes(query));
+      const matchSub = c.subCategories.some(
+        (s) =>
+          s.name.toLowerCase().includes(query) ||
+          (s.subtitle && s.subtitle.toLowerCase().includes(query)) ||
+          (s.description && s.description.toLowerCase().includes(query)) ||
+          s.files.some((f) => f.name.toLowerCase().includes(query))
+      );
+      return matchCat || matchSub;
+    })
+    .sort((a, b) =>
+      a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
     );
-    return matchCat || matchSub;
-  });
 
   // Keep selectedCategory synchronized when categories state updates
   const syncSelectedCategory = (updatedCategories: CategoryWithStats[], catIdToSelect?: string) => {
-    setCategories(updatedCategories);
-    const targetCatId = catIdToSelect || selectedCategory?.id;
-    const foundCat = updatedCategories.find((c) => c.id === targetCatId) || updatedCategories[0] || null;
-    setSelectedCategory(foundCat);
+    // Keep categories sorted A-Z
+    const sorted = [...updatedCategories].sort((a, b) =>
+      a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+    );
+    setCategories(sorted);
 
-    if (foundCat) {
-      const currentSubId = selectedSubCategory?.id;
-      const foundSub =
-        foundCat.subCategories.find((s) => s.id === currentSubId) ||
-        (foundCat.subCategories.length > 0 ? foundCat.subCategories[0] : null);
-      setSelectedSubCategory(foundSub);
+    const targetCatId = catIdToSelect || selectedCategory?.id;
+    if (targetCatId) {
+      const foundCat = sorted.find((c) => c.id === targetCatId) || null;
+      if (foundCat) {
+        // Also ensure subcategories inside foundCat are sorted A-Z
+        foundCat.subCategories.sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+        );
+      }
+      setSelectedCategory(foundCat);
+
+      if (foundCat) {
+        const currentSubId = selectedSubCategory?.id;
+        const foundSub =
+          foundCat.subCategories.find((s) => s.id === currentSubId) ||
+          (foundCat.subCategories.length > 0 ? foundCat.subCategories[0] : null);
+        setSelectedSubCategory(foundSub);
+      } else {
+        setSelectedSubCategory(null);
+      }
     } else {
+      setSelectedCategory(null);
       setSelectedSubCategory(null);
     }
   };
@@ -386,26 +400,100 @@ export function TemplatesPageClient({ initialCategories }: Props) {
 
   return (
     <div className="flex-1 flex flex-col min-h-screen bg-page-bg">
-      {/* Top Header */}
+      {/* Top Header with Breadcrumbs */}
       <div className="border-b border-border bg-white px-8 py-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mx-auto w-full">
           <div>
+            {/* Breadcrumb Bar */}
+            <nav className="flex items-center gap-1.5 text-xs font-bold text-text-muted mb-2">
+              <button
+                onClick={() => {
+                  setSelectedCategory(null);
+                  setSelectedSubCategory(null);
+                }}
+                className={`flex items-center gap-1.5 hover:text-accent transition-colors bg-transparent border-0 cursor-pointer p-0 font-bold ${
+                  !selectedCategory ? "text-accent font-black" : "text-text-muted"
+                }`}
+              >
+                <Files className="w-3.5 h-3.5" />
+                <span>Templates</span>
+              </button>
+
+              {selectedCategory && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <button
+                    onClick={() => {
+                      if (selectedCategory.subCategories.length > 0) {
+                        setSelectedSubCategory(selectedCategory.subCategories[0]);
+                      } else {
+                        setSelectedSubCategory(null);
+                      }
+                    }}
+                    className={`hover:text-accent transition-colors bg-transparent border-0 cursor-pointer p-0 font-bold ${
+                      !selectedSubCategory ? "text-accent font-black" : "text-text-muted"
+                    }`}
+                  >
+                    <span>{selectedCategory.name}</span>
+                  </button>
+                </>
+              )}
+
+              {selectedCategory && selectedSubCategory && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                  <span className="text-text-primary font-black truncate max-w-[200px]">
+                    {selectedSubCategory.name}
+                  </span>
+                </>
+              )}
+            </nav>
+
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
-                <Files className="w-4 h-4" />
-              </div>
+              {selectedCategory ? (
+                <button
+                  onClick={() => {
+                    setSelectedCategory(null);
+                    setSelectedSubCategory(null);
+                  }}
+                  title="Back to All Categories"
+                  className="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 border border-border flex items-center justify-center text-text-primary transition-all cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+              ) : (
+                <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                  <Files className="w-4 h-4" />
+                </div>
+              )}
+
               <div>
                 <h1 className="text-lg font-black text-text-primary uppercase tracking-tight">
-                  Document Templates
+                  {selectedCategory ? selectedCategory.name : "Document Templates"}
                 </h1>
-                <p className="text-[11px] font-bold text-text-muted uppercase tracking-widest mt-0.5">
-                  Main Category → Sub Category → Template Files · Google Drive Vault
-                </p>
+                {selectedCategory && selectedCategory.description && (
+                  <p className="text-xs text-text-muted font-medium line-clamp-1">
+                    {selectedCategory.description}
+                  </p>
+                )}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
+            {selectedCategory && (
+              <button
+                onClick={() => {
+                  setSelectedCategory(null);
+                  setSelectedSubCategory(null);
+                }}
+                className="flex items-center gap-1.5 h-9 px-3 bg-slate-100 hover:bg-slate-200 text-text-secondary font-bold text-xs rounded-lg transition-all cursor-pointer border border-border"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                All Categories
+              </button>
+            )}
+
             <button
               onClick={() => {
                 if (selectedCategory) {
@@ -424,7 +512,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
 
             <button
               onClick={() => setIsCreateCategoryModalOpen(true)}
-              className="flex items-center gap-2 h-9 px-4 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm hover:scale-[1.01] transition-all cursor-pointer border-0"
+              className="flex items-center gap-2 h-9 px-4 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-wider rounded-lg  hover:scale-[1.01] transition-all cursor-pointer border-0"
             >
               <Plus className="w-3.5 h-3.5" />
               New Main Category
@@ -440,7 +528,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-2.5 rounded-lg text-xs font-bold shadow-sm"
+            className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-2.5 rounded-lg text-xs font-bold "
           >
             <CheckCircle className="w-4 h-4 shrink-0" />
             <span>{successMessage}</span>
@@ -451,7 +539,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-bold shadow-sm"
+            className="flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-bold "
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>
@@ -467,7 +555,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
               placeholder="Search categories, sub categories, or documents..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-10 pl-10 pr-4 bg-white border border-border rounded-lg text-xs font-bold text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors shadow-sm"
+              className="w-full h-10 pl-10 pr-4 bg-white border border-border rounded-lg text-xs font-bold text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors "
             />
           </div>
 
@@ -480,158 +568,160 @@ export function TemplatesPageClient({ initialCategories }: Props) {
           </div>
         </div>
 
-        {/* Main Categories Section Header */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-xs font-black uppercase tracking-widest text-text-muted flex items-center gap-2">
-              <Folder className="w-3.5 h-3.5 text-accent" />
-              Main Categories
-            </h2>
-            <span className="text-[11px] text-text-muted font-bold">
-              Click a card to explore sub categories & files
-            </span>
-          </div>
-
-          {/* Main Categories Grid */}
-          {filteredCategories.length === 0 ? (
-            <div className="bg-white border border-border rounded-xl p-10 text-center space-y-4 shadow-sm">
-              <div className="w-12 h-12 rounded-lg bg-slate-50 border border-border flex items-center justify-center mx-auto text-text-muted">
-                <FolderPlus className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-sm font-bold text-text-primary">No Categories Found</h3>
-                <p className="text-xs text-text-secondary max-w-md mx-auto">
-                  Create a main category like "Employee", "Sales & Marketing", or "Projects" to begin organizing document templates.
-                </p>
-              </div>
-              <button
-                onClick={() => setIsCreateCategoryModalOpen(true)}
-                className="inline-flex items-center gap-2 h-9 px-4 bg-accent text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm hover:scale-[1.01] transition-all cursor-pointer border-0"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Create Main Category
-              </button>
+        {/* VIEW 1: Main Categories Overview (when no category is selected) */}
+        {!selectedCategory && (
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-xs font-black uppercase tracking-widest text-text-muted flex items-center gap-2">
+                <Folder className="w-3.5 h-3.5 text-accent" />
+                Main Categories
+              </h2>
+              <span className="text-[11px] text-text-muted font-bold">
+                Click a category to open sub directory
+              </span>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredCategories.map((category) => {
-                const isSelected = selectedCategory?.id === category.id;
 
-                return (
-                  <motion.div
-                    key={category.id}
-                    layout
-                    onClick={() => {
-                      setSelectedCategory(category);
-                      if (category.subCategories.length > 0) {
-                        setSelectedSubCategory(category.subCategories[0]);
-                      } else {
-                        setSelectedSubCategory(null);
-                      }
-                    }}
-                    className={`bg-white border rounded-xl p-4 shadow-sm transition-all cursor-pointer hover:shadow-md relative overflow-hidden flex flex-col justify-between group ${
-                      isSelected
-                        ? "border-accent ring-1 ring-accent"
-                        : "border-border hover:border-border-hover"
-                    }`}
-                  >
-                    {/* Top color indicator bar */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-1"
-                      style={{ backgroundColor: category.color || "#10B981" }}
-                    />
+            {/* Main Categories Grid */}
+            {filteredCategories.length === 0 ? (
+              <div className="bg-white border border-border rounded-xl p-10 text-center space-y-4 ">
+                <div className="w-12 h-12 rounded-lg bg-slate-50 border border-border flex items-center justify-center mx-auto text-text-muted">
+                  <FolderPlus className="w-6 h-6" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-sm font-bold text-text-primary">No Categories Found</h3>
+                  <p className="text-xs text-text-secondary max-w-md mx-auto">
+                    Create a main category like "Employee", "Sales & Marketing", or "Projects" to begin organizing document templates.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setIsCreateCategoryModalOpen(true)}
+                  className="inline-flex items-center gap-2 h-9 px-4 bg-accent text-white font-bold text-xs uppercase tracking-wider rounded-lg  hover:scale-[1.01] transition-all cursor-pointer border-0"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Create Main Category
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {filteredCategories.map((category) => {
+                  return (
+                    <motion.div
+                      key={category.id}
+                      layout
+                      onClick={() => {
+                        setSelectedCategory(category);
+                        if (category.subCategories.length > 0) {
+                          setSelectedSubCategory(category.subCategories[0]);
+                        } else {
+                          setSelectedSubCategory(null);
+                        }
+                      }}
+                      className="bg-white border border-border hover:border-accent rounded-xl p-4  transition-all cursor-pointer  relative overflow-hidden flex flex-col justify-between group"
+                    >
+                      {/* Top color indicator bar */}
+                      <div
+                        className="absolute top-0 left-0 right-0 h-1"
+                        style={{ backgroundColor: category.color || "#10B981" }}
+                      />
 
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-2.5">
-                        <div className="flex items-center gap-2.5">
-                          <div
-                            className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 shadow-sm"
-                            style={{ backgroundColor: category.color || "#10B981" }}
-                          >
-                            <Folder className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <h3 className="text-xs font-bold text-text-primary group-hover:text-accent transition-colors line-clamp-1">
-                                {category.name}
-                              </h3>
-                              {category.isPermanent && (
-                                <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
-                                  Default
-                                </span>
-                              )}
+                      <div>
+                        <div className="flex items-start justify-between gap-3 mb-2.5">
+                          <div className="flex items-center gap-2.5">
+                            <div
+                              className="w-8 h-8 rounded-lg flex items-center justify-center text-white shrink-0 "
+                              style={{ backgroundColor: category.color || "#10B981" }}
+                            >
+                              <Folder className="w-4 h-4" />
                             </div>
-                            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
-                              {category.subCategoryCount} Sub Categories
-                            </span>
+                            <div>
+                              <div className="flex items-center gap-1.5">
+                                <h3 className="text-xs font-bold text-text-primary group-hover:text-accent transition-colors line-clamp-1">
+                                  {category.name}
+                                </h3>
+                                {category.isPermanent && (
+                                  <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200">
+                                    Default
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">
+                                {category.subCategoryCount} Sub Categories
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            {!category.isPermanent && (
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleDeleteCategory(category.id, category.name);
+                                }}
+                                title="Delete Main Category"
+                                className="opacity-0 group-hover:opacity-100 p-1 text-text-muted hover:text-rose-600 rounded-md hover:bg-rose-50 transition-all border-0 bg-transparent cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
                           </div>
                         </div>
 
-                        {!category.isPermanent && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleDeleteCategory(category.id, category.name);
-                            }}
-                            title="Delete Main Category"
-                            className="opacity-0 group-hover:opacity-100 p-1 text-text-muted hover:text-rose-600 rounded-md hover:bg-rose-50 transition-all border-0 bg-transparent cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                        {category.description ? (
+                          <p className="text-xs text-text-secondary line-clamp-2 mb-3 leading-relaxed">
+                            {category.description}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-text-muted italic mb-3">
+                            Main company template vault category.
+                          </p>
                         )}
                       </div>
 
-                      {category.description ? (
-                        <p className="text-xs text-text-secondary line-clamp-2 mb-3 leading-relaxed">
-                          {category.description}
-                        </p>
-                      ) : (
-                        <p className="text-xs text-text-muted italic mb-3">
-                          Main company template vault category.
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Card Footer: Document Count & Add Sub Category Button */}
-                    <div className="pt-2.5 border-t border-divider flex items-center justify-between">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-text-primary">
-                        <div className="p-1 rounded bg-slate-100 text-slate-700">
-                          <FileIcon className="w-3 h-3" />
+                      {/* Card Footer: Document Count & Action */}
+                      <div className="pt-2.5 border-t border-divider flex items-center justify-between">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-text-primary">
+                          <div className="p-1 rounded bg-slate-100 text-slate-700">
+                            <FileIcon className="w-3 h-3" />
+                          </div>
+                          <span>{category.fileCount}</span>
+                          <span className="text-[11px] font-medium text-text-muted">
+                            {category.fileCount === 1 ? "document" : "documents"}
+                          </span>
                         </div>
-                        <span>{category.fileCount}</span>
-                        <span className="text-[11px] font-medium text-text-muted">
-                          {category.fileCount === 1 ? "document" : "documents"}
+
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-accent group-hover:underline">
+                          Open Folder
+                          <ChevronRight className="w-3 h-3" />
                         </span>
                       </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
 
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedCategory(category);
-                          setTargetCatIdForSub(category.id);
-                          setIsCreateSubModalOpen(true);
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 hover:bg-accent hover:text-white text-text-secondary rounded-md text-[11px] font-bold transition-all border-0 cursor-pointer"
-                      >
-                        <Plus className="w-3 h-3" />
-                        Add Sub
-                      </button>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Active Category Explorer: Sub Categories & Files */}
+        {/* VIEW 2: Sub Directory View for Selected Main Category */}
         {selectedCategory && (
-          <div className="bg-white border border-border rounded-xl p-5 md:p-6 shadow-sm space-y-5 mt-6">
+          <div className="bg-white border border-border rounded-xl p-5 md:p-6  space-y-5">
             {/* Header of Active Category */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-divider">
               <div className="flex items-center gap-3">
+                <button
+                  onClick={() => {
+                    setSelectedCategory(null);
+                    setSelectedSubCategory(null);
+                  }}
+                  title="Back to All Categories"
+                  className="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 border border-border flex items-center justify-center text-text-primary transition-all cursor-pointer shrink-0"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center text-white shrink-0 shadow-sm"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center text-white shrink-0 "
                   style={{ backgroundColor: selectedCategory.color || "#10B981" }}
                 >
                   <Folder className="w-5 h-5" />
@@ -654,10 +744,21 @@ export function TemplatesPageClient({ initialCategories }: Props) {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => {
+                    setSelectedCategory(null);
+                    setSelectedSubCategory(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition-all cursor-pointer border border-border"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  All Categories
+                </button>
+
+                <button
+                  onClick={() => {
                     setTargetCatIdForSub(selectedCategory.id);
                     setIsCreateSubModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-lg transition-all cursor-pointer border border-border"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 bg-accent text-white font-bold text-xs rounded-lg transition-all cursor-pointer border-0  hover:scale-[1.01]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   New Sub Category
@@ -668,7 +769,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
             {/* Sub Categories Tabs or Empty State */}
             {selectedCategory.subCategories.length === 0 ? (
               <div className="p-8 text-center bg-slate-50 border border-border border-dashed rounded-xl space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-white border border-border flex items-center justify-center text-accent mx-auto shadow-sm">
+                <div className="w-10 h-10 rounded-lg bg-white border border-border flex items-center justify-center text-accent mx-auto ">
                   <FolderTree className="w-5 h-5" />
                 </div>
                 <div>
@@ -683,7 +784,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                     setTargetCatIdForSub(selectedCategory.id);
                     setIsCreateSubModalOpen(true);
                   }}
-                  className="px-3.5 py-1.5 bg-accent text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-sm hover:scale-[1.01] transition-all cursor-pointer border-0"
+                  className="px-3.5 py-1.5 bg-accent text-white font-bold text-xs uppercase tracking-wider rounded-lg  hover:scale-[1.01] transition-all cursor-pointer border-0"
                 >
                   + Add First Sub Category
                 </button>
@@ -697,8 +798,12 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                   </div>
 
                   <div className="space-y-1.5 max-h-[500px] overflow-y-auto pr-1">
-                    {selectedCategory.subCategories.map((sub) => {
-                      const isSubActive = selectedSubCategory?.id === sub.id;
+                    {[...selectedCategory.subCategories]
+                      .sort((a, b) =>
+                        a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+                      )
+                      .map((sub) => {
+                        const isSubActive = selectedSubCategory?.id === sub.id;
 
                       return (
                         <div
@@ -706,7 +811,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                           onClick={() => setSelectedSubCategory(sub)}
                           className={`flex items-center justify-between p-2.5 rounded-lg border transition-all cursor-pointer group ${
                             isSubActive
-                              ? "bg-accent/10 border-accent text-text-primary shadow-sm"
+                              ? "bg-accent/10 border-accent text-text-primary "
                               : "bg-slate-50/70 border-border hover:bg-slate-100 hover:border-slate-300"
                           }`}
                         >
@@ -789,7 +894,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                             setUploadTargetSubCatId(selectedSubCategory.id);
                             setIsUploadModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1.5 h-8 px-3 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-all shadow-sm hover:scale-[1.01] cursor-pointer border-0"
+                          className="inline-flex items-center gap-1.5 h-8 px-3 bg-accent hover:bg-accent/90 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition-all  hover:scale-[1.01] cursor-pointer border-0"
                         >
                           <UploadCloud className="w-3.5 h-3.5" />
                           Upload Document
@@ -799,7 +904,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                       {/* Files Table */}
                       {selectedSubCategory.files.length === 0 ? (
                         <div className="p-8 text-center bg-white border border-border border-dashed rounded-lg space-y-3 mt-3">
-                          <div className="w-10 h-10 rounded-lg bg-slate-50 border border-border flex items-center justify-center text-text-muted mx-auto shadow-sm">
+                          <div className="w-10 h-10 rounded-lg bg-slate-50 border border-border flex items-center justify-center text-text-muted mx-auto ">
                             <UploadCloud className="w-5 h-5 text-accent" />
                           </div>
                           <div>
@@ -815,7 +920,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                               setUploadTargetSubCatId(selectedSubCategory.id);
                               setIsUploadModalOpen(true);
                             }}
-                            className="px-3 py-1.5 bg-white border border-border hover:border-accent text-accent font-bold text-xs rounded-lg shadow-sm transition-all cursor-pointer"
+                            className="px-3 py-1.5 bg-white border border-border hover:border-accent text-accent font-bold text-xs rounded-lg  transition-all cursor-pointer"
                           >
                             Choose File to Upload
                           </button>
@@ -921,7 +1026,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="relative max-w-md w-full bg-white border border-border rounded-xl shadow-xl p-5 md:p-6 space-y-5 z-10"
+              className="relative max-w-md w-full bg-white border border-border rounded-xl  p-5 md:p-6 space-y-5 z-10"
             >
               <div className="flex items-center justify-between border-b border-divider pb-3.5">
                 <div className="flex items-center gap-2.5">
@@ -1032,7 +1137,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="relative max-w-md w-full bg-white border border-border rounded-xl shadow-xl p-5 md:p-6 space-y-5 z-10"
+              className="relative max-w-md w-full bg-white border border-border rounded-xl  p-5 md:p-6 space-y-5 z-10"
             >
               <div className="flex items-center justify-between border-b border-divider pb-3.5">
                 <div className="flex items-center gap-2.5">
@@ -1152,7 +1257,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="relative max-w-md w-full bg-white border border-border rounded-xl shadow-xl p-5 md:p-6 space-y-5 z-10"
+              className="relative max-w-md w-full bg-white border border-border rounded-xl  p-5 md:p-6 space-y-5 z-10"
             >
               <div className="flex items-center justify-between border-b border-divider pb-3.5">
                 <div className="flex items-center gap-2.5">
@@ -1234,7 +1339,7 @@ export function TemplatesPageClient({ initialCategories }: Props) {
                       htmlFor="template-file-input"
                       className="cursor-pointer flex flex-col items-center space-y-1.5"
                     >
-                      <div className="w-9 h-9 rounded-lg bg-white border border-border flex items-center justify-center text-text-muted shadow-sm">
+                      <div className="w-9 h-9 rounded-lg bg-white border border-border flex items-center justify-center text-text-muted ">
                         <UploadCloud className="w-4 h-4 text-accent" />
                       </div>
                       <div className="space-y-0.5">

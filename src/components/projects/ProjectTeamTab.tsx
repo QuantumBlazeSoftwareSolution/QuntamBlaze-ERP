@@ -173,11 +173,11 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
             {projectManager ? (
               <motion.div
                 layoutId={`member-${projectManager.id}-PM`}
-                className="bg-white border-2 border-purple-100 hover:border-purple-200 rounded-2xl p-6 shadow-sm flex items-center gap-4 group transition-all"
+                className="bg-white border-2 border-purple-100 hover:border-purple-200 rounded-2xl p-6  flex items-center gap-4 group transition-all"
               >
                 <div
                   className={cn(
-                    "w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-md",
+                    "w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold ",
                     projectManager.color
                   )}
                 >
@@ -218,7 +218,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
             ) : (
               <button
                 onClick={() => openAssignModal("PM")}
-                className="w-full h-24 border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/20 hover:bg-purple-50/40 rounded-2xl flex flex-col items-center justify-center gap-2 text-purple-600 font-bold text-xs transition-all shadow-sm group active:scale-98"
+                className="w-full h-24 border-2 border-dashed border-purple-200 hover:border-purple-400 bg-purple-50/20 hover:bg-purple-50/40 rounded-2xl flex flex-col items-center justify-center gap-2 text-purple-600 font-bold text-xs transition-all  group active:scale-98"
               >
                 <div className="w-8 h-8 rounded-full bg-purple-100/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Plus className="w-4 h-4" />
@@ -236,11 +236,11 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
             {techLead ? (
               <motion.div
                 layoutId={`member-${techLead.id}-TL`}
-                className="bg-white border-2 border-blue-100 hover:border-blue-200 rounded-2xl p-6 shadow-sm flex items-center gap-4 group transition-all"
+                className="bg-white border-2 border-blue-100 hover:border-blue-200 rounded-2xl p-6  flex items-center gap-4 group transition-all"
               >
                 <div
                   className={cn(
-                    "w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-md",
+                    "w-12 h-12 rounded-xl flex items-center justify-center text-white text-sm font-bold ",
                     techLead.color
                   )}
                 >
@@ -279,7 +279,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
             ) : (
               <button
                 onClick={() => openAssignModal("TL")}
-                className="w-full h-24 border-2 border-dashed border-blue-200 hover:border-blue-400 bg-blue-50/20 hover:bg-blue-50/40 rounded-2xl flex flex-col items-center justify-center gap-2 text-blue-600 font-bold text-xs transition-all shadow-sm group active:scale-98"
+                className="w-full h-24 border-2 border-dashed border-blue-200 hover:border-blue-400 bg-blue-50/20 hover:bg-blue-50/40 rounded-2xl flex flex-col items-center justify-center gap-2 text-blue-600 font-bold text-xs transition-all  group active:scale-98"
               >
                 <div className="w-8 h-8 rounded-full bg-blue-100/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Plus className="w-4 h-4" />
@@ -316,11 +316,11 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="bg-white border border-[#E2E8F0] hover:border-[#10B981]/30 rounded-2xl p-5 shadow-sm flex items-center gap-3.5 group relative transition-all"
+                    className="bg-white border border-[#E2E8F0] hover:border-[#10B981]/30 rounded-2xl p-5  flex items-center gap-3.5 group relative transition-all"
                   >
                     <div
                       className={cn(
-                        "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-sm",
+                        "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold ",
                         member.color
                       )}
                     >
@@ -355,7 +355,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
               {/* Add Dev Button */}
               <button
                 onClick={() => openAssignModal("Dev")}
-                className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-[#10B981] bg-[#F8FAFC]/50 hover:bg-[#10B981]/5 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-[#10B981] font-bold text-xs transition-all shadow-xs group active:scale-98"
+                className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-[#10B981] bg-[#F8FAFC]/50 hover:bg-[#10B981]/5 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-[#10B981] font-bold text-xs transition-all -xs group active:scale-98"
               >
                 <div className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-[#10B981]/10 flex items-center justify-center transition-colors">
                   <Plus className="w-3.5 h-3.5" />
@@ -379,11 +379,11 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="bg-white border border-[#E2E8F0] hover:border-amber-500/30 rounded-2xl p-5 shadow-sm flex items-center gap-3.5 group relative transition-all"
+                    className="bg-white border border-[#E2E8F0] hover:border-amber-500/30 rounded-2xl p-5  flex items-center gap-3.5 group relative transition-all"
                   >
                     <div
                       className={cn(
-                        "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-sm",
+                        "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold ",
                         member.color
                       )}
                     >
@@ -418,7 +418,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
               {/* Add QA Button */}
               <button
                 onClick={() => openAssignModal("QA")}
-                className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-amber-500 bg-[#F8FAFC]/50 hover:bg-amber-50/40 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-amber-600 font-bold text-xs transition-all shadow-xs group active:scale-98"
+                className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-amber-500 bg-[#F8FAFC]/50 hover:bg-amber-50/40 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-amber-600 font-bold text-xs transition-all -xs group active:scale-98"
               >
                 <div className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-amber-100/50 flex items-center justify-center transition-colors">
                   <Plus className="w-3.5 h-3.5" />
@@ -453,11 +453,11 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="bg-white border border-[#E2E8F0] hover:border-pink-500/30 rounded-2xl p-5 shadow-sm flex items-center gap-3.5 group relative transition-all"
+                  className="bg-white border border-[#E2E8F0] hover:border-pink-500/30 rounded-2xl p-5  flex items-center gap-3.5 group relative transition-all"
                 >
                   <div
                     className={cn(
-                      "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-sm",
+                      "w-11 h-11 rounded-xl flex items-center justify-center text-white text-xs font-bold ",
                       member.color
                     )}
                   >
@@ -492,7 +492,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
             {/* Add UI/UX Button */}
             <button
               onClick={() => openAssignModal("UI/UX")}
-              className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-pink-500 bg-[#F8FAFC]/50 hover:bg-pink-50/40 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-pink-600 font-bold text-xs transition-all shadow-xs group active:scale-98"
+              className="h-20 border-2 border-dashed border-[#E2E8F0] hover:border-pink-500 bg-[#F8FAFC]/50 hover:bg-pink-50/40 rounded-2xl flex items-center justify-center gap-2 text-[#475569] hover:text-pink-600 font-bold text-xs transition-all -xs group active:scale-98"
             >
               <div className="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-pink-100/50 flex items-center justify-center transition-colors">
                 <Plus className="w-3.5 h-3.5" />
@@ -505,7 +505,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
 
       {/* ─── FUTURE TEASER: Tasks Trajectory ─────────────────────────────── */}
       <div className="mt-16 pt-10 border-t border-[#E2E8F0]">
-        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 relative overflow-hidden shadow-xs">
+        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-8 relative overflow-hidden -xs">
           <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-emerald-50 border border-emerald-500/20 px-3 py-1 rounded-full text-[9px] font-black text-emerald-700 uppercase tracking-widest">
             <Lock className="w-3 h-3 text-emerald-600" />
             Phase 2 Preview
@@ -599,7 +599,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ type: "spring", duration: 0.4 }}
-              className="relative w-full max-w-lg bg-white border border-[#E2E8F0] rounded-3xl shadow-2xl p-8 z-10 overflow-hidden"
+              className="relative w-full max-w-lg bg-white border border-[#E2E8F0] rounded-3xl  p-8 z-10 overflow-hidden"
             >
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
@@ -658,7 +658,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
                         )}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-[11px] font-black text-slate-600 shadow-xs">
+                          <div className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-[11px] font-black text-slate-600 -xs">
                             {employee.avatar ? (
                               <img
                                 src={employee.avatar}
@@ -694,7 +694,7 @@ export function ProjectTeamTab({ project }: ProjectTeamTabProps) {
                             "px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all",
                             isAssigning
                               ? "bg-slate-100 text-slate-400 cursor-not-allowed"
-                              : "bg-[#F8FAFC] hover:bg-[#10B981] hover:text-white text-[#475569] shadow-xs active:scale-95"
+                              : "bg-[#F8FAFC] hover:bg-[#10B981] hover:text-white text-[#475569] -xs active:scale-95"
                           )}
                         >
                           Select

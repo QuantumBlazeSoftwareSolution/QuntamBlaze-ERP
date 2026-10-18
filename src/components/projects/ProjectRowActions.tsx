@@ -46,7 +46,7 @@ export function ProjectRowActions({ projectId }: ProjectRowActionsProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.95 }}
             transition={{ duration: 0.12 }}
-            className="absolute right-0 top-8 z-20 w-36 bg-bg-surface border border-border rounded-lg shadow-xl overflow-hidden"
+            className="absolute right-0 top-8 z-20 w-36 bg-bg-surface border border-border rounded-lg  overflow-hidden"
           >
             {actions.map((action) => (
               <button

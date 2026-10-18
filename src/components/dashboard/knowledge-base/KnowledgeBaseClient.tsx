@@ -197,7 +197,7 @@ function DocumentDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="fixed right-0 top-0 bottom-0 w-full max-w-[560px] bg-white border-l border-divider shadow-2xl z-50 flex flex-col"
+            className="fixed right-0 top-0 bottom-0 w-full max-w-[560px] bg-white border-l border-divider  z-50 flex flex-col"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-divider shrink-0 bg-page-bg">
@@ -416,7 +416,7 @@ function DeleteModal({
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92 }}
-          className="bg-white rounded-2xl border border-divider shadow-2xl p-6 max-w-md w-full"
+          className="bg-white rounded-2xl border border-divider  p-6 max-w-md w-full"
         >
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-danger/10 flex items-center justify-center border border-danger/20">
@@ -481,7 +481,7 @@ function DocCard({
   return (
     <motion.div
       variants={itemVariants}
-      className="bg-white border border-border rounded-xl p-5 hover:shadow-md hover:border-accent/30 transition-all group"
+      className="bg-white border border-border rounded-xl p-5  hover:border-accent/30 transition-all group"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -922,7 +922,7 @@ export function KnowledgeBaseClient() {
               initial={{ opacity: 0, scale: 0.94, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="bg-white/95 backdrop-blur-2xl border border-divider shadow-2xl p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden"
+              className="bg-white/95 backdrop-blur-2xl border border-divider  p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden"
               style={{ boxShadow: "0 20px 50px rgba(0,0,0,0.3)" }}
             >
               {/* Background accent glow */}

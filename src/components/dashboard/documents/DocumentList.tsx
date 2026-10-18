@@ -46,8 +46,8 @@ export function DocumentList({ documents }: { documents: Document[] }) {
                 className={cn(
                   "grid grid-cols-12 gap-4 px-6 py-5 items-center rounded-xl border transition-all cursor-pointer group",
                   selectedDocumentId === doc.id
-                    ? "bg-white border-accent shadow-sm"
-                    : "bg-white border-divider hover:border-accent/30 shadow-sm"
+                    ? "bg-white border-accent "
+                    : "bg-white border-divider hover:border-accent/30 "
                 )}
               >
                 <div className="col-span-5 flex items-center gap-4">

@@ -43,7 +43,7 @@ const MOCK_PRESENCE = [
 
 export function LivePresenceTracker() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6  h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-[#0F172A] font-bold flex items-center gap-2">
@@ -68,7 +68,7 @@ export function LivePresenceTracker() {
         {MOCK_PRESENCE.map((person) => (
           <div
             key={person.id}
-            className="flex items-center justify-between p-3 rounded-2xl border border-[#F1F5F9] bg-white hover:border-[#10B981]/30 hover:shadow-sm transition-all group cursor-pointer"
+            className="flex items-center justify-between p-3 rounded-2xl border border-[#F1F5F9] bg-white hover:border-[#10B981]/30  transition-all group cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#F8FAFC] flex items-center justify-center text-[#94A3B8] font-bold text-xs">

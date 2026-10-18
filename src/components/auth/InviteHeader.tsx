@@ -7,7 +7,7 @@ interface InviteHeaderProps {
 export function InviteHeader({ email }: InviteHeaderProps) {
   return (
     <div className="flex flex-col items-center mb-8">
-      <div className="w-16 h-16 rounded-xl bg-bg-surface flex items-center justify-center border-t border-l border-border shadow-[inset_1px_1px_0_rgba(255,255,255,0.05)] mb-4">
+      <div className="w-16 h-16 rounded-xl bg-bg-surface flex items-center justify-center border-t border-l border-border -[inset_1px_1px_0_rgba(255,255,255,0.05)] mb-4">
         <span className="text-2xl font-bold text-accent tracking-tighter">QB</span>
       </div>
       <h1 className="text-2xl font-medium text-text-primary tracking-tight">Account Setup</h1>

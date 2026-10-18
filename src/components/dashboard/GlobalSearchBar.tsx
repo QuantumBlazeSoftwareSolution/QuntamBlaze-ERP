@@ -12,7 +12,7 @@ export function GlobalSearchBar() {
       <input
         type="text"
         placeholder="Search any ID — PRJ, CLI, INV, TSK..."
-        className="w-full bg-transparent border-0 border-b border-border focus:border-accent focus:ring-0 focus:outline-none pl-10 py-2 font-mono text-[13px] transition-colors focus:shadow-[0_1px_0_0_#10B981] placeholder:text-text-muted text-text-primary"
+        className="w-full bg-transparent border-0 border-b border-border focus:border-accent focus:ring-0 focus:outline-none pl-10 py-2 font-mono text-[13px] transition-colors focus:-[0_1px_0_0_#10B981] placeholder:text-text-muted text-text-primary"
         onFocus={(e) => {
           e.target.blur(); // Prevent actual focus, trigger overlay
           open();

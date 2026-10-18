@@ -50,7 +50,7 @@ export function InterviewScorecard() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-20">
       {/* Header Info */}
-      <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 flex items-center justify-between shadow-sm">
+      <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 flex items-center justify-between ">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center text-violet-600 border border-violet-100">
             <Sparkles className="w-6 h-6" />
@@ -66,7 +66,7 @@ export function InterviewScorecard() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-slate-200 border-2 border-white shadow-sm" />
+          <div className="w-8 h-8 rounded-full bg-slate-200 border-2 border-white " />
           <span className="text-sm font-bold text-[#475569]">Evaluator: Alex Mercer</span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export function InterviewScorecard() {
           />
 
           {/* Overall Recommendation */}
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
             <h3 className="text-[#0F172A] font-bold mb-6">Final Recommendation</h3>
             <div className="grid grid-cols-2 gap-4">
               <RecommendationCard
@@ -144,7 +144,7 @@ export function InterviewScorecard() {
 
         {/* Scoring Sidebar */}
         <div className="space-y-6">
-          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 sticky top-24 shadow-md">
+          <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 sticky top-24 ">
             <div className="text-center mb-8">
               <p className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-[0.2em] mb-2">
                 Aggregate Score
@@ -175,7 +175,7 @@ export function InterviewScorecard() {
 
             <div className="mt-10 space-y-3">
               <button
-                className="w-full py-3.5 rounded-xl bg-[#10B981] text-white font-bold text-sm shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:scale-100"
+                className="w-full py-3.5 rounded-xl bg-[#10B981] text-white font-bold text-sm  -[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:scale-100"
                 disabled={!overallScore || !recommendation}
               >
                 Submit Scorecard
@@ -201,7 +201,7 @@ export function InterviewScorecard() {
 
 function ScorecardSection({ title, description, criteria, ratings, onRate, weight }: any) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden ">
       <div className="p-6 border-b border-[#F1F5F9] bg-[#F8FAFC] flex items-center justify-between">
         <div>
           <h3 className="text-[#0F172A] font-bold">{title}</h3>

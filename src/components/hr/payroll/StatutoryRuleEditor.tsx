@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export function StatutoryRuleEditor() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">
@@ -26,7 +26,7 @@ export function StatutoryRuleEditor() {
             Regulatory Compliance — STAT-SL-24
           </p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-600/20 hover:scale-[1.02] transition-all">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-[10px] font-black uppercase tracking-widest  -emerald-600/20 hover:scale-[1.02] transition-all">
           <Save className="w-3.5 h-3.5" />
           Update Rules
         </button>

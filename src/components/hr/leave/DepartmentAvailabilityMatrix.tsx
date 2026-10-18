@@ -21,7 +21,7 @@ const DEPTS = [
 
 export function DepartmentAvailabilityMatrix() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">
@@ -47,7 +47,7 @@ export function DepartmentAvailabilityMatrix() {
               <div className="flex items-center gap-3">
                 <div
                   className={cn(
-                    "w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black shadow-sm",
+                    "w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black ",
                     dept.critical ? "bg-red-500/20 text-red-400" : "bg-blue-500/20 text-blue-400"
                   )}
                 >

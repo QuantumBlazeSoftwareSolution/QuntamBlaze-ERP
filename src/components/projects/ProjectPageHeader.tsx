@@ -57,7 +57,7 @@ export function ProjectPageHeader({ project }: ProjectPageHeaderProps) {
           Generate SRS
         </button>
 
-        <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] transition-all">
+        <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] transition-all">
           <Plus className="w-4 h-4" />
           New Task
         </button>

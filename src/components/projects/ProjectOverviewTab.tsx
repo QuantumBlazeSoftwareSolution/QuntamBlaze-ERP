@@ -26,7 +26,7 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
       {/* Left Column: Summary & Milestones */}
       <div className="xl:col-span-2 space-y-8">
         {/* Project Summary Card */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
           <h3 className="text-[#0F172A] font-bold text-lg mb-6">Project Summary</h3>
           <p className="text-[#475569] text-sm leading-relaxed mb-10 max-w-2xl">
             {project.description}
@@ -79,7 +79,7 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
                     <div
                       key={idx}
                       className={cn(
-                        "w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-semibold shadow-sm",
+                        "w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-semibold ",
                         member.color
                       )}
                       title={member.name}
@@ -117,7 +117,7 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
         </div>
 
         {/* Milestone Trajectory */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
           <div className="flex items-center justify-between mb-10">
             <h3 className="text-[#0F172A] font-bold text-lg">Milestone Trajectory</h3>
             <button className="text-[10px] font-black text-[#10B981] uppercase tracking-widest flex items-center gap-1 hover:underline">
@@ -131,7 +131,7 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
 
       {/* Right Column: Context Actions & Log */}
       <div className="space-y-8">
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
           <h4 className="text-[10px] font-black text-[#0F172A] uppercase tracking-[0.2em] mb-8">
             Context Actions
           </h4>
@@ -153,7 +153,7 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
 
         <LinkedDocumentsPanel documents={project.linkedDocuments} />
 
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+        <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
           <h4 className="text-[10px] font-black text-[#0F172A] uppercase tracking-[0.2em] mb-8 flex items-center justify-between">
             Log Stream
             <TrendingUp className="w-4 h-4 text-[#10B981]" />
@@ -184,7 +184,7 @@ function ProjectMilestoneStrip({ milestones }: { milestones: Milestone[] }) {
             className={cn(
               "w-8 h-8 rounded-full flex items-center justify-center mb-4 transition-all duration-500",
               ms.state === "completed"
-                ? "bg-[#10B981] text-white shadow-lg shadow-[#10B981]/20"
+                ? "bg-[#10B981] text-white  -[#10B981]/20"
                 : ms.state === "current"
                   ? "bg-white border-4 border-[#10B981] animate-pulse"
                   : "bg-white border-2 border-[#E2E8F0] text-[#94A3B8]"
@@ -213,7 +213,7 @@ function ProjectMilestoneStrip({ milestones }: { milestones: Milestone[] }) {
 
 function LinkedDocumentsPanel({ documents }: { documents: LinkedDocument[] }) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-xl p-8 ">
       <h4 className="text-[10px] font-black text-[#0F172A] uppercase tracking-[0.2em] mb-8">
         Linked Documents
       </h4>

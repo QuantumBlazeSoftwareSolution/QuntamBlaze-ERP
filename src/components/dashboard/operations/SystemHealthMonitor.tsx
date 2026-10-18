@@ -31,7 +31,7 @@ const statusConfig = {
 
 export function SystemHealthMonitor() {
   return (
-    <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white border border-border rounded-xl  overflow-hidden flex flex-col">
       <div className="px-5 py-4 border-b border-divider bg-page-bg flex items-center justify-between">
         <h3 className="text-text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2">
           <Server className="w-4 h-4 text-accent" />

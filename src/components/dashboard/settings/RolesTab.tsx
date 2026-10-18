@@ -35,7 +35,7 @@ function PermissionToggle({
       <motion.div
         animate={{ x: active ? 16 : 2 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
-        className="absolute top-1 w-3 h-3 bg-white rounded-full shadow-sm"
+        className="absolute top-1 w-3 h-3 bg-white rounded-full "
       />
     </button>
   );
@@ -63,7 +63,7 @@ function RoleCard({ role }: { role: Role }) {
   return (
     <motion.div
       layout
-      className="bg-white border border-border rounded-2xl shadow-sm overflow-hidden"
+      className="bg-white border border-border rounded-2xl  overflow-hidden"
     >
       {/* Card Header */}
       <div
@@ -200,7 +200,7 @@ function RoleCard({ role }: { role: Role }) {
                   <button className="px-4 py-2 text-[12px] font-bold text-text-muted hover:text-text-primary transition-colors">
                     Reset to Default
                   </button>
-                  <button className="px-5 py-2 bg-accent text-white text-[12px] font-bold rounded-lg hover:bg-accent/90 transition-all shadow-sm">
+                  <button className="px-5 py-2 bg-accent text-white text-[12px] font-bold rounded-lg hover:bg-accent/90 transition-all ">
                     Save Changes
                   </button>
                 </div>
@@ -226,7 +226,7 @@ export function RolesTab() {
             total members
           </p>
         </div>
-        <button className="flex items-center gap-2 px-5 py-2.5 bg-accent text-white text-[13px] font-bold rounded-xl hover:bg-accent/90 transition-all shadow-sm shadow-accent/20">
+        <button className="flex items-center gap-2 px-5 py-2.5 bg-accent text-white text-[13px] font-bold rounded-xl hover:bg-accent/90 transition-all  -accent/20">
           <Plus className="w-4 h-4" />
           New Role
         </button>

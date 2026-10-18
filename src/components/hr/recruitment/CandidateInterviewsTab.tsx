@@ -61,7 +61,7 @@ export function CandidateInterviewsTab() {
           <Calendar className="w-5 h-5 text-[#10B981]" />
           Interview Timeline
         </h3>
-        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-bold shadow-md shadow-[#10B981]/10 hover:scale-[1.02] transition-all">
+        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#10B981] text-white text-xs font-bold  -[#10B981]/10 hover:scale-[1.02] transition-all">
           <PlusCircle className="w-4 h-4" />
           Schedule Next Round
         </button>
@@ -71,7 +71,7 @@ export function CandidateInterviewsTab() {
         {interviews.map((int, idx) => (
           <div
             key={int.id}
-            className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden group hover:shadow-md transition-all"
+            className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden group  transition-all"
           >
             <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="flex items-start gap-5">
@@ -132,7 +132,7 @@ export function CandidateInterviewsTab() {
                   {int.interviewers.map((name, i) => (
                     <div
                       key={i}
-                      className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-[#64748B] shadow-sm"
+                      className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-[#64748B] "
                       title={name}
                     >
                       {name[0]}
@@ -158,7 +158,7 @@ export function CandidateInterviewsTab() {
                       "flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-bold transition-all",
                       int.hasScorecard
                         ? "bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:bg-[#F1F5F9]"
-                        : "bg-[#10B981] text-white shadow-md shadow-[#10B981]/10 hover:scale-[1.02]"
+                        : "bg-[#10B981] text-white  -[#10B981]/10 hover:scale-[1.02]"
                     )}
                   >
                     {int.hasScorecard ? (

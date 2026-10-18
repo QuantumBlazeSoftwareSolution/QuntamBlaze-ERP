@@ -154,7 +154,7 @@ export function LeadsTable({ statusFilter, data }: LeadsTableProps) {
 
   return (
     <>
-      <div className="w-full bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
+      <div className="w-full bg-white border border-border rounded-2xl overflow-hidden ">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse min-w-[900px]">
             <thead>

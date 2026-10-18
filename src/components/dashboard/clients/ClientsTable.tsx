@@ -152,7 +152,7 @@ export function ClientsTable({ data }: { data: Client[] }) {
   });
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-white ">
       <table className="w-full border-collapse">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (

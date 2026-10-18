@@ -229,7 +229,7 @@ export async function requestPasswordResetAction(formData: any) {
       border: 1px solid #1F2937;
       border-radius: 16px;
       padding: 40px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      box-: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
     }
     .logo {
       color: #10B981;

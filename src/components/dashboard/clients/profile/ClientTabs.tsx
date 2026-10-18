@@ -45,7 +45,7 @@ export function ClientTabs({ client }: ClientTabsProps) {
               {isActive && (
                 <motion.div
                   layoutId="activeTabClient"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent shadow-[0_0_10px_rgba(0,229,255,0.8)]"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent -[0_0_10px_rgba(0,229,255,0.8)]"
                 />
               )}
             </button>

@@ -28,7 +28,7 @@ export default function NotFound() {
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        className="w-full max-w-xl bg-slate-900/60 backdrop-blur-2xl border border-slate-800/80 shadow-[0_24px_64px_rgba(0,0,0,0.4)] p-8 md:p-12 rounded-3xl z-10 text-center relative overflow-hidden"
+        className="w-full max-w-xl bg-slate-900/60 backdrop-blur-2xl border border-slate-800/80 -[0_24px_64px_rgba(0,0,0,0.4)] p-8 md:p-12 rounded-3xl z-10 text-center relative overflow-hidden"
       >
         {/* Top visual warning shield */}
         <div className="flex justify-center mb-6">
@@ -61,7 +61,7 @@ export default function NotFound() {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-sm font-extrabold rounded-xl transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 group"
+              className="w-full sm:w-auto px-6 py-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-sm font-extrabold rounded-xl transition-all cursor-pointer  flex items-center justify-center gap-2 group"
             >
               <Home className="w-4 h-4" />
               <span>Back to Dashboard</span>

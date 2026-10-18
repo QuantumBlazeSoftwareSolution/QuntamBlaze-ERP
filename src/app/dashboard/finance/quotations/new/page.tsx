@@ -74,7 +74,7 @@ export default function NewQuotationPage() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={handleConvertToInvoice}
-            className="flex items-center gap-2 px-10 py-3 bg-accent text-[#050505] font-bold rounded-lg shadow-[0_0_20px_rgba(0,229,255,0.2)] hover:shadow-[0_0_30px_rgba(0,229,255,0.4)] transition-all"
+            className="flex items-center gap-2 px-10 py-3 bg-accent text-[#050505] font-bold rounded-lg -[0_0_20px_rgba(0,229,255,0.2)] hover:-[0_0_30px_rgba(0,229,255,0.4)] transition-all"
           >
             <ArrowRight className="w-4 h-4" />
             Convert to Invoice

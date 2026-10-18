@@ -62,7 +62,7 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -16, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className="w-full max-w-[600px] bg-[#0A0A0A] border border-[#252525] rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
+      className="w-full max-w-[600px] bg-[#0A0A0A] border border-[#252525] rounded-2xl -[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
       onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
     >
       {/* Search Input Area */}

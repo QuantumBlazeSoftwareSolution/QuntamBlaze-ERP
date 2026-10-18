@@ -153,7 +153,7 @@ export const InviteForm = () => {
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -4 }}
-                            className="absolute z-10 w-full mt-1 bg-white border border-border rounded-lg shadow-lg py-1"
+                            className="absolute z-10 w-full mt-1 bg-white border border-border rounded-lg  py-1"
                           >
                             {roleOptions.map((role) => (
                               <div

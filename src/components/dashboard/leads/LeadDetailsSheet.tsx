@@ -88,7 +88,7 @@ export function LeadDetailsSheet({ lead, onClose }: LeadDetailsSheetProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 220 }}
-            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-[500px] bg-white flex flex-col border-l border-divider shadow-2xl"
+            className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-[500px] bg-white flex flex-col border-l border-divider "
           >
             {/* Header */}
             <div className="px-6 pt-6 pb-4 border-b border-divider bg-page-bg shrink-0">
@@ -272,7 +272,7 @@ export function LeadDetailsSheet({ lead, onClose }: LeadDetailsSheetProps) {
             {/* Footer */}
             <div className="p-5 border-t border-divider bg-page-bg shrink-0 space-y-3">
               {!isWon && !isLost && (
-                <button className="w-full flex items-center justify-center gap-2 py-3 bg-accent text-white font-bold text-sm rounded-xl hover:bg-accent/90 transition-all shadow-sm shadow-accent/20">
+                <button className="w-full flex items-center justify-center gap-2 py-3 bg-accent text-white font-bold text-sm rounded-xl hover:bg-accent/90 transition-all  -accent/20">
                   <Zap className="w-4 h-4" />
                   Convert to Client
                 </button>

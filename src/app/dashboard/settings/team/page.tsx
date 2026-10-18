@@ -25,7 +25,7 @@ export default function TeamManagementPage() {
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="flex items-center gap-2 px-8 py-3.5 bg-accent/10 border border-accent/30 text-accent font-bold rounded-xl hover:bg-accent/20 transition-all shadow-lg"
+          className="flex items-center gap-2 px-8 py-3.5 bg-accent/10 border border-accent/30 text-accent font-bold rounded-xl hover:bg-accent/20 transition-all "
         >
           <UserPlus className="w-5 h-5" />+ Invite Member
         </motion.button>

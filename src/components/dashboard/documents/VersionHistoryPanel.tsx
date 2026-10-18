@@ -16,7 +16,7 @@ export function VersionHistoryPanel({ document }: { document?: Document }) {
           initial={{ x: 300, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 300, opacity: 0 }}
-          className="w-[340px] bg-white border-l border-divider h-full flex flex-col overflow-hidden shadow-2xl"
+          className="w-[340px] bg-white border-l border-divider h-full flex flex-col overflow-hidden "
         >
           <div className="p-6 border-b border-divider bg-page-bg">
             <div className="flex items-center gap-3 mb-2">
@@ -43,7 +43,7 @@ export function VersionHistoryPanel({ document }: { document?: Document }) {
                 <div
                   className={cn(
                     "absolute left-[-9px] top-0 w-4 h-4 rounded-full border-2 border-white flex items-center justify-center",
-                    i === 0 ? "bg-accent shadow-sm" : "bg-page-bg border-divider"
+                    i === 0 ? "bg-accent " : "bg-page-bg border-divider"
                   )}
                 >
                   <span

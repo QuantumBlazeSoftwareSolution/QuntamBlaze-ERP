@@ -24,7 +24,7 @@ const alertConfig = {
 
 export function OperationsAlerts() {
   return (
-    <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+    <div className="bg-white border border-border rounded-xl  overflow-hidden flex flex-col h-full">
       <div className="px-5 py-4 border-b border-divider bg-page-bg flex items-center justify-between shrink-0">
         <h3 className="text-text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-warning" />
@@ -51,7 +51,7 @@ export function OperationsAlerts() {
                 "p-4 rounded-lg border transition-all relative overflow-hidden",
                 isResolved
                   ? "bg-page-bg/50 border-divider opacity-75"
-                  : cn("bg-white shadow-sm hover:shadow-md", config.border)
+                  : cn("bg-white  ", config.border)
               )}
             >
               {/* Left accent bar for unresolved alerts */}

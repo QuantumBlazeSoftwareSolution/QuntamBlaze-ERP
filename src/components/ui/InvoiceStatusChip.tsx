@@ -58,14 +58,14 @@ export function InvoiceStatusChip({ status }: { status: InvoiceStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-[0.1em] uppercase border shadow-[0_0_10px_rgba(0,0,0,0.2)]",
+        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-[0.1em] uppercase border -[0_0_10px_rgba(0,0,0,0.2)]",
         config.borderColor,
         config.textColor,
         config.bgColor
       )}
     >
       <span
-        className={cn("w-1.5 h-1.5 rounded-full shadow-[0_0_8px_currentColor]", config.dotColor)}
+        className={cn("w-1.5 h-1.5 rounded-full -[0_0_8px_currentColor]", config.dotColor)}
       />
       {config.label}
     </span>

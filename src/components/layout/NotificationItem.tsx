@@ -18,7 +18,7 @@ function renderNotificationText(text: string) {
         <IDChip
           key={index}
           id={part}
-          className="px-1 py-0 shadow-none border-none bg-accent/10 hover:bg-accent/20 -ml-0.5 mr-0.5 inline-flex"
+          className="px-1 py-0 -none border-none bg-accent/10 hover:bg-accent/20 -ml-0.5 mr-0.5 inline-flex"
         />
       );
     }

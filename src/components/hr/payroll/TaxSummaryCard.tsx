@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function TaxSummaryCard() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">

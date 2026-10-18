@@ -58,8 +58,8 @@ export function KanbanCard({ task, isOverlay }: KanbanCardProps) {
       {...listeners}
       onClick={() => openTask(task.id)}
       className={cn(
-        "bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-sm hover:border-[#CBD5E1] transition-all cursor-grab active:cursor-grabbing group select-none",
-        isOverlay && "cursor-grabbing shadow-2xl ring-2 ring-[#10B981]/20",
+        "bg-white border border-[#E2E8F0] rounded-xl p-4  hover:border-[#CBD5E1] transition-all cursor-grab active:cursor-grabbing group select-none",
+        isOverlay && "cursor-grabbing  ring-2 ring-[#10B981]/20",
         isDragging && "opacity-50"
       )}
     >

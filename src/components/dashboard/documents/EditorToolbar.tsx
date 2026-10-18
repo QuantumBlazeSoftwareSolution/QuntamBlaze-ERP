@@ -36,7 +36,7 @@ const ToolbarButton = ({
     className={cn(
       "p-2 rounded-lg transition-all",
       active
-        ? "bg-accent/20 text-accent shadow-[0_0_10px_rgba(0,229,255,0.2)]"
+        ? "bg-accent/20 text-accent -[0_0_10px_rgba(0,229,255,0.2)]"
         : "text-text-muted hover:bg-white/5 hover:text-text-primary"
     )}
   >

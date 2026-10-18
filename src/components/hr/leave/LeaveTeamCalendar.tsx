@@ -30,7 +30,7 @@ const MOCK_LEAVES = [
 
 export function LeaveTeamCalendar() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm flex flex-col h-full">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  flex flex-col h-full">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Team Leave Calendar</h3>
@@ -83,7 +83,7 @@ export function LeaveTeamCalendar() {
                     className={cn(
                       "text-[11px] font-black w-6 h-6 flex items-center justify-center rounded-lg transition-colors",
                       holiday
-                        ? "bg-red-500 text-white shadow-sm"
+                        ? "bg-red-500 text-white "
                         : isWeekend
                           ? "text-[#94A3B8]"
                           : "text-[#0F172A]"
@@ -160,7 +160,7 @@ function LegendItem({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <div className={cn("w-3 h-3 rounded flex items-center justify-center shadow-sm", color)}>
+      <div className={cn("w-3 h-3 rounded flex items-center justify-center ", color)}>
         {isIcon}
       </div>
       <span className="text-[9px] font-black text-[#94A3B8] uppercase tracking-tighter">

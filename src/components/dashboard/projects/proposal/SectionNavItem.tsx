@@ -55,7 +55,7 @@ export function SectionNavItem({ id, type, label, isActive, onClick }: SectionNa
         isActive
           ? "bg-accent/5 border-accent/20 text-text-primary"
           : "bg-transparent border-transparent text-text-muted hover:bg-white/5 hover:text-text-secondary",
-        isDragging && "opacity-50 scale-105 shadow-2xl bg-bg-card border-accent/50"
+        isDragging && "opacity-50 scale-105  bg-bg-card border-accent/50"
       )}
       onClick={onClick}
     >
@@ -71,7 +71,7 @@ export function SectionNavItem({ id, type, label, isActive, onClick }: SectionNa
       <span className="text-[13px] font-bold tracking-tight">{label}</span>
 
       {isActive && (
-        <div className="ml-auto w-1 h-4 bg-accent rounded-full shadow-[0_0_8px_rgba(0,229,255,0.8)]" />
+        <div className="ml-auto w-1 h-4 bg-accent rounded-full -[0_0_8px_rgba(0,229,255,0.8)]" />
       )}
     </div>
   );

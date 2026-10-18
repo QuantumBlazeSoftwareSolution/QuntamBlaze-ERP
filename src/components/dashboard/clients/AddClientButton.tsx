@@ -67,7 +67,7 @@ export function AddClientButton() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-5 py-2.5 bg-accent text-white font-bold text-[13px] rounded hover:bg-accent-hover transition-all shadow-sm"
+        className="flex items-center gap-2 px-5 py-2.5 bg-accent text-white font-bold text-[13px] rounded hover:bg-accent-hover transition-all "
       >
         <Plus className="w-4 h-4" />
         Add New Client
@@ -88,7 +88,7 @@ export function AddClientButton() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-surface-white border border-border rounded-2xl overflow-hidden shadow-xl"
+              className="relative w-full max-w-lg bg-surface-white border border-border rounded-2xl overflow-hidden "
             >
               <div className="p-6 border-b border-border flex items-center justify-between bg-surface-white">
                 <div>

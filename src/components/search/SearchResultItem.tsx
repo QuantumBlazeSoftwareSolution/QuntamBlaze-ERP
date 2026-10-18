@@ -22,13 +22,13 @@ export function SearchResultItem({
       className={cn(
         "flex items-center justify-between p-3 rounded-lg cursor-pointer transition-all border-l-2",
         isSelected
-          ? "bg-accent/5 border-accent shadow-[inset_1px_1px_0_rgba(0,229,255,0.05)]"
+          ? "bg-accent/5 border-accent -[inset_1px_1px_0_rgba(0,229,255,0.05)]"
           : "bg-transparent border-transparent hover:bg-bg-surface"
       )}
     >
       <div className="flex items-center gap-4">
         {/* Entity Icon */}
-        <div className="w-8 h-8 rounded bg-bg-surface border border-border flex items-center justify-center text-text-secondary shadow-[inset_1px_1px_0_rgba(255,255,255,0.02)]">
+        <div className="w-8 h-8 rounded bg-bg-surface border border-border flex items-center justify-center text-text-secondary -[inset_1px_1px_0_rgba(255,255,255,0.02)]">
           <EntityIcon type={entity.type} className="w-4 h-4" />
         </div>
 

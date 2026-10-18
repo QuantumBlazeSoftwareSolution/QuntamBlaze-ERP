@@ -135,7 +135,7 @@ export function NewProjectModal() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="relative bg-white border border-[#E2E8F0] rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-full"
+        className="relative bg-white border border-[#E2E8F0] rounded-3xl  w-full max-w-2xl overflow-hidden flex flex-col max-h-full"
       >
         {/* Header */}
         <div className="px-8 py-6 border-b border-[#F1F5F9] flex items-center justify-between">
@@ -167,7 +167,7 @@ export function NewProjectModal() {
                   className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-2xl p-4 flex items-center justify-between overflow-hidden"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#10B981] flex items-center justify-center text-white shadow-lg shadow-[#10B981]/20">
+                    <div className="w-10 h-10 rounded-xl bg-[#10B981] flex items-center justify-center text-white  -[#10B981]/20">
                       <Wand2 className="w-5 h-5" />
                     </div>
                     <div>
@@ -248,7 +248,7 @@ export function NewProjectModal() {
                         initial={{ opacity: 0, y: -5 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -5 }}
-                        className="absolute z-10 w-full mt-2 bg-white border border-[#E2E8F0] rounded-xl shadow-xl max-h-48 overflow-y-auto custom-scrollbar"
+                        className="absolute z-10 w-full mt-2 bg-white border border-[#E2E8F0] rounded-xl  max-h-48 overflow-y-auto custom-scrollbar"
                       >
                         {clientResults.length > 0 ? (
                           clientResults.map((client) => (
@@ -299,7 +299,7 @@ export function NewProjectModal() {
                       className={cn(
                         "flex-1 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all",
                         watch("type") === type
-                          ? "bg-white text-[#10B981] shadow-sm"
+                          ? "bg-white text-[#10B981] "
                           : "text-[#94A3B8] hover:text-[#475569]"
                       )}
                     >
@@ -442,7 +442,7 @@ export function NewProjectModal() {
             type="submit"
             form="new-project-form"
             disabled={isSubmitting}
-            className="px-8 py-3 rounded-xl bg-[#10B981] text-white text-xs font-black uppercase tracking-[0.2em] shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] transition-all disabled:opacity-50 disabled:scale-100 flex items-center gap-3"
+            className="px-8 py-3 rounded-xl bg-[#10B981] text-white text-xs font-black uppercase tracking-[0.2em]  -[#10B981]/20 hover:scale-[1.02] transition-all disabled:opacity-50 disabled:scale-100 flex items-center gap-3"
           >
             {isSubmitting ? "Calibrating..." : "Initiate Project"}
             <Plus className="w-4 h-4" />

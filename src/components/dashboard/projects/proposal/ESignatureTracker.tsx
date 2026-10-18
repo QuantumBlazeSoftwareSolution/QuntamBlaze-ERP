@@ -22,7 +22,7 @@ function Step({ label, status, timestamp, user, isLast }: StepProps) {
             status === "complete"
               ? "bg-success border-success text-[#050505]"
               : status === "current"
-                ? "bg-accent/10 border-accent text-accent shadow-[0_0_15px_rgba(0,229,255,0.3)]"
+                ? "bg-accent/10 border-accent text-accent -[0_0_15px_rgba(0,229,255,0.3)]"
                 : "bg-white/5 border-border text-text-muted"
           )}
         >

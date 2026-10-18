@@ -210,7 +210,7 @@ function PipelineColumn({ stage, children }: { stage: PipelineStage; children: R
       ref={setNodeRef}
       className={cn(
         "flex-1 bg-white/50 border border-[#E2E8F0] rounded-xl p-3 space-y-3 overflow-y-auto scrollbar-hide transition-all duration-200 min-h-[200px] flex flex-col justify-start",
-        isOver && "bg-slate-50 border-slate-300 ring-2 ring-[#10B981]/10 shadow-inner",
+        isOver && "bg-slate-50 border-slate-300 ring-2 ring-[#10B981]/10 -inner",
         stage === "Hired" && "bg-emerald-50/30 border-emerald-100",
         stage === "Rejected" && "bg-slate-50/50"
       )}

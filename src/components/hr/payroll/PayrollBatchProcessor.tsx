@@ -55,7 +55,7 @@ export function PayrollBatchProcessor() {
   };
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <div className="flex items-center gap-2 mb-1">
@@ -71,10 +71,10 @@ export function PayrollBatchProcessor() {
             onClick={startRun}
             disabled={isProcessing}
             className={cn(
-              "flex items-center gap-2 px-6 py-2.5 rounded-xl text-white text-[10px] font-black uppercase tracking-widest shadow-lg transition-all",
+              "flex items-center gap-2 px-6 py-2.5 rounded-xl text-white text-[10px] font-black uppercase tracking-widest  transition-all",
               isProcessing
                 ? "bg-[#CBD5E1] cursor-not-allowed"
-                : "bg-blue-600 shadow-blue-600/20 hover:scale-[1.02]"
+                : "bg-blue-600 -blue-600/20 hover:scale-[1.02]"
             )}
           >
             {isProcessing ? (
@@ -183,7 +183,7 @@ export function PayrollBatchProcessor() {
             </p>
           </div>
         </div>
-        <button className="px-6 py-2.5 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-[#0F172A]/20 hover:scale-[1.02] transition-all flex items-center gap-2">
+        <button className="px-6 py-2.5 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest  -[#0F172A]/20 hover:scale-[1.02] transition-all flex items-center gap-2">
           Proceed to Disbursement
           <ChevronRight className="w-4 h-4" />
         </button>

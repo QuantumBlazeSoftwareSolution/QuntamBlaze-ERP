@@ -143,7 +143,7 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+          className="relative w-full max-w-2xl bg-white rounded-2xl  overflow-hidden flex flex-col max-h-[90vh]"
         >
           {/* Header */}
           <div className="p-6 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
@@ -252,7 +252,7 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
                         className={cn(
                           "flex-1 py-2 text-[10px] font-bold rounded-lg transition-all cursor-pointer",
                           employmentType === type
-                            ? "bg-white text-[#10B981] shadow-sm"
+                            ? "bg-white text-[#10B981] "
                             : "text-[#64748B] hover:text-[#475569]"
                         )}
                       >
@@ -275,7 +275,7 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
                         className={cn(
                           "flex-1 py-2 text-[10px] font-bold rounded-lg transition-all cursor-pointer",
                           workLocationType === type
-                            ? "bg-white text-[#10B981] shadow-sm"
+                            ? "bg-white text-[#10B981] "
                             : "text-[#64748B] hover:text-[#475569]"
                         )}
                       >
@@ -406,7 +406,7 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
               <button
                 type="submit"
                 disabled={loading}
-                className="px-8 py-2.5 rounded-xl text-sm font-bold bg-[#10B981] text-white shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                className="px-8 py-2.5 rounded-xl text-sm font-bold bg-[#10B981] text-white  -[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
               >
                 {loading ? "Posting Job..." : "Post Opening"}
               </button>

@@ -46,7 +46,7 @@ export default function LeaveManagementPage() {
               <Calendar className="w-4 h-4 text-[#94A3B8]" />
               Leave Calendar
             </button>
-            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-600/20 hover:scale-[1.02] transition-all">
+            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold  -blue-600/20 hover:scale-[1.02] transition-all">
               <Settings className="w-4 h-4" />
               Global Settings
             </button>
@@ -101,7 +101,7 @@ export default function LeaveManagementPage() {
               <DepartmentAvailabilityMatrix />
             ) : (
               <>
-                <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+                <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
                   <h4 className="text-sm font-black text-[#0F172A] uppercase tracking-widest mb-6">
                     Leave Distribution
                   </h4>
@@ -152,7 +152,7 @@ function TabButton({
       className={cn(
         "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
         active
-          ? "bg-[#0F172A] text-white shadow-lg shadow-[#0F172A]/20"
+          ? "bg-[#0F172A] text-white  -[#0F172A]/20"
           : "text-[#64748B] hover:text-[#0F172A]"
       )}
     >

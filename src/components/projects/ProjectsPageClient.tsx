@@ -81,7 +81,7 @@ export function ProjectsPageClient({ initialProjects }: ProjectsPageClientProps)
           <div className="pb-6 space-y-6">
             <ProjectStatusDonut data={dynamicStatusDistribution} />
 
-            <div className="bg-white border border-border rounded-xl p-6 shadow-sm">
+            <div className="bg-white border border-border rounded-xl p-6 ">
               <h3 className="text-xs font-bold uppercase tracking-widest text-text-muted mb-6">
                 Top Active Projects
               </h3>

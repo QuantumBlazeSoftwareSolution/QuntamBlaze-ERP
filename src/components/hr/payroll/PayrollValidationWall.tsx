@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function PayrollValidationWall() {
   return (
-    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col shadow-xl">
+    <div className="bg-[#0F172A] rounded-3xl p-8 text-white h-full flex flex-col ">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-white font-bold flex items-center gap-2">
@@ -79,7 +79,7 @@ function ValidationItem({
     <div className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 group hover:border-white/10 transition-all">
       <div
         className={cn(
-          "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm",
+          "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ",
           status === "success"
             ? "bg-[#10B981]/20 text-[#10B981]"
             : status === "warning"

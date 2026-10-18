@@ -76,7 +76,7 @@ function SortableChecklistItem({ id, item, onToggle }: SortableChecklistItemProp
       ref={setNodeRef}
       style={style}
       className={`flex items-center justify-between gap-3 px-4 py-3 hover:bg-page-bg/40 transition-colors select-none ${
-        isDragging ? "bg-page-bg/30 cursor-grabbing shadow-sm" : ""
+        isDragging ? "bg-page-bg/30 cursor-grabbing " : ""
       }`}
     >
       <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -520,7 +520,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-16 font-sans">
       {/* ─── Profile Glass Card ────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-3xl bg-white border border-border/80 shadow-lg p-8 flex flex-col md:flex-row gap-8 items-center">
+      <div className="relative overflow-hidden rounded-3xl bg-white border border-border/80  p-8 flex flex-col md:flex-row gap-8 items-center">
         {/* Dynamic decorative backdrop gradient */}
         <div
           className="absolute -right-24 -top-24 w-96 h-96 rounded-full blur-3xl opacity-15 pointer-events-none"
@@ -529,7 +529,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
 
         {/* Large Initials Avatar */}
         <div
-          className="w-24 h-24 rounded-2xl flex items-center justify-center text-3xl font-black relative overflow-hidden shadow-inner shrink-0 border"
+          className="w-24 h-24 rounded-2xl flex items-center justify-center text-3xl font-black relative overflow-hidden -inner shrink-0 border"
           style={{
             backgroundColor: `${displayRoleColor}15`,
             borderColor: `${displayRoleColor}30`,
@@ -584,7 +584,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
 
       {/* ─── Task Statistics ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
-        <div className="bg-white border border-border/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+        <div className="bg-white border border-border/80 rounded-2xl p-6   transition-all flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
             <ListTodo className="w-6 h-6" />
           </div>
@@ -598,7 +598,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
           </div>
         </div>
 
-        <div className="bg-white border border-border/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+        <div className="bg-white border border-border/80 rounded-2xl p-6   transition-all flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
             <Clock className="w-6 h-6" />
           </div>
@@ -612,7 +612,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
           </div>
         </div>
 
-        <div className="bg-white border border-border/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex items-center gap-4">
+        <div className="bg-white border border-border/80 rounded-2xl p-6   transition-all flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
             <CheckCircle className="w-6 h-6" />
           </div>
@@ -624,7 +624,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
           </div>
         </div>
 
-        <div className="bg-white border border-border/80 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+        <div className="bg-white border border-border/80 rounded-2xl p-6   transition-all">
           <div className="flex justify-between items-center mb-2">
             <span className="text-xs text-text-muted font-bold uppercase tracking-wider">
               Productivity Rate
@@ -645,7 +645,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
       </div>
 
       {/* ─── Personal Task Management Board ───────────────────────────────── */}
-      <div className="bg-white border border-border/85 rounded-3xl p-8 shadow-sm space-y-6">
+      <div className="bg-white border border-border/85 rounded-3xl p-8  space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-divider pb-5">
           <div>
             <h2 className="text-xl font-bold text-text-primary font-outfit flex items-center gap-2">
@@ -659,7 +659,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-accent hover:bg-accent-hover transition-colors rounded-xl shadow-md cursor-pointer border-0"
+            className="flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-accent hover:bg-accent-hover transition-colors rounded-xl  cursor-pointer border-0"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Task</span>
@@ -751,8 +751,8 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
                       transition={{ duration: 0.2 }}
                       className={`border rounded-2xl bg-white transition-all overflow-hidden ${
                         isExpanded
-                          ? "border-accent/30 shadow-md"
-                          : "border-border/80 hover:border-border-hover shadow-sm"
+                          ? "border-accent/30 "
+                          : "border-border/80 hover:border-border-hover "
                       }`}
                     >
                       {/* Main Task Card Header */}
@@ -978,7 +978,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="relative w-full max-w-xl bg-white border border-border/80 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]"
+              className="relative w-full max-w-xl bg-white border border-border/80 rounded-2xl  overflow-hidden z-10 flex flex-col max-h-[85vh]"
             >
               <div className="px-6 py-5 border-b border-divider bg-page-bg/10 flex items-center justify-between">
                 <div>
@@ -1136,7 +1136,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
                   <button
                     type="submit"
                     disabled={isSubmitting || !newTitle.trim()}
-                    className="flex items-center gap-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white transition-colors rounded-xl text-xs font-bold cursor-pointer shadow-md border-0"
+                    className="flex items-center gap-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white transition-colors rounded-xl text-xs font-bold cursor-pointer  border-0"
                   >
                     {isSubmitting ? (
                       <>
@@ -1175,7 +1175,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="relative w-full max-w-xl bg-white border border-border/80 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]"
+              className="relative w-full max-w-xl bg-white border border-border/80 rounded-2xl  overflow-hidden z-10 flex flex-col max-h-[85vh]"
             >
               <div className="px-6 py-5 border-b border-divider bg-page-bg/10 flex items-center justify-between">
                 <div>
@@ -1361,7 +1361,7 @@ export default function ProfileClient({ session, initialTasks }: ProfileClientPr
                   <button
                     type="submit"
                     disabled={isSubmitting || !editTitle.trim()}
-                    className="flex items-center gap-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white transition-colors rounded-xl text-xs font-bold cursor-pointer shadow-md border-0"
+                    className="flex items-center gap-1 px-4 py-2 bg-accent hover:bg-accent-hover text-white transition-colors rounded-xl text-xs font-bold cursor-pointer  border-0"
                   >
                     {isSubmitting ? (
                       <>

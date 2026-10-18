@@ -53,7 +53,7 @@ export function ProjectsTab({ client }: { client: ClientDetail }) {
                   </span>
                   <div className="w-32 h-1.5 bg-white/5 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-accent shadow-[0_0_8px_rgba(0,229,255,0.5)]"
+                      className="h-full bg-accent -[0_0_8px_rgba(0,229,255,0.5)]"
                       style={{ width: `${project.progress}%` }}
                     />
                   </div>

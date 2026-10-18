@@ -55,7 +55,7 @@ export default function ReceiptsPage() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 px-6 py-3 bg-white/5 border border-border text-text-primary font-bold rounded-xl hover:bg-white/10 transition-all shadow-lg"
+          className="flex items-center gap-2 px-6 py-3 bg-white/5 border border-border text-text-primary font-bold rounded-xl hover:bg-white/10 transition-all "
         >
           <Plus className="w-4 h-4 text-accent" />
           Log New Receipt

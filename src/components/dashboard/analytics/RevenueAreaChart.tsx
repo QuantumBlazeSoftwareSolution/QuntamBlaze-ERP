@@ -28,7 +28,7 @@ const formatK = (value: number) => `$${(value / 1000).toFixed(0)}K`;
 const CustomTooltip = ({ active, payload, label }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-white border border-border rounded-xl p-4 shadow-lg min-w-[160px]">
+      <div className="bg-white border border-border rounded-xl p-4  min-w-[160px]">
         <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-2">
           {label}
         </p>
@@ -57,7 +57,7 @@ export function RevenueAreaChart({ data }: RevenueAreaChartProps) {
   const isPositive = lastMonth.revenue >= prevMonth.revenue;
 
   return (
-    <div className="bg-white border border-border rounded-2xl p-6 shadow-sm">
+    <div className="bg-white border border-border rounded-2xl p-6 ">
       <div className="flex items-start justify-between mb-6">
         <div>
           <h3 className="text-sm font-bold text-text-primary">Revenue vs Target</h3>

@@ -16,7 +16,7 @@ import { IDChip } from "@/components/ui/IDChip";
 
 export function PayslipGenerator() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-10 shadow-sm flex flex-col items-center">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-10  flex flex-col items-center">
       <div className="w-full flex items-center justify-between mb-10 border-b border-[#F1F5F9] pb-6">
         <div>
           <h3 className="text-[#0F172A] font-black text-xl flex items-center gap-2">
@@ -33,7 +33,7 @@ export function PayslipGenerator() {
           <button className="p-2.5 rounded-xl border border-[#F1F5F9] text-[#64748B] hover:bg-[#F8FAFC] transition-all">
             <Printer className="w-4 h-4" />
           </button>
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-600/20 hover:scale-[1.02] transition-all">
+          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest  -blue-600/20 hover:scale-[1.02] transition-all">
             <Download className="w-4 h-4" />
             Download PDF
           </button>
@@ -98,7 +98,7 @@ export function PayslipGenerator() {
           </section>
         </div>
 
-        <div className="bg-[#0F172A] rounded-2xl p-6 flex items-center justify-between text-white shadow-xl shadow-[#0F172A]/10">
+        <div className="bg-[#0F172A] rounded-2xl p-6 flex items-center justify-between text-white  -[#0F172A]/10">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">
               Net Payable Amount

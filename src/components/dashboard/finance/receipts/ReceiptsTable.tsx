@@ -104,7 +104,7 @@ export function ReceiptsTable({ data }: { data: Receipt[] }) {
   });
 
   return (
-    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden shadow-xl">
+    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden ">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>

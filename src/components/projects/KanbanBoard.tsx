@@ -61,7 +61,7 @@ export function KanbanBoard() {
                 }}
               >
                 {activeTask ? (
-                  <div className="rotate-1 scale-105 shadow-2xl">
+                  <div className="rotate-1 scale-105 ">
                     <KanbanCard task={activeTask} isOverlay />
                   </div>
                 ) : null}

@@ -51,7 +51,7 @@ export default function OnboardingPage() {
                 className={cn(
                   "p-2 rounded-lg transition-all",
                   view === "kanban"
-                    ? "bg-white text-[#10B981] shadow-sm"
+                    ? "bg-white text-[#10B981] "
                     : "text-[#94A3B8] hover:text-[#475569]"
                 )}
               >
@@ -62,14 +62,14 @@ export default function OnboardingPage() {
                 className={cn(
                   "p-2 rounded-lg transition-all",
                   view === "list"
-                    ? "bg-white text-[#10B981] shadow-sm"
+                    ? "bg-white text-[#10B981] "
                     : "text-[#94A3B8] hover:text-[#475569]"
                 )}
               >
                 <List className="w-4 h-4" />
               </button>
             </div>
-            <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] transition-all">
+            <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] transition-all">
               <PlusCircle className="w-4 h-4" />
               <span>New Onboarding</span>
             </button>
@@ -118,7 +118,7 @@ export default function OnboardingPage() {
           </div>
           <div className="xl:col-span-1 space-y-8">
             <WelcomeKitStatus />
-            <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-sm">
+            <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 ">
               <h3 className="text-[#0F172A] font-bold text-sm mb-4">Upcoming Milestones</h3>
               <div className="space-y-4">
                 <MilestoneItem label="30-Day Check" person="Alex Mercer" date="June 15" />
@@ -139,7 +139,7 @@ export default function OnboardingPage() {
 
 function StatCard({ label, value, trend, icon: Icon, color, bg }: any) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6   transition-all">
       <div className="flex items-center justify-between mb-4">
         <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", bg, color)}>
           <Icon className="w-5 h-5" />

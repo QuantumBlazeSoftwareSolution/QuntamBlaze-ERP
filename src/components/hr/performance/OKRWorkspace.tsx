@@ -62,7 +62,7 @@ const MOCK_GOALS = [
 
 export function OKRWorkspace() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Objectives & Key Results (OKRs)</h3>
@@ -71,7 +71,7 @@ export function OKRWorkspace() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all shadow-lg shadow-[#0F172A]/20">
+          <button className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] transition-all  -[#0F172A]/20">
             <Plus className="w-4 h-4" />
             New Objective
           </button>
@@ -104,7 +104,7 @@ export function OKRWorkspace() {
 
             <div className="h-1.5 bg-white rounded-full overflow-hidden mb-10 border border-[#F1F5F9]">
               <div
-                className="h-full bg-blue-600 rounded-full transition-all duration-1000 shadow-[0_0_10px_rgba(37,99,235,0.2)]"
+                className="h-full bg-blue-600 rounded-full transition-all duration-1000 -[0_0_10px_rgba(37,99,235,0.2)]"
                 style={{ width: `${goal.progress}%` }}
               />
             </div>

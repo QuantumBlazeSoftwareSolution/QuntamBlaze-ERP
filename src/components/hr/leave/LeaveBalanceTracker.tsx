@@ -32,7 +32,7 @@ export function LeaveBalanceTracker() {
         return (
           <div
             key={item.type}
-            className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm hover:shadow-md transition-all"
+            className="bg-white border border-[#E2E8F0] rounded-3xl p-6   transition-all"
           >
             <div className="flex items-center justify-between mb-4">
               <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center", item.bg)}>

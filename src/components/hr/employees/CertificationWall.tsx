@@ -44,7 +44,7 @@ const CERTS = [
 
 export function CertificationWall() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Certification Wall</h3>
@@ -71,7 +71,7 @@ export function CertificationWall() {
             <div className="flex items-start justify-between mb-4">
               <div
                 className={cn(
-                  "w-12 h-12 rounded-xl flex items-center justify-center font-black text-xs shadow-sm",
+                  "w-12 h-12 rounded-xl flex items-center justify-center font-black text-xs ",
                   cert.status === "expiring" ? "bg-white text-red-600" : "bg-[#0F172A] text-white"
                 )}
               >

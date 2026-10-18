@@ -23,7 +23,7 @@ export function KanbanFilterBar() {
 
       <div className="flex items-center gap-3">
         <div className="flex items-center p-1 bg-[#F1F5F9] rounded-xl border border-[#E2E8F0]">
-          <button className="p-1.5 rounded-lg bg-white shadow-sm text-[#10B981]">
+          <button className="p-1.5 rounded-lg bg-white  text-[#10B981]">
             <LayoutGrid className="w-4 h-4" />
           </button>
           <button className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#475569]">

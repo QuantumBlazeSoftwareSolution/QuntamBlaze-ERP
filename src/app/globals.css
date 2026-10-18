@@ -36,7 +36,8 @@
   /* Alias used by sidebar tooltip */
   --color-bg-card: #FFFFFF;
 
-  --font-primary: 'Inter', system-ui, sans-serif;
+  /* Primary typography set to Plus Jakarta Sans */
+  --font-primary: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   
   --font-sans: var(--font-primary);
@@ -51,7 +52,8 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-primary);
-  font-feature-settings: "rlig" 1, "calt" 1;
+  letter-spacing: -0.011em;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

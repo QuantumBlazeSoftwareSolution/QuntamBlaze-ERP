@@ -62,7 +62,7 @@ function OrgNode({ node, isRoot }: { node: any; isRoot?: boolean }) {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className={cn(
-          "w-56 p-4 rounded-2xl border-2 shadow-sm transition-all relative z-10",
+          "w-56 p-4 rounded-2xl border-2  transition-all relative z-10",
           isRoot
             ? "bg-[#0F172A] border-[#0F172A] text-white"
             : "bg-white border-[#F1F5F9] hover:border-blue-400"
@@ -125,7 +125,7 @@ function OrgNode({ node, isRoot }: { node: any; isRoot?: boolean }) {
 
 function ControlButton({ icon: Icon }: { icon: any }) {
   return (
-    <button className="p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#94A3B8] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-all shadow-sm">
+    <button className="p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#94A3B8] hover:text-[#0F172A] hover:border-[#CBD5E1] transition-all ">
       <Icon className="w-4 h-4" />
     </button>
   );

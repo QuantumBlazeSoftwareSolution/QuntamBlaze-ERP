@@ -14,7 +14,7 @@ export function ClientQuickStats({ client }: ClientQuickStatsProps) {
   return (
     <div className="space-y-6 sticky top-24">
       {/* Main Stats Card */}
-      <div className="bg-bg-card border border-border rounded-2xl p-6 shadow-2xl relative overflow-hidden group">
+      <div className="bg-bg-card border border-border rounded-2xl p-6  relative overflow-hidden group">
         {/* Subtle Accent Glow */}
         <div className="absolute -right-20 -top-20 w-40 h-40 bg-accent/5 rounded-full blur-[80px]" />
 
@@ -34,7 +34,7 @@ export function ClientQuickStats({ client }: ClientQuickStatsProps) {
               ${(client.totalBilled / 1000000).toFixed(1)}M
             </p>
             <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
-              <div className="h-full bg-accent w-[72%] shadow-[0_0_10px_rgba(0,229,255,0.5)]" />
+              <div className="h-full bg-accent w-[72%] -[0_0_10px_rgba(0,229,255,0.5)]" />
             </div>
           </div>
 

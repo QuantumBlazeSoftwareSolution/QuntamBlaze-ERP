@@ -14,7 +14,7 @@ export function ProjectsTable({ statusFilter, clientFilter, projects = [] }: Pro
   const { table } = useProjectsTable(statusFilter, clientFilter, projects);
 
   return (
-    <div className="w-full overflow-x-auto rounded-xl border border-divider bg-white shadow-sm">
+    <div className="w-full overflow-x-auto rounded-xl border border-divider bg-white ">
       <table className="w-full min-w-[900px]">
         {/* Header */}
         <thead>

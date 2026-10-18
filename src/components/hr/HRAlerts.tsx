@@ -19,7 +19,7 @@ export function HRAlerts() {
         <div
           key={alert.id}
           className={cn(
-            "border-l-4 rounded-r-xl p-4 flex items-start gap-3 shadow-sm",
+            "border-l-4 rounded-r-xl p-4 flex items-start gap-3 ",
             colorClasses[alert.color]
           )}
         >

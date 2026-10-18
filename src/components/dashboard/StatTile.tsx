@@ -18,7 +18,7 @@ export const StatTile = ({ label, value, trend, sparkline }: StatTileProps) => {
   const isPositive = trend >= 0;
 
   return (
-    <div className="bg-white border border-border rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white border border-border rounded-xl p-5   transition-">
       <div className="flex justify-between items-start mb-4">
         <div>
           <p className="text-text-secondary text-sm font-medium mb-1">{label}</p>

@@ -57,7 +57,7 @@ export const ClientDetailsSheet = ({ client, onClose }: ClientDetailsSheetProps)
 
               <div className="flex items-center gap-4">
                 <div
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold text-[#0F172A] shadow-sm border border-border"
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold text-[#0F172A]  border border-border"
                   style={{ backgroundColor: getColorFromString(client.name) }}
                 >
                   {getInitials(client.name)}
@@ -226,7 +226,7 @@ export const ClientDetailsSheet = ({ client, onClose }: ClientDetailsSheetProps)
             <div className="p-6 border-t border-divider bg-page-bg">
               <button
                 onClick={() => setIsEditModalOpen(true)}
-                className="w-full py-3 bg-white border border-border text-text-primary font-bold text-sm rounded-lg hover:bg-page-bg transition-colors shadow-sm"
+                className="w-full py-3 bg-white border border-border text-text-primary font-bold text-sm rounded-lg hover:bg-page-bg transition-colors "
               >
                 Edit Client Profile
               </button>

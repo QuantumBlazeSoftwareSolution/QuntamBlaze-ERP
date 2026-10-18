@@ -23,14 +23,14 @@ export function DocumentListActions() {
       </div>
 
       <div className="flex items-center gap-4">
-        <button className="flex items-center gap-2 px-5 py-2.5 bg-page-bg border border-border text-text-primary font-bold text-[13px] rounded-xl hover:bg-white transition-all shadow-sm">
+        <button className="flex items-center gap-2 px-5 py-2.5 bg-page-bg border border-border text-text-primary font-bold text-[13px] rounded-xl hover:bg-white transition-all ">
           <Upload className="w-4 h-4 text-text-muted" />
           UPLOAD
         </button>
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="flex items-center gap-2 px-6 py-2.5 bg-accent text-white font-bold text-[13px] rounded-xl shadow-sm shadow-accent/20 hover:bg-accent/90 transition-all"
+          className="flex items-center gap-2 px-6 py-2.5 bg-accent text-white font-bold text-[13px] rounded-xl  -accent/20 hover:bg-accent/90 transition-all"
         >
           <Plus className="w-4 h-4" />
           NEW DOCUMENT

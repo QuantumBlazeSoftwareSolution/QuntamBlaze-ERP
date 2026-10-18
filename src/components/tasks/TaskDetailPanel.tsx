@@ -50,7 +50,7 @@ export function TaskDetailPanel() {
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        className="fixed top-0 right-0 h-full w-[520px] bg-[#0F172A] border-l border-white/5 shadow-2xl z-[120] flex flex-col text-white"
+        className="fixed top-0 right-0 h-full w-[520px] bg-[#0F172A] border-l border-white/5  z-[120] flex flex-col text-white"
       >
         {/* Header Section */}
         <div className="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-[#0F172A]/50 backdrop-blur-xl sticky top-0 z-20">
@@ -136,7 +136,7 @@ export function TaskDetailPanel() {
                     <div className="group relative">
                       <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black cursor-pointer hover:bg-emerald-500/20 transition-all w-full justify-between">
                         <div className="flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                          <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 -[0_0_8px_rgba(16,185,129,0.5)]" />
                           IN PROGRESS
                         </div>
                         <ChevronDown className="w-3 h-3 text-emerald-500/50" />
@@ -158,7 +158,7 @@ export function TaskDetailPanel() {
                           <div
                             key={i}
                             className={cn(
-                              "w-7 h-7 rounded-lg border-2 border-[#0F172A] flex items-center justify-center text-[9px] font-black shadow-lg",
+                              "w-7 h-7 rounded-lg border-2 border-[#0F172A] flex items-center justify-center text-[9px] font-black ",
                               i === 0 ? "bg-emerald-500" : i === 1 ? "bg-blue-500" : "bg-violet-500"
                             )}
                           >
@@ -283,7 +283,7 @@ export function TaskDetailPanel() {
                       placeholder="Discuss this task or @mention team..."
                       className="w-full bg-white/5 border border-white/5 rounded-2xl p-4 pr-16 text-sm font-medium text-slate-200 placeholder:text-slate-600 outline-none focus:border-emerald-500/30 transition-all resize-none h-24"
                     />
-                    <button className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:scale-105 transition-all">
+                    <button className="absolute bottom-4 right-4 p-2.5 rounded-xl bg-emerald-500 text-white  -emerald-500/20 hover:scale-105 transition-all">
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
@@ -305,7 +305,7 @@ export function TaskDetailPanel() {
           </div>
           <button
             onClick={closeTask}
-            className="px-8 py-3 rounded-2xl bg-emerald-500 text-white text-xs font-black uppercase tracking-[0.15em] shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="px-8 py-3 rounded-2xl bg-emerald-500 text-white text-xs font-black uppercase tracking-[0.15em]  -emerald-500/20 hover:bg-emerald-400 hover:scale-[1.02] active:scale-[0.98] transition-all"
           >
             Finalize Updates
           </button>
@@ -387,7 +387,7 @@ function ActivityLogEntry({ user, initials, color, action, target, time }: any) 
     <div className="flex items-start gap-4">
       <div
         className={cn(
-          "w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-black text-white shrink-0 shadow-lg",
+          "w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-black text-white shrink-0 ",
           color
         )}
       >
@@ -414,7 +414,7 @@ function CommentEntry({ user, initials, color, message, time }: any) {
     <div className="flex gap-4">
       <div
         className={cn(
-          "w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-black text-white shrink-0 shadow-lg",
+          "w-7 h-7 rounded-lg flex items-center justify-center text-[9px] font-black text-white shrink-0 ",
           color
         )}
       >

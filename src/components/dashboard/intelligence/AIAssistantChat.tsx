@@ -101,7 +101,7 @@ export function AIAssistantChat() {
   };
 
   return (
-    <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden flex flex-col h-full">
+    <div className="bg-white border border-border rounded-xl  overflow-hidden flex flex-col h-full">
       {/* Header */}
       <div className="px-5 py-4 border-b border-divider bg-page-bg flex items-center justify-between shrink-0">
         <h3 className="text-text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-2">
@@ -195,7 +195,7 @@ export function AIAssistantChat() {
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div
                   className={cn(
-                    "p-3 rounded-xl text-sm leading-relaxed shadow-sm",
+                    "p-3 rounded-xl text-sm leading-relaxed ",
                     msg.sender === "ai"
                       ? msg.isError
                         ? "bg-danger/5 border border-danger/20 text-danger rounded-tl-sm"

@@ -59,7 +59,7 @@ export default function DashboardPageClient({
             <motion.div variants={itemVariants} className="flex items-center justify-between">
               <h2 className="text-2xl font-medium text-text-primary">Active Deployments</h2>
               <Link href="/dashboard/projects">
-                <button className="px-4 py-2 border border-accent/50 text-accent font-bold tracking-[0.1em] text-[11px] uppercase rounded hover:bg-accent/10 hover:shadow-sm transition-all cursor-pointer">
+                <button className="px-4 py-2 border border-accent/50 text-accent font-bold tracking-[0.1em] text-[11px] uppercase rounded hover:bg-accent/10  transition-all cursor-pointer">
                   View All
                 </button>
               </Link>

@@ -30,8 +30,8 @@ export function CandidateCard({ candidate }: CandidateCardProps) {
       {...attributes}
       {...listeners}
       className={cn(
-        "bg-white border border-[#E2E8F0] rounded-xl p-4 shadow-sm hover:shadow-md transition-all cursor-grab active:cursor-grabbing group",
-        isDragging && "ring-2 ring-[#10B981] ring-offset-2 z-50 shadow-xl rotate-1 scale-105"
+        "bg-white border border-[#E2E8F0] rounded-xl p-4   transition-all cursor-grab active:cursor-grabbing group",
+        isDragging && "ring-2 ring-[#10B981] ring-offset-2 z-50  rotate-1 scale-105"
       )}
     >
       <div className="flex items-center justify-between mb-3">
@@ -93,7 +93,7 @@ export function CandidateCard({ candidate }: CandidateCardProps) {
 
         {candidate.assignee ? (
           <div
-            className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center border border-white shadow-sm"
+            className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center border border-white "
             title={candidate.assignee.name}
           >
             {candidate.assignee.avatar ? (

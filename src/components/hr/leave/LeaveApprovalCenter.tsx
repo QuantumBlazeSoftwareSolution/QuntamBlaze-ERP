@@ -38,7 +38,7 @@ const MOCK_REQUESTS = [
 
 export function LeaveApprovalCenter() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Leave Approval Inbox</h3>
@@ -64,7 +64,7 @@ export function LeaveApprovalCenter() {
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white border border-[#F1F5F9] flex items-center justify-center text-[#94A3B8] font-bold text-xs shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-white border border-[#F1F5F9] flex items-center justify-center text-[#94A3B8] font-bold text-xs ">
                   {req.name
                     .split(" ")
                     .map((n) => n[0])
@@ -101,7 +101,7 @@ export function LeaveApprovalCenter() {
             </div>
 
             <div className="mt-4 flex items-center gap-2">
-              <button className="flex-1 py-2 rounded-xl bg-[#10B981] text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-[#10B981]/10 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5">
+              <button className="flex-1 py-2 rounded-xl bg-[#10B981] text-white text-[10px] font-black uppercase tracking-widest  -[#10B981]/10 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5">
                 <Check className="w-3.5 h-3.5" />
                 Approve
               </button>

@@ -61,7 +61,7 @@ export default function NewInvoicePage() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   disabled={loading}
-                  className="flex items-center gap-3 px-12 py-4 bg-accent text-[#050505] font-bold rounded-xl shadow-[0_0_30px_rgba(0,229,255,0.2)] hover:shadow-[0_0_40px_rgba(0,229,255,0.4)] transition-all disabled:opacity-50"
+                  className="flex items-center gap-3 px-12 py-4 bg-accent text-[#050505] font-bold rounded-xl -[0_0_30px_rgba(0,229,255,0.2)] hover:-[0_0_40px_rgba(0,229,255,0.4)] transition-all disabled:opacity-50"
                 >
                   {loading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />

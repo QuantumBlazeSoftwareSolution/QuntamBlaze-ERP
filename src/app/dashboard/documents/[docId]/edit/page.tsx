@@ -36,7 +36,7 @@ export default function DocumentEditorPage() {
         <div className="flex-1 overflow-y-auto bg-grid-slate-900/[0.04] p-12 custom-scrollbar relative">
           {/* Float Comment Marker */}
           <div className="absolute left-12 top-48">
-            <button className="w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+            <button className="w-8 h-8 rounded-full bg-accent flex items-center justify-center  hover:scale-110 transition-transform">
               <MessageSquare className="w-4 h-4 text-[#050505]" />
             </button>
           </div>
@@ -44,7 +44,7 @@ export default function DocumentEditorPage() {
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            className="max-w-[760px] mx-auto bg-[#FAFAFA] min-h-[1000px] shadow-[0_40px_100px_rgba(0,0,0,0.6)] rounded-sm border border-white/10"
+            className="max-w-[760px] mx-auto bg-[#FAFAFA] min-h-[1000px] -[0_40px_100px_rgba(0,0,0,0.6)] rounded-sm border border-white/10"
           >
             {editor && <EditorContent editor={editor} />}
           </motion.div>

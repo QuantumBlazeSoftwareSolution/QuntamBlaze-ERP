@@ -21,7 +21,7 @@ export function DocMetaSidebar({ docId, prjId, author, stats }: DocMetaSidebarPr
   ];
 
   return (
-    <div className="w-[300px] bg-white border-l border-divider h-full overflow-y-auto p-8 space-y-10 shadow-sm">
+    <div className="w-[300px] bg-white border-l border-divider h-full overflow-y-auto p-8 space-y-10 ">
       {/* Meta Card */}
       <div className="space-y-6">
         <div className="space-y-2">
@@ -80,7 +80,7 @@ export function DocMetaSidebar({ docId, prjId, author, stats }: DocMetaSidebarPr
                   step.status === "complete"
                     ? "bg-success border-success text-white"
                     : step.status === "current"
-                      ? "bg-accent/10 border-accent text-accent shadow-sm"
+                      ? "bg-accent/10 border-accent text-accent "
                       : "bg-white border-divider text-text-muted"
                 )}
               >
@@ -115,7 +115,7 @@ export function DocMetaSidebar({ docId, prjId, author, stats }: DocMetaSidebarPr
           ))}
         </div>
 
-        <button className="w-full py-3 mt-4 border border-divider hover:border-accent hover:text-accent rounded-xl text-[12px] font-bold transition-all uppercase tracking-widest bg-white shadow-sm">
+        <button className="w-full py-3 mt-4 border border-divider hover:border-accent hover:text-accent rounded-xl text-[12px] font-bold transition-all uppercase tracking-widest bg-white ">
           Advance to next step
         </button>
       </div>

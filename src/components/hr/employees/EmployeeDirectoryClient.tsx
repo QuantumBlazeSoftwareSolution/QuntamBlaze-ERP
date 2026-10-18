@@ -189,7 +189,7 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
               onClick={handleExportExcel}
               disabled={isExportingExcel}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] transition-all bg-white shadow-sm cursor-pointer",
+                "flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-[#F1F5F9] transition-all bg-white  cursor-pointer",
                 isExportingExcel && "opacity-70 cursor-not-allowed"
               )}
             >
@@ -202,7 +202,7 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
             </button>
             <button
               onClick={() => setIsSelectorModalOpen(true)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Add New Employee</span>
@@ -286,7 +286,7 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
 
 function QuickStat({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className={cn("bg-white p-4 rounded-2xl border-l-4 shadow-sm", color)}>
+    <div className={cn("bg-white p-4 rounded-2xl border-l-4 ", color)}>
       <p className="text-[10px] font-black text-[#94A3B8] uppercase tracking-widest">{label}</p>
       <p className="text-xl font-black text-[#0F172A] mt-1">{value}</p>
     </div>

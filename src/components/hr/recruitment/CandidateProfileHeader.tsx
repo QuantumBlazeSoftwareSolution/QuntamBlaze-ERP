@@ -39,7 +39,7 @@ export function CandidateProfileHeader({ candidate }: CandidateProfileHeaderProp
       <div className="px-8 py-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start gap-5">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-50 border border-[#E2E8F0] flex items-center justify-center text-slate-400 font-bold text-2xl shadow-inner">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-50 border border-[#E2E8F0] flex items-center justify-center text-slate-400 font-bold text-2xl -inner">
               {candidate.name
                 .split(" ")
                 .map((n) => n[0])
@@ -80,7 +80,7 @@ export function CandidateProfileHeader({ candidate }: CandidateProfileHeaderProp
               <Calendar className="w-4 h-4" />
               <span>Schedule Interview</span>
             </button>
-            <button className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold shadow-lg shadow-[#10B981]/20 hover:scale-[1.02] transition-all">
+            <button className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#10B981] text-white text-sm font-bold  -[#10B981]/20 hover:scale-[1.02] transition-all">
               <CheckCircle2 className="w-4 h-4" />
               <span>Move to Hired</span>
             </button>

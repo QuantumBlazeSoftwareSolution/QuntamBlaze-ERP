@@ -41,7 +41,7 @@ const UPCOMING = [
 
 export function UpcomingInterviewsList() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 h-full shadow-sm flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 h-full  flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-[#10B981]">
@@ -58,11 +58,11 @@ export function UpcomingInterviewsList() {
         {UPCOMING.map((int) => (
           <div
             key={int.id}
-            className="p-4 rounded-xl border border-[#F1F5F9] bg-[#F8FAFC]/50 hover:bg-white hover:border-[#E2E8F0] hover:shadow-md transition-all group cursor-pointer"
+            className="p-4 rounded-xl border border-[#F1F5F9] bg-[#F8FAFC]/50 hover:bg-white hover:border-[#E2E8F0]  transition-all group cursor-pointer"
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-200 border-2 border-white shadow-sm overflow-hidden shrink-0">
+                <div className="w-10 h-10 rounded-full bg-slate-200 border-2 border-white  overflow-hidden shrink-0">
                   {int.avatar ? (
                     <img src={int.avatar} alt="" className="w-full h-full object-cover" />
                   ) : (

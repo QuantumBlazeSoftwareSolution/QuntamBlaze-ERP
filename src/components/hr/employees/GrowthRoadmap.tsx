@@ -38,7 +38,7 @@ const MILESTONES = [
 
 export function GrowthRoadmap() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full flex flex-col">
       <div className="flex items-center justify-between mb-10">
         <div>
           <h3 className="text-[#0F172A] font-bold">Career Growth Roadmap</h3>
@@ -61,9 +61,9 @@ export function GrowthRoadmap() {
               className={cn(
                 "absolute left-0 top-1 w-9 h-9 rounded-full flex items-center justify-center border-4 border-white transition-all z-10",
                 ms.status === "completed"
-                  ? "bg-[#10B981] shadow-lg shadow-[#10B981]/20"
+                  ? "bg-[#10B981]  -[#10B981]/20"
                   : ms.status === "in_progress"
-                    ? "bg-blue-500 shadow-lg shadow-blue-500/20"
+                    ? "bg-blue-500  -blue-500/20"
                     : "bg-[#CBD5E1]"
               )}
             >
@@ -80,7 +80,7 @@ export function GrowthRoadmap() {
               className={cn(
                 "p-4 rounded-2xl border transition-all",
                 ms.current
-                  ? "bg-[#F8FAFC] border-blue-100 shadow-sm"
+                  ? "bg-[#F8FAFC] border-blue-100 "
                   : "bg-white border-transparent"
               )}
             >

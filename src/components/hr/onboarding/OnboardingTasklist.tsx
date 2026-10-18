@@ -79,7 +79,7 @@ const MOCK_TASKS = [
 
 export function OnboardingTasklist() {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-sm h-full flex flex-col">
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6  h-full flex flex-col">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Requirement Checklist</h3>

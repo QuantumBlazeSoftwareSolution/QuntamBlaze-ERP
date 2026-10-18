@@ -38,7 +38,7 @@ function PermissionToggle({
       >
         <motion.div
           animate={{ x: active ? 13 : 2 }}
-          className="w-[12px] h-[12px] bg-white rounded-full absolute top-[2px] shadow-sm"
+          className="w-[12px] h-[12px] bg-white rounded-full absolute top-[2px] "
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
         />
       </button>
@@ -50,7 +50,7 @@ export function PermissionsMatrix() {
   const { rolePermissions, updatePermission } = useTeamStore();
 
   return (
-    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden shadow-2xl">
+    <div className="bg-bg-card border border-border rounded-2xl overflow-hidden ">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>

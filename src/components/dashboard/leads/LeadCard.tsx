@@ -35,7 +35,7 @@ export function LeadCard({ lead, isSelected, onClick }: LeadCardProps) {
       className={cn(
         "p-4 rounded-[10px] border transition-all cursor-pointer group mb-3",
         isSelected
-          ? "bg-accent/5 border-accent/30 shadow-[0_0_15px_rgba(0,229,255,0.05)]"
+          ? "bg-accent/5 border-accent/30 -[0_0_15px_rgba(0,229,255,0.05)]"
           : "bg-bg-card border-border hover:border-border-hover"
       )}
     >
@@ -50,7 +50,7 @@ export function LeadCard({ lead, isSelected, onClick }: LeadCardProps) {
             temp.bg
           )}
         >
-          <div className={cn("w-1.5 h-1.5 rounded-full shadow-[0_0_8px_currentColor]", temp.dot)} />
+          <div className={cn("w-1.5 h-1.5 rounded-full -[0_0_8px_currentColor]", temp.dot)} />
           <span className="text-[9px] font-bold uppercase tracking-wider">{lead.temperature}</span>
         </div>
       </div>

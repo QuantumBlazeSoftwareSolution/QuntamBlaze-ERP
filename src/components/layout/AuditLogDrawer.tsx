@@ -39,7 +39,7 @@ export function AuditLogDrawer() {
             animate={{ x: 0 }}
             exit={{ x: 480 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 h-screen w-[480px] bg-[#0A0A0A] border-l border-border z-[101] flex flex-col shadow-2xl"
+            className="fixed top-0 right-0 h-screen w-[480px] bg-[#0A0A0A] border-l border-border z-[101] flex flex-col "
           >
             {/* Header */}
             <div className="p-6 border-b border-border flex items-center justify-between bg-white/[0.02]">

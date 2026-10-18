@@ -149,7 +149,7 @@ export function AskAIWidget() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: "spring", stiffness: 350, damping: 30 }}
-            className="w-[380px] max-h-[560px] bg-white/95 backdrop-blur-xl border border-divider rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="w-[380px] max-h-[560px] bg-white/95 backdrop-blur-xl border border-divider rounded-2xl  flex flex-col overflow-hidden"
             style={{
               boxShadow: "0 8px 40px rgba(0,0,0,0.15), 0 0 0 1px rgba(var(--color-accent)/0.1)",
             }}
@@ -342,7 +342,7 @@ export function AskAIWidget() {
         whileTap={{ scale: 0.94 }}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg transition-all relative",
+          "w-14 h-14 rounded-2xl flex items-center justify-center  transition-all relative",
           open ? "bg-text-primary text-white" : "bg-accent hover:bg-accent-hover text-white"
         )}
         style={{

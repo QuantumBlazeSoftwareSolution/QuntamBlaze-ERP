@@ -100,7 +100,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+          className="relative w-full max-w-3xl bg-white rounded-2xl  overflow-hidden flex flex-col max-h-[85vh]"
         >
           {/* Header */}
           <div className="p-6 border-b border-[#F1F5F9] flex items-center justify-between bg-[#F8FAFC]">
@@ -134,7 +134,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
                   className={cn(
                     "flex-1 sm:flex-initial px-6 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap",
                     activeTab === "Active"
-                      ? "bg-white text-[#10B981] shadow-sm font-extrabold"
+                      ? "bg-white text-[#10B981]  font-extrabold"
                       : "text-[#64748B] hover:text-[#475569]"
                   )}
                 >
@@ -146,7 +146,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
                   className={cn(
                     "flex-1 sm:flex-initial px-6 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap",
                     activeTab === "Inactive"
-                      ? "bg-white text-rose-500 shadow-sm font-extrabold"
+                      ? "bg-white text-rose-500  font-extrabold"
                       : "text-[#64748B] hover:text-[#475569]"
                   )}
                 >
@@ -215,7 +215,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
                       layout
                       key={job.id}
                       className={cn(
-                        "bg-white border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-[#10B981]/25 hover:shadow-sm",
+                        "bg-white border rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all hover:border-[#10B981]/25 ",
                         !isJobActive && "border-dashed opacity-80"
                       )}
                     >
@@ -261,7 +261,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
                         disabled={isUpdating}
                         onClick={() => handleToggleStatus(job.id, job.status)}
                         className={cn(
-                          "px-4 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer border shadow-sm active:scale-95 disabled:opacity-50 select-none w-full md:w-auto h-10 shrink-0",
+                          "px-4 py-2 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer border  active:scale-95 disabled:opacity-50 select-none w-full md:w-auto h-10 shrink-0",
                           isJobActive
                             ? "bg-rose-50 border-rose-100 text-rose-600 hover:bg-rose-100/70"
                             : "bg-emerald-50 border-emerald-100 text-emerald-600 hover:bg-emerald-100/70"
@@ -285,7 +285,7 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
           <div className="p-6 border-t border-[#F1F5F9] bg-[#F8FAFC] flex justify-end">
             <button
               onClick={onClose}
-              className="px-6 py-2.5 rounded-xl text-sm font-bold bg-[#64748B] hover:bg-[#475569] text-white transition-all cursor-pointer active:scale-[0.98] shadow-md"
+              className="px-6 py-2.5 rounded-xl text-sm font-bold bg-[#64748B] hover:bg-[#475569] text-white transition-all cursor-pointer active:scale-[0.98] "
             >
               Close Panel
             </button>

@@ -14,7 +14,7 @@ export function NotificationBell() {
     >
       <Bell className="w-5 h-5" />
       {unreadCount > 0 && (
-        <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
+        <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full -[0_0_12px_rgba(16,185,129,0.5)]" />
       )}
     </button>
   );

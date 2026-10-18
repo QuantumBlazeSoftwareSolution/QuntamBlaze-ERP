@@ -72,7 +72,7 @@ function TimelineEvent({ event }: { event: ActivityEvent }) {
 
       {/* Content */}
       <div className="pb-8 flex-1">
-        <div className="bg-white border border-divider rounded-xl p-4 shadow-sm group-hover:border-border transition-colors">
+        <div className="bg-white border border-divider rounded-xl p-4  group-hover:border-border transition-colors">
           <div className="flex items-start justify-between gap-3 mb-2">
             <IDChip id={event.entityId} size="xs" />
             <span className="text-[10px] font-mono font-bold text-text-muted whitespace-nowrap mt-0.5">

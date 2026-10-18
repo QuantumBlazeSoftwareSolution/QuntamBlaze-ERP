@@ -49,7 +49,7 @@ export function AttendanceStats() {
 
 function StatCard({ label, value, subtext, icon: Icon, color, bg, trend, trendType }: any) {
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm hover:shadow-md transition-all">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6   transition-all">
       <div className="flex items-start justify-between mb-4">
         <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center", bg, color)}>
           <Icon className="w-6 h-6" />

@@ -65,7 +65,7 @@ export default function FinancePageClient({ invoices, financeStats }: FinancePag
             Financial Command Center
           </h1>
           <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/30">
-            <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shadow-[0_0_8px_rgba(0,229,255,0.5)]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse -[0_0_8px_rgba(0,229,255,0.5)]" />
             <span className="text-[10px] font-bold text-accent uppercase tracking-widest">
               Sync: Real-Time
             </span>

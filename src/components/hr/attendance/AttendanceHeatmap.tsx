@@ -17,7 +17,7 @@ export function AttendanceHeatmap() {
   };
 
   return (
-    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm h-full">
+    <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8  h-full">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-[#0F172A] font-bold">Attendance Heatmap</h3>

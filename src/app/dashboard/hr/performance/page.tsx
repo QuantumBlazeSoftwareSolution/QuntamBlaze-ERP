@@ -38,7 +38,7 @@ export default function PerformanceManagementPage() {
               <Calendar className="w-4 h-4 text-[#94A3B8]" />
               Review Timeline
             </button>
-            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-bold shadow-lg shadow-[#0F172A]/20 hover:scale-[1.02] transition-all">
+            <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-bold  -[#0F172A]/20 hover:scale-[1.02] transition-all">
               <Target className="w-4 h-4" />
               Strategic Objectives
             </button>
@@ -46,7 +46,7 @@ export default function PerformanceManagementPage() {
         </div>
 
         {/* Workspace Navigation */}
-        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 shadow-sm">
+        <div className="flex items-center gap-1 bg-[#F1F5F9] p-1.5 rounded-2xl border border-[#E2E8F0] w-fit mb-8 ">
           <TabButton
             active={activeTab === "goals"}
             onClick={() => setActiveTab("goals")}
@@ -86,7 +86,7 @@ export default function PerformanceManagementPage() {
           <div className="xl:col-span-1 space-y-8">
             <KpiMetricTracker />
 
-            <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 shadow-sm">
+            <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 ">
               <h4 className="text-sm font-black text-[#0F172A] uppercase tracking-widest mb-8 flex items-center justify-between">
                 Team Completion
                 <TrendingUp className="w-4 h-4 text-[#10B981]" />
@@ -119,7 +119,7 @@ function TabButton({
       className={cn(
         "px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all",
         active
-          ? "bg-[#0F172A] text-white shadow-lg shadow-[#0F172A]/20"
+          ? "bg-[#0F172A] text-white  -[#0F172A]/20"
           : "text-[#64748B] hover:text-[#0F172A]"
       )}
     >

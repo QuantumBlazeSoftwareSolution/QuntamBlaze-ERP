@@ -20,7 +20,7 @@ export default function DocumentRepositoryPage() {
   );
 
   return (
-    <div className="h-[calc(100vh-140px)] flex flex-col bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
+    <div className="h-[calc(100vh-140px)] flex flex-col bg-white border border-border rounded-2xl overflow-hidden ">
       {/* Top Bar Actions */}
       <DocumentListActions />
 

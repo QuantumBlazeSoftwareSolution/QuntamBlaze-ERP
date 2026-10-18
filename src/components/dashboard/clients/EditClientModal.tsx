@@ -56,7 +56,7 @@ export function EditClientModal({ isOpen, onClose, client }: EditClientModalProp
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] w-full max-w-[600px] bg-surface-white rounded-2xl shadow-xl border border-divider flex flex-col max-h-[90vh]"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] w-full max-w-[600px] bg-surface-white rounded-2xl  border border-divider flex flex-col max-h-[90vh]"
           >
             <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-divider bg-surface-white rounded-t-2xl">
               <div className="flex items-center gap-3">
@@ -238,7 +238,7 @@ export function EditClientModal({ isOpen, onClose, client }: EditClientModalProp
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="px-6 py-2.5 rounded-lg text-sm font-bold bg-accent text-white hover:bg-accent-hover transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-lg text-sm font-bold bg-accent text-white hover:bg-accent-hover transition-colors  disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {isLoading ? (
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

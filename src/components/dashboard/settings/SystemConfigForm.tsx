@@ -185,7 +185,7 @@ export function SystemConfigForm() {
     <div className="space-y-8 max-w-4xl">
       <form onSubmit={handleSave} className="space-y-8">
         {/* Host Country & Localization */}
-        <div className="bg-white border border-border rounded-2xl p-8 space-y-6 shadow-sm relative overflow-hidden">
+        <div className="bg-white border border-border rounded-2xl p-8 space-y-6  relative overflow-hidden">
           <div className="flex items-center gap-3 mb-2">
             <Globe className="w-5 h-5 text-accent" />
             <h3 className="text-xl font-bold text-text-primary">Enterprise Hosting Identity</h3>
@@ -242,7 +242,7 @@ export function SystemConfigForm() {
         </div>
 
         {/* Base Currency & Format settings */}
-        <div className="bg-white border border-border rounded-2xl p-8 space-y-6 shadow-sm">
+        <div className="bg-white border border-border rounded-2xl p-8 space-y-6 ">
           <div className="flex items-center gap-3 mb-2">
             <DollarSign className="w-5 h-5 text-accent" />
             <h3 className="text-xl font-bold text-text-primary">System Base Currency</h3>
@@ -319,7 +319,7 @@ export function SystemConfigForm() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="flex items-center gap-3 bg-success/10 border border-success/30 text-success px-6 py-4 rounded-xl text-[13px] font-bold shadow-sm"
+              className="flex items-center gap-3 bg-success/10 border border-success/30 text-success px-6 py-4 rounded-xl text-[13px] font-bold "
             >
               <Check className="w-4 h-4 flex-shrink-0" />
               <span>
@@ -334,7 +334,7 @@ export function SystemConfigForm() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="flex items-center gap-3 bg-danger/10 border border-danger/30 text-danger px-6 py-4 rounded-xl text-[13px] font-bold shadow-sm"
+              className="flex items-center gap-3 bg-danger/10 border border-danger/30 text-danger px-6 py-4 rounded-xl text-[13px] font-bold "
             >
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>Error: {errorMessage}</span>

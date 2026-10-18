@@ -21,7 +21,7 @@ export function EmployeeGrid({ employees }: EmployeeGridProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: idx * 0.05 }}
-          className="bg-white border border-[#E2E8F0] rounded-3xl p-6 shadow-sm hover:shadow-xl hover:border-[#10B981]/30 transition-all group relative overflow-hidden"
+          className="bg-white border border-[#E2E8F0] rounded-3xl p-6   hover:border-[#10B981]/30 transition-all group relative overflow-hidden"
         >
           {/* Background decoration */}
           <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#F8FAFC] rounded-full group-hover:bg-[#ECFDF5] transition-colors" />
@@ -29,7 +29,7 @@ export function EmployeeGrid({ employees }: EmployeeGridProps) {
           <div className="relative z-10">
             <div className="flex justify-between items-start mb-6">
               <div className="relative">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white shadow-md">
+                <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white ">
                   {employee.avatar ? (
                     <img
                       src={employee.avatar}

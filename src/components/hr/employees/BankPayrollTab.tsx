@@ -38,7 +38,7 @@ export function BankPayrollTab({ employee }: BankPayrollTabProps) {
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#F8FAFC] rounded-bl-full opacity-50" />
 
             <div className="relative z-10 flex items-center gap-4">
-              <div className="w-16 h-10 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg flex items-center justify-center text-white shadow-lg">
+              <div className="w-16 h-10 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg flex items-center justify-center text-white ">
                 <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
                   <span className="text-[8px] font-black italic tracking-tighter">BANK</span>
                 </div>
