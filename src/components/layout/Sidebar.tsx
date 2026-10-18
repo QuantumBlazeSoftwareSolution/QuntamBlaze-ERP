@@ -20,8 +20,8 @@ export function Sidebar() {
     >
       {/* Header / Logo */}
       <div className="h-20 flex items-center px-6 gap-3 overflow-hidden">
-        <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
-          <div className="w-4 h-4 bg-accent rounded-sm rotate-45" />
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="/logo.png" alt="Quantum Blaze Logo" className="w-8 h-8 object-cover" />
         </div>
         {!isCollapsed && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col">

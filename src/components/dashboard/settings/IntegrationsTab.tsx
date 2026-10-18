@@ -76,9 +76,13 @@ export function IntegrationsTab() {
     const success = await subscribeUserToPush();
     if (success) {
       setPushStatus("granted");
-      alert("✓ Browser push notifications configured successfully! You will now receive operational alerts.");
+      alert(
+        "✓ Browser push notifications configured successfully! You will now receive operational alerts."
+      );
     } else {
-      alert("Could not register push notifications. Please check your browser site settings and allow permissions.");
+      alert(
+        "Could not register push notifications. Please check your browser site settings and allow permissions."
+      );
     }
   };
 
@@ -808,8 +812,7 @@ export function IntegrationsTab() {
             ? "Connected"
             : "Blocked / Denied",
       color: "text-emerald-500",
-      actionLabel:
-        pushStatus.toLowerCase() === "granted" ? "CONNECTED" : "ACTIVATE NOTIFICATIONS",
+      actionLabel: pushStatus.toLowerCase() === "granted" ? "CONNECTED" : "ACTIVATE NOTIFICATIONS",
       onAction: () => handleBrowserPushSubscribe(),
     },
     {

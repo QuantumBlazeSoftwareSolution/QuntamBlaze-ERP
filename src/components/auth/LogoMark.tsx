@@ -24,10 +24,8 @@ export function LogoMark() {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
         {/* QB Typographic Logo */}
-        <div className="flex items-center justify-center">
-          <span className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-accent to-accent/60 drop-shadow-[0_0_8px_rgba(0,229,255,0.8)] tracking-tighter">
-            QB
-          </span>
+        <div className="flex items-center justify-center w-full h-full">
+          <img src="/logo.png" alt="Quantum Blaze Logo" className="w-full h-full object-cover" />
         </div>
       </motion.div>
       <h1 className="text-2xl md:text-[28px] font-medium text-text-primary tracking-tight">
