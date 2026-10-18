@@ -306,9 +306,61 @@ export async function grantAnyoneWithLinkPermission(fileId: string): Promise<voi
     }),
   });
 
-  if (!response.ok) {
+    if (!response.ok) {
     const err = await response.json();
     console.error("Failed to grant 'Anyone with link' permission:", err);
     throw new Error(`Permission grant failed: ${err.error?.message || response.statusText}`);
   }
 }
+
+/**
+ * Retrieves webViewLink and webContentLink (download) for a specific file in Google Drive.
+ */
+export async function getGoogleDriveFileLinks(
+  fileId: string
+): Promise<{ webViewLink: string; webContentLink?: string }> {
+  const token = await getFreshAccessToken();
+  if (!token) throw new Error("Google Drive is not authenticated.");
+
+  const response = await fetch(
+    `https://www.googleapis.com/drive/v3/files/${fileId}?fields=id,name,webViewLink,webContentLink`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(`Failed to get file metadata: ${err.error?.message || response.statusText}`);
+  }
+
+  const data = await response.json();
+  return {
+    webViewLink: data.webViewLink || `https://drive.google.com/file/d/${fileId}/view`,
+    webContentLink: data.webContentLink,
+  };
+}
+
+/**
+ * Deletes a file in Google Drive.
+ */
+export async function deleteGoogleDriveFile(fileId: string): Promise<void> {
+  const token = await getFreshAccessToken();
+  if (!token) throw new Error("Google Drive is not authenticated.");
+
+  const response = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok && response.status !== 404) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(`Failed to delete Google Drive file: ${err.error?.message || response.statusText}`);
+  }
+}
+

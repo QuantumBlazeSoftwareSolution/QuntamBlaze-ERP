@@ -32,3 +32,4 @@ export * from "./personalTasks";
 export * from "./knowledgeBase";
 export * from "./github";
 export * from "./notifications";
+export * from "./documentTemplates";

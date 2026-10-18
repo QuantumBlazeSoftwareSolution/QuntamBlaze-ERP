@@ -1,0 +1,1 @@
+ALTER TABLE "template_sub_categories" ADD COLUMN "subtitle" varchar(255);
