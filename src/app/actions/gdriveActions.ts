@@ -66,10 +66,14 @@ export async function getGoogleDriveStatusAction() {
       settingsRecord.length > 0 ? (settingsRecord[0].value as BaseFolderSettings) : null;
 
     const isConnected = !!credentials && !!credentials.accessToken;
+    const isEnvConfigured = !!(
+      process.env.GDRIVE_CLIENT_ID && process.env.GDRIVE_CLIENT_SECRET
+    );
 
     return {
       success: true,
       hasConfig: !!clientConfig && !!clientConfig.clientId && !!clientConfig.clientSecret,
+      isEnvConfigured,
       isConnected,
       baseFolder,
       clientId: clientConfig?.clientId || "",

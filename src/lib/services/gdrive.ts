@@ -15,7 +15,7 @@ interface GDriveClientConfig {
 }
 
 /**
- * Retrieves client OAuth configurations from database
+ * Retrieves client OAuth configurations from database, falling back to environment variables.
  */
 export async function getGDriveClientConfig(): Promise<GDriveClientConfig | null> {
   try {
@@ -25,10 +25,35 @@ export async function getGDriveClientConfig(): Promise<GDriveClientConfig | null
       .where(eq(systemConfig.key, "gdrive_client_config"))
       .limit(1);
 
-    if (record.length === 0) return null;
-    return record[0].value as GDriveClientConfig;
+    if (record.length > 0 && record[0].value) {
+      const dbConfig = record[0].value as GDriveClientConfig;
+      if (dbConfig.clientId && dbConfig.clientSecret) {
+        return dbConfig;
+      }
+    }
+
+    const envClientId = process.env.GDRIVE_CLIENT_ID;
+    const envClientSecret = process.env.GDRIVE_CLIENT_SECRET;
+
+    if (envClientId && envClientSecret) {
+      return {
+        clientId: envClientId.trim(),
+        clientSecret: envClientSecret.trim(),
+      };
+    }
+
+    return null;
   } catch (error) {
     console.error("Error fetching Google Drive client config:", error);
+    const envClientId = process.env.GDRIVE_CLIENT_ID;
+    const envClientSecret = process.env.GDRIVE_CLIENT_SECRET;
+
+    if (envClientId && envClientSecret) {
+      return {
+        clientId: envClientId.trim(),
+        clientSecret: envClientSecret.trim(),
+      };
+    }
     return null;
   }
 }
