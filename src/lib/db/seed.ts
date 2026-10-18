@@ -105,19 +105,56 @@ async function main() {
 
     console.log("Inserting Departments...");
     const defaultDepartments = [
-      { id: "dept-eng", name: "Engineering", code: "ENGINEERING", description: "Core Software Engineering and Development" },
-      { id: "dept-fin", name: "Finance", code: "FINANCE", description: "Financial management and accounting" },
-      { id: "dept-des", name: "Design", code: "DESIGN", description: "UI/UX, Product, and Graphic Design" },
-      { id: "dept-mkt", name: "Marketing", code: "MARKETING", description: "Marketing and growth operations" },
-      { id: "dept-prd", name: "Product", code: "PRODUCT", description: "Product Management and Strategy" },
-      { id: "dept-hr", name: "HR", code: "HR", description: "Human Resources and Workforce Management" },
-      { id: "dept-sls", name: "Sales", code: "SALES", description: "Sales and Business Development" },
-      { id: "dept-oth", name: "Other", code: "OTHER", description: "Miscellaneous or other operations" },
+      {
+        id: "dept-eng",
+        name: "Engineering",
+        code: "ENGINEERING",
+        description: "Core Software Engineering and Development",
+      },
+      {
+        id: "dept-fin",
+        name: "Finance",
+        code: "FINANCE",
+        description: "Financial management and accounting",
+      },
+      {
+        id: "dept-des",
+        name: "Design",
+        code: "DESIGN",
+        description: "UI/UX, Product, and Graphic Design",
+      },
+      {
+        id: "dept-mkt",
+        name: "Marketing",
+        code: "MARKETING",
+        description: "Marketing and growth operations",
+      },
+      {
+        id: "dept-prd",
+        name: "Product",
+        code: "PRODUCT",
+        description: "Product Management and Strategy",
+      },
+      {
+        id: "dept-hr",
+        name: "HR",
+        code: "HR",
+        description: "Human Resources and Workforce Management",
+      },
+      {
+        id: "dept-sls",
+        name: "Sales",
+        code: "SALES",
+        description: "Sales and Business Development",
+      },
+      {
+        id: "dept-oth",
+        name: "Other",
+        code: "OTHER",
+        description: "Miscellaneous or other operations",
+      },
     ];
-    await db
-      .insert(schema.departments)
-      .values(defaultDepartments)
-      .onConflictDoNothing();
+    await db.insert(schema.departments).values(defaultDepartments).onConflictDoNothing();
 
     console.log("Inserting Employees...");
     const getDeptIdFromCode = (code: string | null | undefined): string => {

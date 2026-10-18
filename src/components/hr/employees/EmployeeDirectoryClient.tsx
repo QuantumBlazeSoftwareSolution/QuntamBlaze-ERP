@@ -53,13 +53,13 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
           "First Name": emp.firstName || "",
           "Last Name": emp.lastName || "",
           "Full Name": emp.name || `${emp.firstName || ""} ${emp.lastName || ""}`.trim(),
-          "Email": emp.email || "",
-          "Phone": emp.phone || "",
+          Email: emp.email || "",
+          Phone: emp.phone || "",
           "NIC / Passport": emp.nic || "",
-          "Department": emp.department || "",
+          Department: emp.department || "",
           "Job Title": emp.role || "",
           "Functional Role": emp.employeeRole || "",
-          "Status": emp.status || "Active",
+          Status: emp.status || "Active",
           "Join Date": emp.joinDate ? new Date(emp.joinDate).toLocaleDateString() : "",
         }));
 
@@ -82,7 +82,10 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
 
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, "Employee Directory");
-        XLSX.writeFile(workbook, `Employee_Directory_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        XLSX.writeFile(
+          workbook,
+          `Employee_Directory_${new Date().toISOString().slice(0, 10)}.xlsx`
+        );
       } catch (err) {
         console.error("Excel export failed:", err);
       } finally {
@@ -120,12 +123,18 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
 
         const csvContent =
           "\uFEFF" +
-          [headers.join(","), ...rows.map((e) => e.map((val) => `"${val.replace(/"/g, '""')}"`).join(","))].join("\n");
+          [
+            headers.join(","),
+            ...rows.map((e) => e.map((val) => `"${val.replace(/"/g, '""')}"`).join(",")),
+          ].join("\n");
         const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.setAttribute("href", url);
-        link.setAttribute("download", `Employee_Directory_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.setAttribute(
+          "download",
+          `Employee_Directory_${new Date().toISOString().slice(0, 10)}.csv`
+        );
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -245,7 +254,6 @@ export function EmployeeDirectoryClient({ employees, departments }: EmployeeDire
             {view === "chart" && <OrgChart />}
           </motion.div>
         </AnimatePresence>
-
       </div>
 
       <AddEmployeeDrawer

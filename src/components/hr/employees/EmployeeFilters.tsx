@@ -100,7 +100,9 @@ export function EmployeeFilters({
             disabled={isExportingCsv}
             className={cn(
               "flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs font-bold transition-all shadow-lg shadow-[#0F172A]/20 cursor-pointer",
-              isExportingCsv ? "opacity-70 cursor-not-allowed" : "hover:scale-[1.02] active:scale-[0.98]"
+              isExportingCsv
+                ? "opacity-70 cursor-not-allowed"
+                : "hover:scale-[1.02] active:scale-[0.98]"
             )}
           >
             {isExportingCsv && <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-300" />}
@@ -122,7 +124,9 @@ export function EmployeeFilters({
             <div className="mt-4 p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
               {/* Department Filter */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Department</label>
+                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  Department
+                </label>
                 <select
                   value={selectedDepartment}
                   onChange={(e) => setSelectedDepartment(e.target.value)}
@@ -152,7 +156,9 @@ export function EmployeeFilters({
 
               {/* Status Filter */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Status</label>
+                <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  Status
+                </label>
                 <select
                   value={selectedStatus}
                   onChange={(e) => setSelectedStatus(e.target.value)}

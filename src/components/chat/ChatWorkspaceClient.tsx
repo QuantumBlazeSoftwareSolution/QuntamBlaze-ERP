@@ -232,7 +232,9 @@ export function ChatWorkspaceClient({
       const contextRes = await getGDriveUploadContextAction(selectedProjectId, "chat");
       if (!contextRes.success || !contextRes.accessToken || !contextRes.folderId) {
         throw new Error(
-          contextRes.error?.includes("authenticated") || contextRes.error?.includes("configured") || contextRes.error?.includes("active")
+          contextRes.error?.includes("authenticated") ||
+            contextRes.error?.includes("configured") ||
+            contextRes.error?.includes("active")
             ? "Google Drive is not linked or your authorization has expired. Please go to Settings > Integrations to authenticate."
             : contextRes.error || "Failed to initialize cloud credentials."
         );
@@ -390,7 +392,8 @@ export function ChatWorkspaceClient({
             senderId: currentUser.userId,
             messageText,
             attachments,
-            baseUrl: typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
+            baseUrl:
+              typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
           })
         );
       } else {
@@ -415,7 +418,8 @@ export function ChatWorkspaceClient({
             senderId: currentUser.userId,
             messageText: msg.messageText || "",
             attachments: msg.attachments,
-            baseUrl: typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
+            baseUrl:
+              typeof window !== "undefined" ? window.location.origin : "http://localhost:3000",
           })
         );
       } else {
@@ -438,7 +442,8 @@ export function ChatWorkspaceClient({
 
   // Select friendly icons for attachments
   const getFileIcon = (mime: string, name?: string) => {
-    const isImg = mime.startsWith("image/") || (name && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(name));
+    const isImg =
+      mime.startsWith("image/") || (name && /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(name));
     if (isImg) return <Image className="w-4.5 h-4.5 text-emerald-500" />;
     if (mime.startsWith("video/")) return <Video className="w-4.5 h-4.5 text-rose-500" />;
     if (mime.startsWith("audio/")) return <Music className="w-4.5 h-4.5 text-amber-500" />;
@@ -464,10 +469,19 @@ export function ChatWorkspaceClient({
     if (lowerMime.includes("word") || lowerName.endsWith(".docx") || lowerName.endsWith(".doc")) {
       return "Word Document";
     }
-    if (lowerMime.includes("excel") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls") || lowerName.endsWith(".csv")) {
+    if (
+      lowerMime.includes("excel") ||
+      lowerName.endsWith(".xlsx") ||
+      lowerName.endsWith(".xls") ||
+      lowerName.endsWith(".csv")
+    ) {
       return "Spreadsheet";
     }
-    if (lowerMime.includes("presentation") || lowerName.endsWith(".pptx") || lowerName.endsWith(".ppt")) {
+    if (
+      lowerMime.includes("presentation") ||
+      lowerName.endsWith(".pptx") ||
+      lowerName.endsWith(".ppt")
+    ) {
       return "Presentation";
     }
     return "Document";
@@ -780,11 +794,11 @@ export function ChatWorkspaceClient({
                                           </span>
                                         </div>
                                       </div>
-                                      <ExternalLink 
+                                      <ExternalLink
                                         className={cn(
                                           "w-3.5 h-3.5 shrink-0 transition-opacity opacity-50 group-hover:opacity-100",
                                           isSelf ? "text-white" : "text-text-secondary"
-                                        )} 
+                                        )}
                                       />
                                     </a>
                                   );

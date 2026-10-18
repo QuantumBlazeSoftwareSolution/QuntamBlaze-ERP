@@ -42,11 +42,7 @@ async function initWebPush() {
   }
 
   if (publicKey && privateKey) {
-    webpush.setVapidDetails(
-      "mailto:ops-connect-support@quantumblaze.com",
-      publicKey,
-      privateKey
-    );
+    webpush.setVapidDetails("mailto:ops-connect-support@quantumblaze.com", publicKey, privateKey);
   }
   return { publicKey };
 }
@@ -152,7 +148,9 @@ export async function triggerRealtimeAlertAction(
       .where(eq(pushSubscriptions.userId, targetUserId));
 
     if (subs && subs.length > 0) {
-      console.log(`[QB-PUSH] Delivering OS Web Push to ${subs.length} active device(s) for user ${targetUserId}...`);
+      console.log(
+        `[QB-PUSH] Delivering OS Web Push to ${subs.length} active device(s) for user ${targetUserId}...`
+      );
       const payloadString = JSON.stringify({
         title: "QuantumBlaze ERP Update 🚀",
         body: notificationData.message,
@@ -185,4 +183,3 @@ export async function triggerRealtimeAlertAction(
     return { success: false, error: err.message || "Failed to trigger real-time alert." };
   }
 }
-

@@ -607,4 +607,3 @@ export async function getHiredCandidatesAction() {
     return { success: false, error: error.message || "Failed to fetch hired candidates." };
   }
 }
-

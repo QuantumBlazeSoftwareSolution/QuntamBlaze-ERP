@@ -32,7 +32,12 @@ interface EditEmployeeDrawerProps {
   departments?: Department[];
 }
 
-export function EditEmployeeDrawer({ isOpen, onClose, employee, departments = [] }: EditEmployeeDrawerProps) {
+export function EditEmployeeDrawer({
+  isOpen,
+  onClose,
+  employee,
+  departments = [],
+}: EditEmployeeDrawerProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -57,17 +62,12 @@ export function EditEmployeeDrawer({ isOpen, onClose, employee, departments = []
   useEffect(() => {
     if (isOpen && employee) {
       const deptUpper = employee.department?.toUpperCase() || "";
-      const isStandardDept = departments.length > 0
-        ? departments.some((d) => d.code.toUpperCase() === deptUpper)
-        : [
-            "ENGINEERING",
-            "DESIGN",
-            "PRODUCT",
-            "MARKETING",
-            "SALES",
-            "HR",
-            "FINANCE",
-          ].includes(deptUpper);
+      const isStandardDept =
+        departments.length > 0
+          ? departments.some((d) => d.code.toUpperCase() === deptUpper)
+          : ["ENGINEERING", "DESIGN", "PRODUCT", "MARKETING", "SALES", "HR", "FINANCE"].includes(
+              deptUpper
+            );
 
       setFormData({
         firstName: employee.firstName || "",

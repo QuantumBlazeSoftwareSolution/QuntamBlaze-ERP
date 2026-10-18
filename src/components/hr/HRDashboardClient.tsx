@@ -17,7 +17,11 @@ interface HRDashboardClientProps {
   activities: any[];
 }
 
-export default function HRDashboardClient({ hrStats, deptHeadcountData, activities }: HRDashboardClientProps) {
+export default function HRDashboardClient({
+  hrStats,
+  deptHeadcountData,
+  activities,
+}: HRDashboardClientProps) {
   return (
     <div className="flex-1 bg-[#F8FAFC] min-h-screen">
       <HRNavbar />

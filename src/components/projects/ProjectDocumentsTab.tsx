@@ -177,7 +177,9 @@ export function ProjectDocumentsTab({ project }: ProjectDocumentsTabProps) {
       const contextRes = await getGDriveUploadContextAction(project.id, "project");
       if (!contextRes.success || !contextRes.accessToken || !contextRes.folderId) {
         throw new Error(
-          contextRes.error?.includes("authenticated") || contextRes.error?.includes("configured") || contextRes.error?.includes("active")
+          contextRes.error?.includes("authenticated") ||
+            contextRes.error?.includes("configured") ||
+            contextRes.error?.includes("active")
             ? "Google Drive is not linked or your authorization has expired. Please go to Settings > Integrations to authenticate."
             : contextRes.error || "Failed to initialize cloud credentials."
         );

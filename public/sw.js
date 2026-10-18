@@ -18,9 +18,7 @@ self.addEventListener("push", (event) => {
       },
     };
 
-    event.waitUntil(
-      self.registration.showNotification(data.title || "QuantumBlaze ERP", options)
-    );
+    event.waitUntil(self.registration.showNotification(data.title || "QuantumBlaze ERP", options));
   } catch (err) {
     console.error("Failed to parse push event payload:", err);
     // Fallback notification

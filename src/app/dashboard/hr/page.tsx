@@ -23,7 +23,9 @@ export default async function HRDashboard() {
     id: act.id,
     type: act.type,
     description: act.description,
-    timestamp: act.timestamp ? new Date(act.timestamp).toISOString().replace("T", " ").substring(0, 16) : "Just now",
+    timestamp: act.timestamp
+      ? new Date(act.timestamp).toISOString().replace("T", " ").substring(0, 16)
+      : "Just now",
     entities: (act.entities as string[]) || [],
   }));
 
@@ -116,5 +118,11 @@ export default async function HRDashboard() {
     color: ["#3B82F6", "#F59E0B", "#8B5CF6", "#EC4899", "#10B981", "#06B6D4", "#EF4444"][i % 7],
   }));
 
-  return <HRDashboardClient hrStats={hrStats} deptHeadcountData={deptHeadcountData} activities={activities} />;
+  return (
+    <HRDashboardClient
+      hrStats={hrStats}
+      deptHeadcountData={deptHeadcountData}
+      activities={activities}
+    />
+  );
 }

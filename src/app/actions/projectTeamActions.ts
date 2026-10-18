@@ -90,7 +90,10 @@ export async function assignProjectMemberAction(
         url: `/dashboard/chat?projectId=${projectId}`,
       });
     } catch (notifErr) {
-      console.error(`Failed to send dynamic assignment notification to employee ${employeeId}:`, notifErr);
+      console.error(
+        `Failed to send dynamic assignment notification to employee ${employeeId}:`,
+        notifErr
+      );
     }
 
     // 4. Revalidate paths to trigger dynamic server-side update

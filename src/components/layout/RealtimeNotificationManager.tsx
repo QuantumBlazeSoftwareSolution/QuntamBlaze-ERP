@@ -5,7 +5,10 @@ import Pusher from "pusher-js";
 import { getCurrentSessionAction } from "@/app/actions/auth";
 import { getPusherStatusAction } from "@/app/actions/pusherActions";
 import { useNotificationsStore } from "@/store/notificationsStore";
-import { getVapidPublicKeyAction, savePushSubscriptionAction } from "@/app/actions/notificationActions";
+import {
+  getVapidPublicKeyAction,
+  savePushSubscriptionAction,
+} from "@/app/actions/notificationActions";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, X, CheckSquare, Receipt, FileText, UserPlus, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -91,7 +94,6 @@ export function RealtimeNotificationManager() {
             audio.play().catch(() => {});
           } catch {}
         });
-
       } catch (err) {
         console.error("[QB-PUSH] Live notifications manager init error:", err);
       }
@@ -134,11 +136,23 @@ function ToastCard({ toast, onClose }: { toast: ActiveToast; onClose: () => void
       case "invoice":
         return { Icon: Receipt, color: "text-red-500", bg: "bg-red-500/10 border-red-500/20" };
       case "task":
-        return { Icon: CheckSquare, color: "text-[#10B981]", bg: "bg-[#10B981]/10 border-[#10B981]/20" };
+        return {
+          Icon: CheckSquare,
+          color: "text-[#10B981]",
+          bg: "bg-[#10B981]/10 border-[#10B981]/20",
+        };
       case "proposal":
-        return { Icon: FileText, color: "text-[#8B5CF6]", bg: "bg-[#8B5CF6]/10 border-[#8B5CF6]/20" };
+        return {
+          Icon: FileText,
+          color: "text-[#8B5CF6]",
+          bg: "bg-[#8B5CF6]/10 border-[#8B5CF6]/20",
+        };
       case "lead":
-        return { Icon: UserPlus, color: "text-amber-500", bg: "bg-amber-500/10 border-amber-500/20" };
+        return {
+          Icon: UserPlus,
+          color: "text-amber-500",
+          bg: "bg-amber-500/10 border-amber-500/20",
+        };
       default:
         return { Icon: Info, color: "text-blue-500", bg: "bg-blue-500/10 border-blue-500/20" };
     }
@@ -157,7 +171,12 @@ function ToastCard({ toast, onClose }: { toast: ActiveToast; onClose: () => void
       <div className={cn("w-1 rounded-full shrink-0", color.replace("text-", "bg-"))} />
 
       {/* Icon frame */}
-      <div className={cn("w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm", bg)}>
+      <div
+        className={cn(
+          "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 shadow-sm",
+          bg
+        )}
+      >
         <Icon className={cn("w-4.5 h-4.5", color)} />
       </div>
 

@@ -225,7 +225,8 @@ export function ManageJobsModal({ isOpen, onClose, onSuccess, jobs }: ManageJobs
                           <span
                             className={cn(
                               "px-2 py-0.5 rounded-full text-[9px] font-bold border uppercase tracking-wider",
-                              deptColorMap[job.department] || "bg-gray-50 text-gray-600 border-gray-100"
+                              deptColorMap[job.department] ||
+                                "bg-gray-50 text-gray-600 border-gray-100"
                             )}
                           >
                             {job.department}

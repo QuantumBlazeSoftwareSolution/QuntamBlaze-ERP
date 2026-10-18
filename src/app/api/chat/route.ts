@@ -38,15 +38,16 @@ export async function GET(request: NextRequest) {
     const parsedMessages = messages.map((m) => ({
       ...m,
       attachments:
-        typeof m.attachments === "string"
-          ? JSON.parse(m.attachments)
-          : m.attachments || [],
+        typeof m.attachments === "string" ? JSON.parse(m.attachments) : m.attachments || [],
     }));
 
     return NextResponse.json(parsedMessages);
   } catch (error: any) {
     console.error("Failed to load chat history:", error);
-    return NextResponse.json({ error: error.message || "Failed to load chat history" }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message || "Failed to load chat history" },
+      { status: 500 }
+    );
   }
 }
 

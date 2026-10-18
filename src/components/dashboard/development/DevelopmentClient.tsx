@@ -185,7 +185,7 @@ export function DevelopmentClient({
           if (res.success) {
             const list = res.branches || [];
             setPrBranches(list);
-            
+
             // Auto-detect base branch (e.g. main/master)
             const mainBranch = list.find((b: any) => b.name === "main" || b.name === "master");
             if (mainBranch) {
@@ -197,7 +197,9 @@ export function DevelopmentClient({
             }
 
             // Auto-detect a head branch that is different from base
-            const otherBranch = list.find((b: any) => b.name !== "main" && b.name !== "master" && !b.protected);
+            const otherBranch = list.find(
+              (b: any) => b.name !== "main" && b.name !== "master" && !b.protected
+            );
             if (otherBranch) {
               setPrHead(otherBranch.name);
             } else if (list.length > 0) {

@@ -200,13 +200,7 @@ export function RecruitmentPipeline({ candidates: initialCandidates }: Recruitme
   );
 }
 
-function PipelineColumn({
-  stage,
-  children,
-}: {
-  stage: PipelineStage;
-  children: React.ReactNode;
-}) {
+function PipelineColumn({ stage, children }: { stage: PipelineStage; children: React.ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({
     id: stage,
   });

@@ -61,11 +61,7 @@ export function CandidateOverview({ candidate }: CandidateOverviewProps) {
             <DetailItem
               icon={Clock}
               label="Notice Period"
-              value={
-                candidate.noticePeriodDays
-                  ? `${candidate.noticePeriodDays} Days`
-                  : "30 Days"
-              }
+              value={candidate.noticePeriodDays ? `${candidate.noticePeriodDays} Days` : "30 Days"}
             />
             <DetailItem
               icon={DollarSign}

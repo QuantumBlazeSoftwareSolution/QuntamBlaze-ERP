@@ -12,13 +12,13 @@ export default function NotFound() {
       <div className="absolute inset-0 z-0">
         <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-emerald-500/10 blur-[120px] animate-pulse duration-[6000ms]" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-blue-500/10 blur-[120px] animate-pulse duration-[8000ms]" />
-        
+
         {/* Fine background grid overlay */}
-        <div 
-          className="absolute inset-0 opacity-[0.02]" 
+        <div
+          className="absolute inset-0 opacity-[0.02]"
           style={{
             backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)",
-            backgroundSize: "24px 24px"
+            backgroundSize: "24px 24px",
           }}
         />
       </div>
@@ -51,7 +51,8 @@ export default function NotFound() {
           System Node Off-Grid
         </h2>
         <p className="text-slate-400 text-sm mt-3 leading-relaxed max-w-md mx-auto">
-          The requested coordinate endpoint is inactive or has been deprecated. Please return to the secure core grid.
+          The requested coordinate endpoint is inactive or has been deprecated. Please return to the
+          secure core grid.
         </p>
 
         {/* Action Panel */}

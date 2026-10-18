@@ -210,9 +210,7 @@ export function EmployeeCreationSelectorModal({
                   </button>
                   <div className="flex-1">
                     <h3 className="text-base font-bold text-slate-800">Import Candidate</h3>
-                    <p className="text-xs text-slate-500">
-                      Select a hired candidate to register
-                    </p>
+                    <p className="text-xs text-slate-500">Select a hired candidate to register</p>
                   </div>
                   <button
                     onClick={onClose}

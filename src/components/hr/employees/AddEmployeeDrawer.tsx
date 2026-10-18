@@ -35,7 +35,12 @@ interface AddEmployeeDrawerProps {
   departments?: Department[];
 }
 
-export function AddEmployeeDrawer({ isOpen, onClose, prefillData, departments = [] }: AddEmployeeDrawerProps) {
+export function AddEmployeeDrawer({
+  isOpen,
+  onClose,
+  prefillData,
+  departments = [],
+}: AddEmployeeDrawerProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -100,7 +105,6 @@ export function AddEmployeeDrawer({ isOpen, onClose, prefillData, departments = 
       loadRoles();
     }
   }, [isOpen]);
-
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
