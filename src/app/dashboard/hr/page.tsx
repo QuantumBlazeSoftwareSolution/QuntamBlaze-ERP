@@ -89,7 +89,7 @@ export default async function HRDashboard() {
     },
     {
       label: "Payroll This Month",
-      value: "$420,500",
+      value: "Rs. 420,500",
       trend: "PAY- run value",
       trendType: "up" as const,
       icon: "Wallet",

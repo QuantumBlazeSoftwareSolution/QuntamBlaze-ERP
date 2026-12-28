@@ -73,28 +73,28 @@ export const TopBar = ({ title }: { title: string }) => {
   const initials = getInitials(displayName);
 
   return (
-    <header className="h-16 border-b border-divider bg-white px-8 flex items-center justify-between sticky top-0 z-30 -[0_1px_2px_rgba(0,0,0,0.02)]">
-      <h1 className="text-text-primary text-xl font-bold font-outfit">{title}</h1>
+    <header className="h-16 border-b border-sidebar-border bg-sidebar-bg px-8 flex items-center justify-between sticky top-0 z-30">
+      <h1 className="text-white text-xl font-bold font-outfit">{title}</h1>
 
       <div className="flex items-center gap-6">
         {/* Search Bar */}
         <div className="relative group">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-accent transition-colors" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-sidebar-text group-focus-within:text-sidebar-accent transition-colors" />
           <input
             type="text"
             placeholder="Search ID or name... (⌘K)"
-            className="h-9 w-64 pl-10 pr-4 bg-white border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all placeholder:text-text-muted"
+            className="h-9 w-64 pl-10 pr-4 bg-white/[0.04] border border-sidebar-border rounded-lg text-sm text-white focus:outline-none focus:ring-1 focus:ring-sidebar-accent focus:border-sidebar-accent transition-all placeholder:text-sidebar-text/60"
           />
         </div>
 
         {/* Action Icons */}
         <div className="flex items-center gap-4">
-          <button className="relative p-2 text-text-secondary hover:text-text-primary hover:bg-page-bg rounded-lg transition-all group cursor-pointer border-0 bg-transparent">
+          <button className="relative p-2 text-sidebar-text hover:text-white hover:bg-white/[0.05] rounded-lg transition-all group cursor-pointer border-0 bg-transparent">
             <Bell className="w-5 h-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-danger border-2 border-white rounded-full animate-pulse" />
+            <span className="absolute top-2 right-2 w-2 h-2 bg-sidebar-accent rounded-full animate-pulse" />
           </button>
 
-          <div className="h-8 w-px bg-divider mx-1" />
+          <div className="h-8 w-px bg-sidebar-border mx-1" />
 
           {/* Interactive Profile Area */}
           <div className="relative" ref={dropdownRef}>
@@ -103,10 +103,10 @@ export const TopBar = ({ title }: { title: string }) => {
               className="flex items-center gap-3 pl-2 group cursor-pointer border-0 bg-transparent text-left focus:outline-none"
             >
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-text-primary leading-tight font-outfit group-hover:text-accent transition-colors">
+                <p className="text-xs font-bold text-white leading-tight font-outfit group-hover:text-sidebar-accent transition-colors">
                   {displayName}
                 </p>
-                <p className="text-[10px] font-mono text-text-muted uppercase tracking-tighter mt-0.5">
+                <p className="text-[10px] font-mono text-sidebar-text uppercase tracking-tighter mt-0.5">
                   {displayId}
                 </p>
               </div>

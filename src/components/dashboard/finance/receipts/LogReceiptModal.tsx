@@ -70,8 +70,8 @@ export function LogReceiptModal({ isOpen, onClose, onLog }: LogReceiptModalProps
                   className="w-full bg-bg-primary border border-border rounded-xl px-12 py-4 text-[14px] text-text-primary appearance-none focus:outline-none focus:border-accent/50 transition-all"
                 >
                   <option value="">Select INV-ID...</option>
-                  <option value="INV-9921">INV-9921 (Astra Corp) - $45,000</option>
-                  <option value="INV-9918">INV-9918 (Nexus Gen) - $12,450</option>
+                  <option value="INV-9921">INV-9921 (Astra Corp) - Rs. 45,000</option>
+                  <option value="INV-9918">INV-9918 (Nexus Gen) - Rs. 12,450</option>
                 </select>
                 <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
               </div>
@@ -86,10 +86,10 @@ export function LogReceiptModal({ isOpen, onClose, onLog }: LogReceiptModalProps
                   <input
                     type="number"
                     {...register("amount")}
-                    className="w-full bg-bg-primary border border-border rounded-xl pl-10 pr-4 py-3 text-[14px] text-text-primary focus:outline-none focus:border-accent/50"
+                    className="w-full bg-bg-primary border border-border rounded-xl pl-12 pr-4 py-3 text-[14px] text-text-primary focus:outline-none focus:border-accent/50"
                   />
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted">
-                    $
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[12px] font-bold text-text-muted">
+                    Rs.
                   </span>
                 </div>
               </div>

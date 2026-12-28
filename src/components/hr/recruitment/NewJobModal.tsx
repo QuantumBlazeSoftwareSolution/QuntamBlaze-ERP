@@ -333,13 +333,13 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
                 <div className="grid grid-cols-3 gap-5">
                   <div className="space-y-1.5 relative">
                     <label className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-widest px-1">
-                      Min Salary ($ / yr)
+                      Min Salary (Rs. / yr)
                     </label>
                     <div className="relative">
                       <DollarSign className="absolute left-3 top-3.5 w-4 h-4 text-[#94A3B8]" />
                       <input
                         type="number"
-                        placeholder="e.g. 50000"
+                        placeholder="e.g. 1200000"
                         value={salaryMin}
                         onChange={(e) => setSalaryMin(e.target.value)}
                         className="w-full h-11 pl-9 pr-4 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all"
@@ -348,13 +348,13 @@ export function NewJobModal({ isOpen, onClose, onSuccess, employees }: NewJobMod
                   </div>
                   <div className="space-y-1.5 relative">
                     <label className="text-[11px] font-bold text-[#94A3B8] uppercase tracking-widest px-1">
-                      Max Salary ($ / yr)
+                      Max Salary (Rs. / yr)
                     </label>
                     <div className="relative">
                       <DollarSign className="absolute left-3 top-3.5 w-4 h-4 text-[#94A3B8]" />
                       <input
                         type="number"
-                        placeholder="e.g. 90000"
+                        placeholder="e.g. 2400000"
                         value={salaryMax}
                         onChange={(e) => setSalaryMax(e.target.value)}
                         className="w-full h-11 pl-9 pr-4 rounded-xl border border-[#E2E8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#10B981]/20 focus:border-[#10B981] transition-all"

@@ -24,7 +24,7 @@ export interface ProjectHealth {
 export const statsData = [
   {
     label: "Total Revenue",
-    value: "$128,430",
+    value: "Rs. 12,840,000",
     trend: 12.5,
     sparkline: [
       { value: 40 },

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PanelLeftClose, PanelLeftOpen, Settings, Bell, LogOut, ChevronRight } from "lucide-react";
+import { Settings } from "lucide-react";
 import { SidebarNavItem } from "./SidebarNavItem";
 import { NAV_CONFIG } from "@/lib/navigation/navConfig";
 import { useSidebarStore } from "@/store/sidebarStore";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 export function Sidebar() {
-  const { isCollapsed, toggleCollapse } = useSidebarStore();
+  const { isCollapsed } = useSidebarStore();
 
   return (
     <motion.aside
@@ -58,22 +58,7 @@ export function Sidebar() {
       </div>
 
       {/* Footer Actions */}
-      <div className="p-3 border-t border-sidebar-border space-y-2">
-        {/* Collapse Sidebar Action */}
-        <button
-          onClick={toggleCollapse}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-white/[0.03] transition-all cursor-pointer border-0 bg-transparent text-left focus:outline-none"
-        >
-          {isCollapsed ? (
-            <PanelLeftOpen className="w-[18px] h-[18px] shrink-0 mx-auto" />
-          ) : (
-            <>
-              <PanelLeftClose className="w-[18px] h-[18px] shrink-0" />
-              <span className="text-[13px] font-medium">Collapse Sidebar</span>
-            </>
-          )}
-        </button>
-
+      <div className="p-3 border-t border-sidebar-border">
         <Link href="/dashboard/settings" className="block">
           <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-white/[0.03] transition-all">
             <Settings className="w-[18px] h-[18px] shrink-0" />

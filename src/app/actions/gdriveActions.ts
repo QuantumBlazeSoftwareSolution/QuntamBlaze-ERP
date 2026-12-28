@@ -12,7 +12,10 @@ import {
   listGoogleDriveFilesInFolder,
   getFreshAccessToken,
   grantAnyoneWithLinkPermission,
+  listGoogleDriveFolderContents,
+  deleteGoogleDriveFile,
 } from "@/lib/services/gdrive";
+import { handleActionError } from "@/lib/errors";
 import { saveSystemConfigAction } from "./config";
 import { logAction } from "@/lib/logger";
 import { getSession } from "@/lib/session";
@@ -352,7 +355,10 @@ function formatBytes(bytes: number): string {
  * Server Action to securely grant public anyone-with-link read permissions to a file.
  * This runs on the server to completely bypass browser-direct CORS restrictions.
  */
-export async function grantGDriveFilePermissionAction(fileId: string) {
+export async function grantGDriveFilePermissionAction(fileId: string): Promise<{
+  success: boolean;
+  error?: string;
+}> {
   try {
     const session = await getSession();
     if (!session || !session.userId) {
@@ -362,7 +368,150 @@ export async function grantGDriveFilePermissionAction(fileId: string) {
     await grantAnyoneWithLinkPermission(fileId);
     return { success: true };
   } catch (error: any) {
-    console.error("Failed to grant Google Drive file permission via Server Action:", error);
-    return { success: false, error: error.message || "Failed to grant file permissions." };
+    return handleActionError(error, "Failed to grant file permissions.", "grantGDriveFilePermissionAction");
+  }
+}
+
+export interface GDriveVaultItem {
+  id: string;
+  name: string;
+  mimeType: string;
+  isFolder: boolean;
+  size?: string;
+  rawSize?: number;
+  createdTime?: string;
+  modifiedTime?: string;
+  webViewLink?: string;
+  webContentLink?: string;
+  iconLink?: string;
+}
+
+/**
+ * Fetches Google Drive Vault folder contents (files & subfolders).
+ * If folderId is not specified, it falls back to the configured Base Folder.
+ */
+export async function getGDriveVaultContentsAction(folderId?: string): Promise<{
+  success: boolean;
+  activeFolderId?: string;
+  activeFolderName?: string;
+  baseFolderId?: string;
+  baseFolderName?: string;
+  isConnected: boolean;
+  items: GDriveVaultItem[];
+  error?: string;
+}> {
+  try {
+    const driveStatus = await getGoogleDriveStatusAction();
+    if (!driveStatus.success || !driveStatus.isConnected || !driveStatus.baseFolder) {
+      return {
+        success: false,
+        isConnected: !!driveStatus.isConnected,
+        items: [],
+        error: "Google Drive is not connected or base sync folder is not configured.",
+      };
+    }
+
+    const baseFolderId = driveStatus.baseFolder.baseFolderId;
+    const baseFolderName = driveStatus.baseFolder.baseFolderName;
+    const targetFolderId = folderId || baseFolderId;
+
+    const { folders, files } = await listGoogleDriveFolderContents(targetFolderId);
+
+    const mappedFolders: GDriveVaultItem[] = folders.map((f: any) => ({
+      id: f.id,
+      name: f.name,
+      mimeType: f.mimeType,
+      isFolder: true,
+      modifiedTime: f.modifiedTime,
+      createdTime: f.createdTime,
+    }));
+
+    const mappedFiles: GDriveVaultItem[] = files.map((f: any) => ({
+      id: f.id,
+      name: f.name,
+      mimeType: f.mimeType,
+      isFolder: false,
+      size: formatBytes(Number(f.size || 0)),
+      rawSize: Number(f.size || 0),
+      createdTime: f.createdTime,
+      modifiedTime: f.modifiedTime,
+      webViewLink: f.webViewLink || `https://drive.google.com/file/d/${f.id}/view`,
+      webContentLink: f.webContentLink,
+      iconLink: f.iconLink,
+    }));
+
+    // Folders first (A-Z), then files (A-Z)
+    const sortedFolders = mappedFolders.sort((a, b) => a.name.localeCompare(b.name));
+    const sortedFiles = mappedFiles.sort((a, b) => a.name.localeCompare(b.name));
+
+    return {
+      success: true,
+      activeFolderId: targetFolderId,
+      baseFolderId,
+      baseFolderName,
+      isConnected: true,
+      items: [...sortedFolders, ...sortedFiles],
+    };
+  } catch (error: any) {
+    const safeRes = handleActionError(error, "Failed to retrieve Google Drive vault contents.", "getGDriveVaultContentsAction");
+    return {
+      success: false,
+      isConnected: false,
+      items: [],
+      error: safeRes.error,
+    };
+  }
+}
+
+/**
+ * Creates a new subfolder in Google Drive under specified parent folder.
+ */
+export async function createGDriveVaultFolderAction(
+  folderName: string,
+  parentFolderId?: string
+): Promise<{
+  success: boolean;
+  folder?: { id: string; name: string };
+  error?: string;
+}> {
+  try {
+    const session = await getSession();
+    if (!session || !session.userId) {
+      throw new Error("Unauthorized. Please log in.");
+    }
+
+    const driveStatus = await getGoogleDriveStatusAction();
+    if (!driveStatus.success || !driveStatus.isConnected || !driveStatus.baseFolder) {
+      throw new Error("Google Drive is not connected.");
+    }
+
+    const parentId = parentFolderId || driveStatus.baseFolder.baseFolderId;
+    const folder = await createGoogleDriveFolder(folderName.trim(), parentId);
+
+    revalidatePath("/dashboard/vault");
+    return { success: true, folder };
+  } catch (error: any) {
+    return handleActionError(error, "Failed to create folder in vault.", "createGDriveVaultFolderAction");
+  }
+}
+
+/**
+ * Deletes a file or folder from Google Drive vault.
+ */
+export async function deleteGDriveVaultItemAction(itemId: string): Promise<{
+  success: boolean;
+  error?: string;
+}> {
+  try {
+    const session = await getSession();
+    if (!session || !session.userId) {
+      throw new Error("Unauthorized. Please log in.");
+    }
+
+    await deleteGoogleDriveFile(itemId);
+    revalidatePath("/dashboard/vault");
+    return { success: true };
+  } catch (error: any) {
+    return handleActionError(error, "Failed to delete item from vault.", "deleteGDriveVaultItemAction");
   }
 }

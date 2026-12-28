@@ -112,24 +112,24 @@ export function BankPayrollTab({ employee }: BankPayrollTabProps) {
                 <div className="w-2 h-2 rounded-full bg-blue-500" />
                 <span className="text-sm font-bold text-[#475569]">Monthly Gross Salary</span>
               </div>
-              <span className="text-sm font-black text-[#0F172A]">$ 4,500.00</span>
+              <span className="text-sm font-black text-[#0F172A]">Rs. 450,000.00</span>
             </div>
 
             <div className="space-y-4">
-              <SalaryRow label="Basic Salary" value="$ 3,000.00" />
-              <SalaryRow label="Housing Allowance" value="$ 800.00" />
-              <SalaryRow label="Conveyance" value="$ 400.00" />
-              <SalaryRow label="Special Allowance" value="$ 300.00" />
+              <SalaryRow label="Basic Salary" value="Rs. 300,000.00" />
+              <SalaryRow label="Housing Allowance" value="Rs. 80,000.00" />
+              <SalaryRow label="Conveyance" value="Rs. 40,000.00" />
+              <SalaryRow label="Special Allowance" value="Rs. 30,000.00" />
             </div>
 
             <div className="pt-6 border-t border-[#F1F5F9]">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-bold text-[#94A3B8]">Deductions (EPF/Tax)</span>
-                <span className="text-sm font-bold text-red-500">- $ 675.00</span>
+                <span className="text-sm font-bold text-red-500">- Rs. 67,500.00</span>
               </div>
               <div className="flex items-center justify-between pt-4 border-t border-dashed border-[#F1F5F9]">
                 <span className="text-lg font-black text-[#0F172A]">Net Payable</span>
-                <span className="text-lg font-black text-[#10B981]">$ 3,825.00</span>
+                <span className="text-lg font-black text-[#10B981]">Rs. 382,500.00</span>
               </div>
             </div>
           </div>

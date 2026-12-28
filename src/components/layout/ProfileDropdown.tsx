@@ -92,11 +92,11 @@ export function ProfileDropdown() {
         </div>
 
         <div className="text-left hidden sm:block">
-          <p className="text-xs font-bold text-text-primary leading-tight font-outfit group-hover:text-accent transition-colors flex items-center gap-1">
+          <p className="text-xs font-bold text-white leading-tight font-outfit group-hover:text-accent transition-colors flex items-center gap-1">
             <span>{displayName}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-text-muted group-hover:text-text-primary transition-all shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-sidebar-text group-hover:text-white transition-all shrink-0" />
           </p>
-          <p className="text-[9px] font-mono text-text-muted uppercase tracking-tighter mt-0.5">
+          <p className="text-[9px] font-mono text-sidebar-text uppercase tracking-tighter mt-0.5">
             {displayId}
           </p>
         </div>

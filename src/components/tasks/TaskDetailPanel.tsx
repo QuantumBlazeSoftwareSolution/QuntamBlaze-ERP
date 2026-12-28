@@ -60,7 +60,7 @@ export function TaskDetailPanel() {
                 id={selectedTaskId}
                 className="bg-emerald-500/10 border-emerald-500/20 text-emerald-400 font-black"
               />
-              <div className="flex items-center gap-1.5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+              <div className="flex items-center gap-1.5 text-[10px] font-normal text-slate-400 uppercase tracking-widest">
                 PRJ-26-005 <ChevronRight className="w-3 h-3 text-slate-600" /> CLI-GOOG-01
               </div>
             </div>

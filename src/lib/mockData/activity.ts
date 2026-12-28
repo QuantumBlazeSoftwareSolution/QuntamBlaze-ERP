@@ -53,7 +53,7 @@ export const MOCK_ACTIVITY: ActivityEvent[] = [
     entityId: "RCT-2605-088",
     entityType: "receipt",
     actor: { name: "K. Tanaka", initials: "KT", color: "#F59E0B" },
-    description: "Receipt RCT-2605-088 logged for INV-2404-098 — $8,200 collected.",
+    description: "Receipt RCT-2605-088 logged for INV-2404-098 — Rs. 820,000 collected.",
     timestamp: hours(2),
   },
   {
@@ -71,7 +71,7 @@ export const MOCK_ACTIVITY: ActivityEvent[] = [
     entityId: "INV-2605-0043",
     entityType: "invoice",
     actor: { name: "A. Mercer", initials: "AM", color: "#10B981" },
-    description: "Invoice INV-2605-0043 generated for CLI-SPX-26-088 — $250,000.",
+    description: "Invoice INV-2605-0043 generated for CLI-SPX-26-088 — Rs. 2,500,000.",
     timestamp: hours(4),
   },
   {
@@ -143,7 +143,7 @@ export const MOCK_ACTIVITY: ActivityEvent[] = [
     entityId: "PRJ-AMZN-26-004",
     entityType: "project",
     actor: { name: "K. Tanaka", initials: "KT", color: "#F59E0B" },
-    description: "Budget burn updated: $1.1M / $1.4M (63%). On-track.",
+    description: "Budget burn updated: Rs. 1.1M / Rs. 1.4M (63%). On-track.",
     timestamp: days(2),
   },
   {

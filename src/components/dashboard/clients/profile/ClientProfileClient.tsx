@@ -18,7 +18,7 @@ export function ClientProfileClient({ client }: ClientProfileClientProps) {
       <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="mb-6">
         <Link
           href="/dashboard/clients"
-          className="inline-flex items-center gap-2 text-text-muted hover:text-accent transition-colors text-[13px] font-medium"
+          className="inline-flex items-center gap-2 text-text-muted hover:text-accent transition-colors text-[13px] font-normal"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Client Directory

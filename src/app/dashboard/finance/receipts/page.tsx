@@ -74,7 +74,7 @@ export default function ReceiptsPage() {
               Total Collected This Month
             </p>
             <div className="flex items-baseline gap-2">
-              <span className="text-sm font-bold text-text-muted">$</span>
+              <span className="text-sm font-bold text-text-muted">Rs.</span>
               <h2 className="text-4xl font-black text-success tracking-tighter">
                 {totalCollected.toLocaleString(undefined, {
                   minimumFractionDigits: 2,

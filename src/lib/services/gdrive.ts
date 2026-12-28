@@ -364,3 +364,40 @@ export async function deleteGoogleDriveFile(fileId: string): Promise<void> {
   }
 }
 
+/**
+ * Lists both subfolders and files inside a specified parent folder in Google Drive.
+ */
+export async function listGoogleDriveFolderContents(parentId: string) {
+  const token = await getFreshAccessToken();
+  if (!token) throw new Error("Google Drive is not authenticated.");
+
+  const query = `'${parentId}' in parents and trashed = false`;
+  const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+    query
+  )}&fields=files(id,name,mimeType,size,createdTime,modifiedTime,webViewLink,webContentLink,iconLink)&orderBy=folder,name`;
+
+  const response = await fetch(url, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(`Failed to list contents: ${err.error?.message || response.statusText}`);
+  }
+
+  const data = await response.json();
+  const rawItems = data.files || [];
+
+  const folders = rawItems.filter(
+    (item: any) => item.mimeType === "application/vnd.google-apps.folder"
+  );
+  const files = rawItems.filter(
+    (item: any) => item.mimeType !== "application/vnd.google-apps.folder"
+  );
+
+  return { folders, files, all: rawItems };
+}
+

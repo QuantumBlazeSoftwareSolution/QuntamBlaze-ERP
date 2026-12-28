@@ -140,7 +140,7 @@ export function AskAIWidget() {
   );
 
   return (
-    <div className="fixed bottom-6 right-6 z-[500] flex flex-col items-end gap-3" ref={panelRef}>
+    <div className="fixed bottom-6 right-6 z-30 flex flex-col items-end gap-3" ref={panelRef}>
       {/* Chat Panel */}
       <AnimatePresence>
         {open && (

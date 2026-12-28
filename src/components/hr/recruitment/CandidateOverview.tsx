@@ -68,8 +68,8 @@ export function CandidateOverview({ candidate }: CandidateOverviewProps) {
               label="Expected Salary"
               value={
                 candidate.expectedSalary
-                  ? `$${(candidate.expectedSalary / 100).toLocaleString()} / month`
-                  : "$4,500 / month"
+                  ? `Rs. ${(candidate.expectedSalary / 100).toLocaleString()} / month`
+                  : "Rs. 450,000 / month"
               }
             />
           </div>

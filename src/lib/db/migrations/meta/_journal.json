@@ -127,6 +127,13 @@
       "when": 1792292765523,
       "tag": "0017_known_micromacro",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1792299395734,
+      "tag": "0018_light_red_skull",
+      "breakpoints": true
     }
   ]
 }

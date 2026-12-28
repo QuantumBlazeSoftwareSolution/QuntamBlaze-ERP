@@ -10,7 +10,7 @@ export function NotificationBell() {
   return (
     <button
       onClick={openPanel}
-      className="text-text-secondary hover:bg-page-bg transition-colors duration-200 p-2 rounded-full relative"
+      className="text-sidebar-text hover:text-white hover:bg-white/[0.05] transition-colors duration-200 p-2 rounded-lg relative"
     >
       <Bell className="w-5 h-5" />
       {unreadCount > 0 && (

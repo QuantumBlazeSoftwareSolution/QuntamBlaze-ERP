@@ -59,7 +59,7 @@ export function EmployeeProfileClient({ employee, departments }: EmployeeProfile
         {/* Back Link */}
         <Link
           href="/dashboard/hr/employees"
-          className="flex items-center gap-2 text-[#94A3B8] hover:text-[#475569] text-sm font-bold mb-6 transition-colors w-fit"
+          className="flex items-center gap-2 text-[#94A3B8] hover:text-[#475569] text-sm font-normal mb-6 transition-colors w-fit"
         >
           <ChevronLeft className="w-4 h-4" />
           Back to Directory
