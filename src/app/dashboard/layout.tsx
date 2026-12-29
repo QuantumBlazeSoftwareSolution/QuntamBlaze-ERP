@@ -9,14 +9,17 @@ import { NotificationsPanel } from "@/components/layout/NotificationsPanel";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { useSidebarStore } from "@/store/sidebarStore";
 import { AuditLogDrawer } from "@/components/layout/AuditLogDrawer";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Grid, Menu } from "lucide-react";
+import { Grid, Headset, Menu } from "lucide-react";
 import { ProfileDropdown } from "@/components/layout/ProfileDropdown";
 import { AskAIWidget } from "@/components/layout/AskAIWidget";
 import { RealtimeNotificationManager } from "@/components/layout/RealtimeNotificationManager";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { isCollapsed, toggleCollapse } = useSidebarStore();
+  const pathname = usePathname();
 
   return (
     <SystemConfigProvider>
@@ -48,7 +51,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-3 md:gap-5">
+                <Link
+                  href="/dashboard/call-center"
+                  className={cn(
+                    "inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all border shrink-0",
+                    pathname?.startsWith("/dashboard/call-center")
+                      ? "bg-accent text-white border-accent"
+                      : "bg-white/[0.06] text-sidebar-text hover:text-white hover:bg-white/[0.12] border-white/10"
+                  )}
+                >
+                  <Headset className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline">Call Center</span>
+                </Link>
                 <NotificationBell />
                 <button className="text-sidebar-text hover:text-white hover:bg-white/[0.05] transition-colors duration-200 p-2 rounded-lg">
                   <Grid className="w-5 h-5" />
