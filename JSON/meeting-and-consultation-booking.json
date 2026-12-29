@@ -1,0 +1,45 @@
+{
+  "title": "Meeting and Consultation Booking",
+  "category": "Appointments",
+  "summary": "New customer consultations, requirement discussions, demonstrations සහ existing customer meetings schedule කිරීමට.",
+  "defaultLeadSource": "Inbound Call",
+  "defaultServiceType": "Consultation",
+  "items": [
+    {
+      "title": "Booking Greeting",
+      "content": "ඔව් සර්/මිස්, consultation එකක් arrange කරලා දෙන්න පුළුවන්. මේ meeting එකේදී සාකච්ඡා කරන්න බලාපොරොත්තු වෙන්නේ මොන requirement එක ගැනද?"
+    },
+    {
+      "title": "Meeting Purpose",
+      "content": "මේක අලුත් project එකක් ගැන initial discussion එකක්ද, දැනට තියෙන requirement එකක් review කිරීමක්ද, නැත්නම් product demonstration එකක්ද?"
+    },
+    {
+      "title": "Attendees",
+      "content": "Meeting එකට සම්බන්ධ වෙන්න ඉන්නේ ඔබතුමා විතරද, නැත්නම් business/technical decision ගන්න තවත් අයත් ඉන්නවද?"
+    },
+    {
+      "title": "Preferred Date",
+      "content": "ඔබතුමාට පහසු දිනයක් සහ වෙලාවක් කියන්න පුළුවන්ද? අපේ team availability එකත් check කරලා confirm කරන්නම්."
+    },
+    {
+      "title": "Meeting Format",
+      "content": "Meeting එක online විදිහටද, නැත්නම් in-person විදිහටද පැවැත්වීම පහසු?"
+    },
+    {
+      "title": "Contact Details",
+      "content": "Meeting confirmation එක එවන්න සුදුසු email address එක හෝ WhatsApp number එක confirm කරගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Preparation",
+      "content": "Meeting එකට කලින් requirements list එකක්, current workflow එකක් හෝ reference material එකක් තියෙනවා නම් share කරන්න. එතකොට සාකච්ඡාව වඩාත් ප්‍රයෝජනවත් කරගන්න පුළුවන්."
+    },
+    {
+      "title": "Pending Confirmation",
+      "content": "ඔබතුමා කැමති දිනය සහ වෙලාව සටහන් කරගත්තා. Team availability එක confirm කළාට පස්සේ final confirmation එක එවන්නම්. මේ call එකෙන්ම meeting එක confirm වුණා කියලා තවම සලකන්න එපා."
+    },
+    {
+      "title": "Closing",
+      "content": "කාලය ලබාදුන්නාට ස්තුතියි. Meeting එක තහවුරු කළ පසු අවශ්‍ය විස්තර ඔබතුමාට එවන්නම්."
+    }
+  ]
+}

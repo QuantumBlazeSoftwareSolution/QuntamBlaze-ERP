@@ -1,8 +1,21 @@
 "use client";
 
-import React, { useState, useTransition, useEffect } from "react";
+import React, { useState, useTransition, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Plus, Trash2, GripVertical, ArrowUp, ArrowDown, Loader2, Mic } from "lucide-react";
+import {
+  X,
+  Plus,
+  Trash2,
+  GripVertical,
+  ArrowUp,
+  ArrowDown,
+  Loader2,
+  Mic,
+  Upload,
+  FileJson,
+  CheckCircle2,
+} from "lucide-react";
+import { z } from "zod";
 import {
   DndContext,
   closestCenter,
@@ -161,6 +174,23 @@ const SERVICE_TYPES = [
   "Maintenance",
 ];
 
+const importedSpeechJsonSchema = z.object({
+  title: z.string().trim().min(2, "JSON 'title' must be at least 2 characters").max(255),
+  category: z.string().trim().max(120).optional(),
+  summary: z.string().trim().max(1000).optional(),
+  defaultLeadSource: z.string().trim().max(100).optional(),
+  defaultServiceType: z.string().trim().max(255).optional(),
+  items: z
+    .array(
+      z.object({
+        title: z.string().trim().max(150).optional(),
+        content: z.string().trim().min(1, "Each item in JSON must have non-empty 'content'").max(4000),
+      })
+    )
+    .min(1, "JSON 'items' array must contain at least 1 talking point")
+    .max(50, "Maximum 50 talking points allowed"),
+});
+
 export function SpeechFormModal({
   isOpen,
   onClose,
@@ -170,6 +200,8 @@ export function SpeechFormModal({
 }: SpeechFormModalProps) {
   const [isPending, startTransition] = useTransition();
   const [errorMessage, setErrorMessage] = useState("");
+  const [importSuccessMessage, setImportSuccessMessage] = useState("");
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [title, setTitle] = useState("");
   const [categoryId, setCategoryId] = useState("");
@@ -186,6 +218,7 @@ export function SpeechFormModal({
   useEffect(() => {
     if (!isOpen) return;
     setErrorMessage("");
+    setImportSuccessMessage("");
     if (editingSpeech) {
       setTitle(editingSpeech.title);
       setCategoryId(editingSpeech.categoryId);
@@ -250,6 +283,70 @@ export function SpeechFormModal({
   const handleRemoveItem = (localId: string) => {
     if (items.length <= 1) return;
     setItems((prev) => prev.filter((it) => it.localId !== localId));
+  };
+
+  const handleJsonUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setErrorMessage("");
+    setImportSuccessMessage("");
+
+    if (!file.name.toLowerCase().endsWith(".json") && file.type !== "application/json") {
+      setErrorMessage("Please upload a valid .json file.");
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      setErrorMessage("JSON file is too large. Maximum size is 1 MB.");
+      return;
+    }
+
+    try {
+      const rawText = await file.text();
+      const parsedJson = JSON.parse(rawText);
+      const validated = importedSpeechJsonSchema.safeParse(parsedJson);
+
+      if (!validated.success) {
+        setErrorMessage(
+          validated.error.issues[0]?.message || "Invalid JSON structure for call speech."
+        );
+        return;
+      }
+
+      const data = validated.data;
+      setTitle(data.title);
+      setSummary(data.summary || "");
+
+      if (data.defaultLeadSource && LEAD_SOURCES.includes(data.defaultLeadSource)) {
+        setDefaultLeadSource(data.defaultLeadSource);
+      }
+      if (data.defaultServiceType && SERVICE_TYPES.includes(data.defaultServiceType)) {
+        setDefaultServiceType(data.defaultServiceType);
+      }
+      if (data.category) {
+        const matchedCategory = categories.find(
+          (c) => c.name.toLowerCase() === data.category!.toLowerCase()
+        );
+        if (matchedCategory) {
+          setCategoryId(matchedCategory.id);
+        }
+      }
+
+      setItems(
+        data.items.map((it, idx) => ({
+          localId: `imported-${Date.now()}-${idx}`,
+          title: it.title || "",
+          content: it.content,
+        }))
+      );
+
+      setImportSuccessMessage(
+        `Loaded "${data.title}" (${data.items.length} talking points) from ${file.name}. Review and save below.`
+      );
+    } catch {
+      setErrorMessage("Could not parse JSON file. Please check that it is valid JSON.");
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -355,6 +452,43 @@ export function SpeechFormModal({
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 space-y-5 overflow-y-auto custom-scrollbar flex-1">
+            {/* JSON Import Banner */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-dashed border-border bg-page-bg/50">
+              <div className="flex items-center gap-2.5">
+                <FileJson className="w-5 h-5 text-accent shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-text-primary">Import Speech from JSON</p>
+                  <p className="text-[11px] text-text-muted">
+                    Upload a .json script file to auto-fill title, summary, and talking points
+                  </p>
+                </div>
+              </div>
+              <div>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={handleJsonUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface-white text-xs font-medium text-text-primary hover:border-accent/50 transition-colors cursor-pointer shrink-0"
+                >
+                  <Upload className="w-3.5 h-3.5 text-accent" />
+                  <span>Upload JSON</span>
+                </button>
+              </div>
+            </div>
+
+            {importSuccessMessage && (
+              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-medium flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{importSuccessMessage}</span>
+              </div>
+            )}
+
             {errorMessage && (
               <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 text-xs font-medium">
                 {errorMessage}

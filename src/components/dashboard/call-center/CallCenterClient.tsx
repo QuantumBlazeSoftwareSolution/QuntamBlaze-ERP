@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useTransition, useMemo } from "react";
+import React, { useState, useTransition, useMemo, useRef } from "react";
 import {
   Headset,
   Plus,
@@ -18,6 +18,10 @@ import {
   Layers,
   Tag,
   AlertCircle,
+  Download,
+  Upload,
+  FileJson,
+  Loader2,
 } from "lucide-react";
 import {
   DndContext,
@@ -43,6 +47,7 @@ import {
   getCallCenterDataAction,
   reorderSpeechItemsAction,
   deleteCallSpeechAction,
+  importCallSpeechesJsonAction,
 } from "@/app/actions/callCenterActions";
 import { SpeechFormModal } from "./SpeechFormModal";
 import { CategoryModal } from "./CategoryModal";
@@ -178,6 +183,9 @@ export function CallCenterClient({ initialData }: CallCenterClientProps) {
   );
   const [checkedItemsBySpeech, setCheckedItemsBySpeech] = useState<Record<string, Set<string>>>({});
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [importStatusMessage, setImportStatusMessage] = useState<string | null>(null);
+  const [isDraggingJson, setIsDraggingJson] = useState(false);
+  const jsonDropInputRef = useRef<HTMLInputElement | null>(null);
   const [isPending, startTransition] = useTransition();
 
   // Modals
@@ -319,6 +327,90 @@ export function CallCenterClient({ initialData }: CallCenterClientProps) {
     });
   };
 
+  const handleExportSpeechJson = (speech: CallSpeechWithItems) => {
+    const payload = {
+      title: speech.title,
+      category: speech.categoryName,
+      ...(speech.summary ? { summary: speech.summary } : {}),
+      defaultLeadSource: speech.defaultLeadSource,
+      ...(speech.defaultServiceType ? { defaultServiceType: speech.defaultServiceType } : {}),
+      items: speech.items.map((item) => ({
+        ...(item.title ? { title: item.title } : {}),
+        content: item.content,
+      })),
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeSlug =
+      speech.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "") || "call-speech";
+    link.href = url;
+    link.download = `${safeSlug}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const processJsonFiles = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+
+    setErrorMessage(null);
+    setImportStatusMessage(null);
+
+    const files = Array.from(fileList);
+    if (files.length > 25) {
+      setErrorMessage("You can import up to 25 JSON files at once.");
+      return;
+    }
+
+    const parsedPayloads: any[] = [];
+    for (const file of files) {
+      if (!file.name.toLowerCase().endsWith(".json") && file.type !== "application/json") {
+        setErrorMessage(`"${file.name}" is not a .json file.`);
+        return;
+      }
+      if (file.size > 1024 * 1024) {
+        setErrorMessage(`"${file.name}" exceeds the 1 MB file limit.`);
+        return;
+      }
+      try {
+        const text = await file.text();
+        const json = JSON.parse(text);
+        if (Array.isArray(json)) {
+          parsedPayloads.push(...json);
+        } else {
+          parsedPayloads.push(json);
+        }
+      } catch {
+        setErrorMessage(`Could not parse "${file.name}". Please check that it is valid JSON.`);
+        return;
+      }
+    }
+
+    startTransition(async () => {
+      const res = await importCallSpeechesJsonAction(parsedPayloads);
+      if (res.success) {
+        const catNote =
+          res.createdCategories && res.createdCategories.length > 0
+            ? ` Auto-created categories: ${res.createdCategories.join(", ")}.`
+            : "";
+        setImportStatusMessage(
+          `Imported ${res.importedCount} call speech${res.importedCount === 1 ? "" : "es"}.${catNote}`
+        );
+        refreshData(res.firstSpeechId);
+      } else {
+        setErrorMessage(res.error || "Failed to import JSON speeches.");
+      }
+    });
+  };
+
   return (
     <div className="space-y-6 pb-12">
       {/* Page Header */}
@@ -379,6 +471,90 @@ export function CallCenterClient({ initialData }: CallCenterClientProps) {
           </button>
         </div>
       )}
+
+      {importStatusMessage && (
+        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3 text-emerald-700 dark:text-emerald-300 text-sm">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{importStatusMessage}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setImportStatusMessage(null)}
+            className="text-xs underline border-0 bg-transparent text-inherit cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Drag & Drop JSON Import Zone */}
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDraggingJson(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDraggingJson(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setIsDraggingJson(false);
+          processJsonFiles(e.dataTransfer.files);
+        }}
+        className={cn(
+          "rounded-xl border-2 border-dashed px-4 py-3.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3",
+          isDraggingJson
+            ? "border-accent bg-accent/10"
+            : "border-border bg-surface-white/60 hover:border-accent/40"
+        )}
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0">
+            {isPending ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <FileJson className="w-4 h-4" />
+            )}
+          </div>
+          <div>
+            <p className="text-sm font-medium text-text-primary">
+              Drag & drop <span className="font-mono text-xs text-accent">.json</span> speech
+              files here
+            </p>
+            <p className="text-xs text-text-muted">
+              Supports multiple files at once — missing categories are created automatically.
+            </p>
+          </div>
+        </div>
+
+        <div className="shrink-0">
+          <input
+            ref={jsonDropInputRef}
+            type="file"
+            multiple
+            accept=".json,application/json"
+            onChange={(e) => {
+              processJsonFiles(e.target.files);
+              e.target.value = "";
+            }}
+            className="hidden"
+          />
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => jsonDropInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg border border-border bg-page-bg/60 text-xs font-medium text-text-primary hover:border-accent/50 transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <Upload className="w-3.5 h-3.5 text-accent" />
+            <span>Browse JSON Files</span>
+          </button>
+        </div>
+      </div>
 
       {/* Category Filter Bar */}
       <div className="flex items-center gap-2 flex-wrap">
@@ -558,6 +734,16 @@ export function CallCenterClient({ initialData }: CallCenterClientProps) {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => handleExportSpeechJson(activeSpeech)}
+                    title="Export speech as JSON"
+                    className="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-lg border border-border bg-page-bg/50 text-sm font-medium text-text-primary hover:bg-page-bg transition-colors cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 text-text-secondary" />
+                    <span>Export JSON</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => {

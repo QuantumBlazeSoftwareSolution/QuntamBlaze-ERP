@@ -1,0 +1,49 @@
+{
+  "title": "Service Inquiry",
+  "category": "Service Inquiries",
+  "summary": "Quantum Blaze ලබාදෙන services, capabilities සහ customer ගේ අවශ්‍යතාවයට ගැලපෙන සේවාව හඳුනාගැනීමට.",
+  "defaultLeadSource": "Inbound Call",
+  "defaultServiceType": "To Be Identified",
+  "items": [
+    {
+      "title": "Greeting",
+      "content": "Hello, Good Morning/Good Afternoon. Quantum Blaze Technology එකෙන් කතා කරන්නේ. මම [නම]. ඔබතුමාට/ඔබතුමියට මොන වගේ සේවාවක් ගැනද දැනගන්න අවශ්‍ය?"
+    },
+    {
+      "title": "Clarify Service",
+      "content": "ඔබතුමා විමසන්නේ දැනටමත් හඳුනාගෙන තියෙන service එකක් ගැනද, නැත්නම් business එකේ අවශ්‍යතාවයට ගැලපෙන service එක මොකක්ද කියලා දැනගන්නද?"
+    },
+    {
+      "title": "Website Inquiry",
+      "content": "Website එකක් සම්බන්ධයෙන් නම්, ඒක company profile website එකක්ද, products/services ප්‍රදර්ශනය කරන website එකක්ද, නැත්නම් online orders හෝ bookings ලබාගන්න පුළුවන් platform එකක්ද?"
+    },
+    {
+      "title": "Mobile App Inquiry",
+      "content": "Mobile application එකක් ගැන නම්, ඒක ඔබතුමාගේ employees ලාට භාවිතා කරන්නද, customers ලාට භාවිතා කරන්නද, නැත්නම් දෙපාර්ශවයටමද?"
+    },
+    {
+      "title": "Business System Inquiry",
+      "content": "Business management system එකක් ගැන නම්, දැනට manage කරන්න අපහසු වෙලා තියෙන operations මොනවාද? Sales, inventory, finance, staff, customer records හෝ branches වගේ කොටස් තියෙනවද?"
+    },
+    {
+      "title": "Automation Inquiry",
+      "content": "Automation එකක් ගැන නම්, දැනට නැවත නැවත manual විදිහට කරන වැඩ මොනවාද? ඒවා ආරම්භයේ සිට අවසානය දක්වා කොහොමද සිදුවෙන්නේ කියලා පැහැදිලි කරන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Consulting Before Choosing",
+      "content": "ඔබතුමාට තවම අවශ්‍ය service එක පැහැදිලි නැත්නම්, ඒක ගැටලුවක් නෙවෙයි. මුලින්ම business requirement එක සාකච්ඡා කරලා, අවශ්‍ය නම් software එකකට වඩා සරල process improvement එකක් වුණත් යෝජනා කරන්න පුළුවන්."
+    },
+    {
+      "title": "Scope Clarification",
+      "content": "මේක එක් වරක් කරන වැඩක්ද, නැත්නම් දිගටම maintain සහ support කරන්නත් අවශ්‍ය solution එකක්ද?"
+    },
+    {
+      "title": "Service Fit",
+      "content": "ඔබතුමා විස්තර කළ අවශ්‍යතාවය අනුව [service/solution area] එකක් සලකා බලන්න පුළුවන්. හැබැයි නිවැරදි scope එක තහවුරු කරන්න requirements ටික තවදුරටත් review කරන්න ඕනේ."
+    },
+    {
+      "title": "Closing",
+      "content": "විමසීම සම්බන්ධයෙන් ස්තුතියි. ඔබතුමාගේ අවශ්‍යතාවය අපි සටහන් කරගත්තා. ඊළඟට [next step] එකෙන් ඉදිරියට යමු."
+    }
+  ]
+}

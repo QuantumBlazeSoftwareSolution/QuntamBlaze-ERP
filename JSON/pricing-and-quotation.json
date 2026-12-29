@@ -1,0 +1,49 @@
+{
+  "title": "Pricing and Quotation",
+  "category": "Sales and Pricing",
+  "summary": "Service cost, quotation, payment terms සහ pricing ගැන customers විමසන විට භාවිතා කරන්න.",
+  "defaultLeadSource": "Inbound Call",
+  "defaultServiceType": "To Be Identified",
+  "items": [
+    {
+      "title": "Pricing Greeting",
+      "content": "ඔව් සර්/මිස්, pricing ගැන පැහැදිලි කරන්නම්. හැබැයි නිවැරදි quotation එකක් දෙන්න කලින් අවශ්‍යතාවයේ scope එක පොඩ්ඩක් තේරුම් ගන්න ඕනේ."
+    },
+    {
+      "title": "Why No Fixed Price",
+      "content": "Custom solution එකක cost එක features, complexity, integrations, users සහ delivery requirements අනුව වෙනස් වෙනවා. ඒ නිසා requirements නොදැන fixed price එකක් කියන එක නිවැරදි නැහැ."
+    },
+    {
+      "title": "Ask Scope",
+      "content": "ඔබතුමාට අවශ්‍ය ප්‍රධාන functions මොනවාද? දැනට තියෙන process එක සහ අලුත් solution එකෙන් බලාපොරොත්තු වෙන දේ ටික කියන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Budget Range",
+      "content": "ඔබතුමාගේ budget range එකක් තිබුණොත් ඒ සීමාව ඇතුළත practical options සලකා බලන්න අපට පහසුයි. දැනට budget එකක් තීරණය කරලා නැත්නම් ඒකත් ප්‍රශ්නයක් නැහැ."
+    },
+    {
+      "title": "Quotation Process",
+      "content": "Requirements සාකච්ඡා කරලා scope එක පැහැදිලි කරගත්තට පස්සේ, deliverables, timeline, cost සහ payment terms ඇතුළත් quotation එකක් සකස් කරලා ඉදිරිපත් කරනවා."
+    },
+    {
+      "title": "Discount Request",
+      "content": "ඔබතුමාගේ budget එක අපට තේරෙනවා. මුලින්ම අත්‍යවශ්‍ය features සහ පසුව එකතු කළ හැකි features වෙන් කරලා scope options දෙකක් සකස් කරන්න පුළුවන්ද කියලා බලමු."
+    },
+    {
+      "title": "Compare Competitor Price",
+      "content": "වෙනත් provider කෙනෙක්ගෙන් ලැබුණු quotation එකක් එක්ක compare කරනවා නම්, price එකට අමතරව included features, ownership, support, maintenance සහ delivery terms එකත් බලන්න කියලා අපි යෝජනා කරනවා."
+    },
+    {
+      "title": "Quotation Validity",
+      "content": "Quotation එකේ validity period එක සහ අදාළ terms ලේඛනයේ සඳහන් කරලා තියෙනවා. ඒක ගැන පැහැදිලි කිරීමක් අවශ්‍ය නම් අදාළ quotation එක review කරලා කියන්නම්."
+    },
+    {
+      "title": "No Instant Commitment",
+      "content": "මේ call එකේදීම තීරණයක් ගන්න අවශ්‍ය නැහැ සර්/මිස්. Quotation එක සහ scope එක review කරලා, ප්‍රශ්න තියෙනවා නම් අපිත් එක්ක සාකච්ඡා කරන්න පුළුවන්."
+    },
+    {
+      "title": "Closing",
+      "content": "Pricing ගැන විමසුවාට ස්තුතියි. නිවැරදි cost එකක් ලබාදෙන්න අපි මුලින්ම requirements ටික confirm කරගමු."
+    }
+  ]
+}

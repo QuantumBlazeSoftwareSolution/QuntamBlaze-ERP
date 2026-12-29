@@ -595,3 +595,160 @@ export async function createLeadFromCallAction(
     return handleActionError(error, "Failed to create lead from call.", "createLeadFromCallAction");
   }
 }
+
+const importSpeechJsonItemSchema = z.object({
+  title: z.string().trim().max(150).optional().nullable(),
+  content: z.string().trim().min(1, "Each talking point must have content").max(4000),
+});
+
+const importSpeechJsonSchema = z.object({
+  title: z.string().trim().min(2, "Speech title must be at least 2 characters").max(255),
+  category: z.string().trim().min(1).max(120).optional(),
+  summary: z.string().trim().max(1000).optional().nullable(),
+  defaultLeadSource: z.string().trim().min(1).max(100).optional(),
+  defaultServiceType: z.string().trim().max(255).optional().nullable(),
+  items: z
+    .array(importSpeechJsonItemSchema)
+    .min(1, "Speech must contain at least one talking point")
+    .max(50, "Maximum 50 talking points per speech"),
+});
+
+const IMPORT_CATEGORY_COLORS = [
+  "#10B981",
+  "#3B82F6",
+  "#8B5CF6",
+  "#F59E0B",
+  "#EC4899",
+  "#06B6D4",
+  "#EF4444",
+];
+
+/**
+ * Bulk-imports one or more call speeches from parsed JSON payloads,
+ * automatically creating any missing categories in PostgreSQL.
+ */
+export async function importCallSpeechesJsonAction(
+  payloads: Array<z.infer<typeof importSpeechJsonSchema>>
+): Promise<{
+  success: boolean;
+  importedCount?: number;
+  createdCategories?: string[];
+  firstSpeechId?: string;
+  error?: string;
+}> {
+  try {
+    const session = await requireSession();
+    const parsed = z
+      .array(importSpeechJsonSchema)
+      .min(1, "Provide at least one valid speech JSON file.")
+      .max(25, "You can import up to 25 JSON files at once.")
+      .safeParse(payloads);
+
+    if (!parsed.success) {
+      throw new AppError(
+        parsed.error.issues[0]?.message || "Invalid JSON speech payload.",
+        400
+      );
+    }
+
+    const existingCategories = await db
+      .select()
+      .from(callSpeechCategories)
+      .where(isNull(callSpeechCategories.deletedAt));
+
+    const categoryByLowerName = new Map(
+      existingCategories.map((c) => [c.name.trim().toLowerCase(), c])
+    );
+
+    const existingSpeeches = await db
+      .select({ id: callSpeeches.id })
+      .from(callSpeeches)
+      .where(isNull(callSpeeches.deletedAt));
+
+    let nextSpeechSort = existingSpeeches.length;
+    let nextCategorySort = existingCategories.length;
+    const createdCategories: string[] = [];
+    let firstSpeechId: string | undefined;
+
+    for (const speechData of parsed.data) {
+      const categoryName = (speechData.category || "General").trim();
+      const lowerName = categoryName.toLowerCase();
+
+      let categoryRecord = categoryByLowerName.get(lowerName);
+      if (!categoryRecord) {
+        const newCatId = `CAT-${uuidv4().slice(0, 8).toUpperCase()}`;
+        const color =
+          IMPORT_CATEGORY_COLORS[nextCategorySort % IMPORT_CATEGORY_COLORS.length];
+
+        const [insertedCat] = await db
+          .insert(callSpeechCategories)
+          .values({
+            id: newCatId,
+            name: categoryName,
+            description: "Auto-created during JSON speech import",
+            color,
+            sortOrder: nextCategorySort++,
+            createdBy: session.userId,
+          })
+          .returning();
+
+        categoryRecord = insertedCat;
+        categoryByLowerName.set(lowerName, insertedCat);
+        createdCategories.push(categoryName);
+
+        await logAction(newCatId, "CALL_CENTER_CATEGORY", {
+          actionName: "CALL_CATEGORY_CREATED",
+          actor: session.userId,
+          description: `Auto-created category "${categoryName}" from JSON import`,
+          time: new Date().toISOString(),
+        });
+      }
+
+      const speechId = `SPC-${uuidv4().slice(0, 8).toUpperCase()}`;
+      if (!firstSpeechId) firstSpeechId = speechId;
+
+      await db.insert(callSpeeches).values({
+        id: speechId,
+        categoryId: categoryRecord.id,
+        title: speechData.title,
+        summary: speechData.summary || null,
+        defaultLeadSource: speechData.defaultLeadSource || "Cold Outreach",
+        defaultServiceType: speechData.defaultServiceType || null,
+        sortOrder: nextSpeechSort++,
+        createdBy: session.userId,
+        updatedBy: session.userId,
+      });
+
+      const itemsToInsert = speechData.items.map((item, idx) => ({
+        id: `SCI-${uuidv4().slice(0, 8).toUpperCase()}`,
+        speechId,
+        title: item.title || null,
+        content: item.content,
+        sortOrder: idx,
+      }));
+
+      await db.insert(callSpeechItems).values(itemsToInsert);
+
+      await logAction(speechId, "CALL_SPEECH", {
+        actionName: "CALL_SPEECH_IMPORTED",
+        actor: session.userId,
+        description: `Imported call speech "${speechData.title}" (${itemsToInsert.length} steps) into category "${categoryRecord.name}"`,
+        time: new Date().toISOString(),
+      });
+    }
+
+    revalidatePath("/dashboard/call-center");
+    return {
+      success: true,
+      importedCount: parsed.data.length,
+      createdCategories,
+      firstSpeechId,
+    };
+  } catch (error) {
+    return handleActionError(
+      error,
+      "Failed to import JSON call speeches.",
+      "importCallSpeechesJsonAction"
+    );
+  }
+}

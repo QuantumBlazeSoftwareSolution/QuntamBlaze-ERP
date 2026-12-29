@@ -1,0 +1,49 @@
+{
+  "title": "Customer Follow-up",
+  "category": "Follow-ups",
+  "summary": "කලින් inquiry එකක් කළ, quotation එකක් ලබාගත් හෝ සාකච්ඡාවක් පැවැත්වූ customer කෙනෙකුට follow-up call එකක් ගැනීමට.",
+  "defaultLeadSource": "Follow-up",
+  "defaultServiceType": "Previously Discussed Service",
+  "items": [
+    {
+      "title": "Follow-up Greeting",
+      "content": "Hello, Good Morning/Good Afternoon. මම [නම], Quantum Blaze Technology එකෙන් කතා කරන්නේ. සර්/මිස්ට දැන් විනාඩියක් කතා කරන්න පහසුද?"
+    },
+    {
+      "title": "Recall Previous Discussion",
+      "content": "අපි [දිනය] දවසේ [අවශ්‍යතාවය/project එක] ගැන කතා කළා. ඒ සම්බන්ධයෙන් පොඩි follow-up එකක් ගන්න තමයි කතා කළේ."
+    },
+    {
+      "title": "Check Progress",
+      "content": "ඒ ගැන ඔබතුමාට/ඔබතුමියට තවදුරටත් සාකච්ඡා කරන්න අවශ්‍යද? නැත්නම් දැනට වෙනත් තීරණයක් ගත්තද?"
+    },
+    {
+      "title": "Quotation Follow-up",
+      "content": "අපි එවපු quotation එක review කරන්න අවස්ථාව ලැබුණාද? ඒකේ scope එක, cost එක හෝ terms ගැන පැහැදිලි කරගන්න ඕනෑ දෙයක් තියෙනවද?"
+    },
+    {
+      "title": "No Decision Yet",
+      "content": "කිසිම ප්‍රශ්නයක් නැහැ. තීරණයක් ගන්න තව කාලයක් අවශ්‍ය නම් අපිට ඒ අනුව follow-up එකක් plan කරන්න පුළුවන්. ඔබතුමාට පහසු දිනයක් තියෙනවද?"
+    },
+    {
+      "title": "Need Changes",
+      "content": "ඔබතුමාට වෙනස් කරන්න හෝ අඩු වැඩි කරන්න අවශ්‍ය කොටස් මොනවාද කියලා කියන්න පුළුවන්ද? ඒවා අපි සටහන් කරගෙන team එකත් එක්ක review කරන්නම්."
+    },
+    {
+      "title": "Project Postponed",
+      "content": "හොඳයි සර්/මිස්. Project එක පස්සට දාන්න තීරණය කළේ නම් ඒකත් අපි සටහන් කරගන්නම්. නැවත සම්බන්ධ වෙන්න සුදුසු කාලයක් තියෙනවද?"
+    },
+    {
+      "title": "Not Interested",
+      "content": "හරි සර්/මිස්, ඔබතුමාගේ තීරණයට ස්තුතියි. මේ අවස්ථාවේදී තවදුරටත් follow-up calls අවශ්‍ය නැද්ද කියලා confirm කරගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Next Follow-up",
+      "content": "එහෙනම් [දිනය/වෙලාව] දවසේ නැවත කතා කරන්නම්. ඒ වෙලාව ඔබතුමාට පහසුද?"
+    },
+    {
+      "title": "Closing",
+      "content": "කාලය ලබාදුන්නාට ස්තුතියි සර්/මිස්. සුබ දවසක් වේවා!"
+    }
+  ]
+}

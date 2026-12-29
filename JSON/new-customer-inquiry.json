@@ -1,0 +1,105 @@
+{
+  "title": "New Customer Inquiry",
+  "category": "New Customers",
+  "summary": "අලුත් customer කෙනෙක් Quantum Blaze වෙත call කරලා business එකට අවශ්‍ය solution එකක් ගැන විමසන විට භාවිතා කරන්න.",
+  "defaultLeadSource": "Inbound Call",
+  "defaultServiceType": "To Be Identified",
+  "items": [
+    {
+      "title": "Inbound Greeting",
+      "content": "Hello, Good Morning/Good Afternoon. Quantum Blaze Technology එකෙන් කතා කරන්නේ. මම [නම]. කොහොමද මම ඔබට සහය වෙන්න ඕනේ?"
+    },
+    {
+      "title": "Customer Name",
+      "content": "හොඳයි සර්/මිස්. මුලින්ම ඔබතුමාගේ/ඔබතුමියගේ නම දැනගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Permission to Understand the Requirement",
+      "content": "ඔබතුමාට/ඔබතුමියට අවශ්‍ය දේ හරියටම තේරුම් අරගෙන සුදුසුම විදිහට guide කරන්න, පොඩි ප්‍රශ්න කිහිපයක් අහන්නද?"
+    },
+    {
+      "title": "Business Introduction",
+      "content": "ඔබතුමාගේ business එක ගැන පොඩි හැඳින්වීමක් කරන්න පුළුවන්ද? ඒක මොන වගේ business එකක්ද, දැනට operate කරන්නේ කොහොමද?"
+    },
+    {
+      "title": "Main Requirement",
+      "content": "දැනට ඔබතුමාට අවශ්‍ය වෙලා තියෙන්නේ මොන වගේ දෙයක්ද? Website එකක්, mobile application එකක්, business management system එකක්, automation එකක්, නැත්නම් වෙනත් digital solution එකක්ද? තවම solution එක තීරණය කරලා නැත්නම් ප්‍රශ්නයක් නැහැ. අවශ්‍යතාවය විතරක් කියන්න."
+    },
+    {
+      "title": "Problem Discovery",
+      "content": "මේ solution එකක් හොයන්න හේතු වුණ ප්‍රධාන ගැටලුව මොකක්ද සර්/මිස්? දැනට business එකේ මොන වැඩක්ද අපහසු වෙලා තියෙන්නේ?"
+    },
+    {
+      "title": "Current Process",
+      "content": "දැනට මේ වැඩේ කරන්නේ කොහොමද? Manual විදිහටද, Excel/WhatsApp වගේ tools භාවිතා කරලද, නැත්නම් දැනටමත් system එකක් තියෙනවද?"
+    },
+    {
+      "title": "Impact of the Problem",
+      "content": "මේ ගැටලුව නිසා දිනපතා වැඩකටයුතුවලට හෝ customer service එකට මොන වගේ බලපෑමක්ද වෙන්නේ? කාලය, වියදම, වැරදි හෝ වැඩ ප්‍රමාද වීම වගේ දේවල් තියෙනවද?"
+    },
+    {
+      "title": "Expected Outcome",
+      "content": "අලුත් solution එකක් හරහා ඔබතුමා බලාපොරොත්තු වෙන්නේ මොන ප්‍රතිඵලයද? වැඩ ඉක්මන් කරගන්නද, වැරදි අඩු කරගන්නද, sales වැඩි කරගන්නද, නැත්නම් business එකේ වැඩ එක තැනකින් manage කරගන්නද?"
+    },
+    {
+      "title": "Users and Departments",
+      "content": "මේ solution එක භාවිතා කරන්න ඉන්නේ කවුද සර්/මිස්? ඔබතුමා විතරද, employees ලාද, branches කිහිපයක්ද, නැත්නම් customers ලාටත් භාවිතා කරන්න අවශ්‍යද?"
+    },
+    {
+      "title": "Required Features",
+      "content": "අනිවාර්යයෙන්ම තිබිය යුතු features හෝ functions මොනවාහරි දැනටමත් හිතලා තියෙනවද? උදාහරණයක් විදිහට reports, payments, notifications, user roles හෝ stock management වගේ දේවල්."
+    },
+    {
+      "title": "Existing System and Integration",
+      "content": "දැනට භාවිතා කරන software හෝ systems වෙනත් තියෙනවද? ඒවා අලුත් solution එකත් එක්ක connect කරන්න අවශ්‍යද?"
+    },
+    {
+      "title": "Timeline",
+      "content": "මේ වැඩේ ආරම්භ කරන්න ඔබතුමා බලාපොරොත්තු වෙන්නේ කවදා වගේද? ඉක්මනින් අවශ්‍යද, නැත්නම් planning stage එකේද ඉන්නේ?"
+    },
+    {
+      "title": "Budget Discussion",
+      "content": "මෙවැනි solution එකකට වෙන් කරලා තියෙන budget range එකක් දැනට තියෙනවද? නැත්නම් requirements තේරුම් අරගෙන සුදුසු options සහ ඒවායේ estimated cost එක අපි ඉදිරිපත් කරන්න පුළුවන්."
+    },
+    {
+      "title": "Decision Maker",
+      "content": "මේ project එක සම්බන්ධයෙන් අවසාන තීරණය ගන්නේ ඔබතුමාද, නැත්නම් තවත් කෙනෙක් එක්ක සාකච්ඡා කරලා තීරණය කරන්න ඕනෙද? අවශ්‍ය නම් ඒ සාකච්ඡාවට ඔවුන්වත් සම්බන්ධ කරගන්න පුළුවන්."
+    },
+    {
+      "title": "Solution Not Yet Clear",
+      "content": "ඒකට කමක් නැහැ සර්/මිස්. ඔබතුමාට දැන්ම software එකක් අවශ්‍යයි කියලා තීරණය කරන්න අවශ්‍ය නැහැ. මුලින්ම business එකේ ගැටලුව සහ අවශ්‍ය ප්‍රතිඵලය තේරුම් අරගෙන, ඒකට ගැලපෙන process එකක් හෝ technology solution එකක් තියෙනවද කියලා අපි බලමු."
+    },
+    {
+      "title": "Explain Quantum Blaze Process",
+      "content": "අපි මුලින්ම ඔබතුමාගේ requirements සහ business process එක තේරුම් ගන්නවා. ඊට පස්සේ අපේ team එකත් එක්ක සාකච්ඡා කරලා ගැලපෙන solution approach එකක් ඉදිරිපත් කරනවා. අවශ්‍ය නම් prototype එකක් හරහා ප්‍රධාන screens සහ workflow එක පෙන්වලා feedback ගන්නවා. Scope එක, timeline එක සහ cost එක එකඟ වුණාට පස්සේ quotation සහ agreement process එකෙන් project එක ආරම්භ කරනවා."
+    },
+    {
+      "title": "Request for Existing Documents",
+      "content": "ඔබතුමා ළඟ දැනට requirements list එකක්, sample Excel file එකක්, workflow එකක් හෝ reference system එකක් තියෙනවා නම්, ඒවා අපේ නිල communication channel එක හරහා share කරන්න පුළුවන්. Sensitive passwords හෝ confidential access details එවන්න අවශ්‍ය නැහැ."
+    },
+    {
+      "title": "Book a Consultation",
+      "content": "මේ ගැන තව විස්තරාත්මකව සාකච්ඡා කරන්න consultation එකක් arrange කරමුද? ඔබතුමාට පහසු දවස සහ වෙලාව කියන්න. අපි availability එක confirm කරලා දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Customer Needs Time",
+      "content": "කිසිම ප්‍රශ්නයක් නැහැ සර්/මිස්. ඔබතුමාට අවශ්‍ය විදිහට requirements ගැන හිතලා බලන්න. මම අපේ discussion එකේ මූලික කරුණු සටහන් කරගන්නම්. ඔබතුමා කැමති නම් [දිනය] දවසේ follow-up call එකක් ගන්නද?"
+    },
+    {
+      "title": "Not Sure What to Ask",
+      "content": "ප්‍රශ්නයක් නැහැ. ඔබතුමාට තියෙන ගැටලුව සාමාන්‍ය විදිහට විස්තර කරන්න. Technical terms දැනගෙන ඉන්න අවශ්‍ය නැහැ. ඒක තේරුම් අරගෙන අවශ්‍ය දේ අපි පැහැදිලි කරගන්නම්."
+    },
+    {
+      "title": "Call Summary Confirmation",
+      "content": "හොඳයි සර්/මිස්. මම සටහන් කරගත්තේ [ප්‍රධාන අවශ්‍යතාවය], දැනට තියෙන ගැටලුව [ගැටලුව], සහ ඔබතුමා බලාපොරොත්තු වෙන ප්‍රතිඵලය [ප්‍රතිඵලය] කියන එක. මම නිවැරදිව තේරුම් ගත්තද?"
+    },
+    {
+      "title": "Next Step Confirmation",
+      "content": "එහෙනම් ඊළඟ පියවර විදිහට [consultation/requirements discussion/team review] එක [දිනය/වෙලාව] සඳහා arrange කරලා, ඒ ගැන ඔබතුමාට [දුරකථන අංකය/email/WhatsApp] හරහා තහවුරු කිරීමක් එවන්නම්."
+    },
+    {
+      "title": "Professional Closing",
+      "content": "Quantum Blaze Technology සම්බන්ධ කරගත්තට බොහොම ස්තුතියි සර්/මිස්. ඔබතුමාගේ අවශ්‍යතාවය ගැන අපි සාකච්ඡා කරලා සුදුසුම next step එක දැනුම් දෙන්නම්. සුබ දවසක් වේවා!"
+    }
+  ]
+}

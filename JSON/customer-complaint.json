@@ -1,0 +1,45 @@
+{
+  "title": "Customer Complaint",
+  "category": "Customer Care",
+  "summary": "Customer dissatisfaction, delays, service concerns හෝ complaints වෘත්තීයමය ලෙස අසා සටහන් කරගැනීමට.",
+  "defaultLeadSource": "Existing Customer",
+  "defaultServiceType": "Customer Care",
+  "items": [
+    {
+      "title": "Calm Greeting",
+      "content": "Hello සර්/මිස්. Quantum Blaze Technology එකෙන් [නම] කතා කරන්නේ. ඔබතුමාට ඇති ගැටලුව ගැන කියන්න. මම ඒක සටහන් කරගෙන නිවැරදිව යොමු කරන්නම්."
+    },
+    {
+      "title": "Allow Customer to Explain",
+      "content": "හරි සර්/මිස්, ඔබතුමා කියන දේ මම අහගෙන ඉන්නම්. සිදුවුණු දේ මුල සිට පැහැදිලි කරන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Acknowledge Concern",
+      "content": "ඔබතුමාට මේ නිසා අපහසුතාවයක් ඇතිවෙලා තියෙන බව මට තේරෙනවා. ඒ ගැන කණගාටුයි. මේ කාරණය නිවැරදිව review කරන්න අවශ්‍ය විස්තර සටහන් කරගන්නම්."
+    },
+    {
+      "title": "Clarify Facts",
+      "content": "මේ සිදුවීම වුණේ කවදාද? සම්බන්ධ project එක හෝ service එක මොකක්ද? මීට කලින් මේ ගැන අපේ team එකට දැනුම් දීලා තියෙනවද?"
+    },
+    {
+      "title": "Expected Resolution",
+      "content": "මේ ගැටලුව විසඳුණා කියලා ඔබතුමාට සෑහීමකට පත්වෙන්න නම් අපෙන් බලාපොරොත්තු වෙන විසඳුම මොකක්ද?"
+    },
+    {
+      "title": "Do Not Argue",
+      "content": "ඔබතුමාගේ පැත්ත අපිට පැහැදිලි කරගන්න වැදගත්. මේ වෙලාවේ මම කිසිම දෙයක් අනුමාන කරලා කියන්නේ නැහැ. අදාළ කරුණු පරීක්ෂා කරලා පිළිතුරක් ලබාදෙන්නම්."
+    },
+    {
+      "title": "Escalation",
+      "content": "මේ complaint එක මම [responsible team/manager] වෙත යොමු කරනවා. Review එකෙන් පස්සේ ගත හැකි next step එක සහ update එක ඔබතුමාට දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "No Unverified Promise",
+      "content": "නිශ්චිත විසඳුම් කාලයක් දැන්ම පොරොන්දු වෙන්න මට බැහැ. අදාළ team එකෙන් timeline එක confirm කරලා ඔබතුමාට දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Closing",
+      "content": "මේ කාරණය අපට දැනුම් දුන්නාට ස්තුතියි සර්/මිස්. ඔබතුමාගේ feedback එක අපි සැලකිල්ලට ගන්නවා. ඉදිරි update එක [channel] හරහා ලබාදෙන්නම්."
+    }
+  ]
+}
