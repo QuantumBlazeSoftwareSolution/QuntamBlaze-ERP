@@ -1,0 +1,53 @@
+{
+  "title": "Technical Support Inquiry",
+  "category": "Technical Support",
+  "summary": "System errors, login issues, performance problems සහ technical support requests ලබාගැනීමට.",
+  "defaultLeadSource": "Existing Customer",
+  "defaultServiceType": "Technical Support",
+  "items": [
+    {
+      "title": "Support Greeting",
+      "content": "Hello, Good Morning/Good Afternoon. Quantum Blaze Technology support එකෙන් කතා කරන්නේ. මම [නම]. ඔබතුමාට ඇති technical issue එක මොකක්ද කියලා කියන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Identify System",
+      "content": "මේ ගැටලුව ඇති වෙන්නේ අපි ලබාදුන් මොන system/application එකේද?"
+    },
+    {
+      "title": "Issue Description",
+      "content": "ගැටලුව ඇති වෙන්නේ මොන වැඩක් කරනකොටද? සිදුවෙන දේ ටික පියවරෙන් පියවර පැහැදිලි කරන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Error Message",
+      "content": "Screen එකේ error message එකක් පෙන්වනවා නම්, ඒකේ exact wording එක හෝ screenshot එක නිල support channel එකට එවන්න පුළුවන්ද?"
+    },
+    {
+      "title": "When Started",
+      "content": "මේ ගැටලුව මුලින්ම ඇති වුණේ කවදා ඉඳන්ද? අද විතරද, නැත්නම් කලින් ඉඳලම තිබුණද?"
+    },
+    {
+      "title": "Affected Users",
+      "content": "මේ ගැටලුව ඔබතුමාට විතරද තියෙන්නේ, නැත්නම් වෙනත් users ලාටත් එකම ගැටලුව තියෙනවද?"
+    },
+    {
+      "title": "Business Impact",
+      "content": "මේ issue එක නිසා system එක සම්පූර්ණයෙන් භාවිතා කරන්න බැරිද, නැත්නම් සමහර functions විතරද බලපාන්නේ?"
+    },
+    {
+      "title": "Safe Troubleshooting",
+      "content": "මුලින්ම application එක refresh කරලා හෝ නැවත open කරලා බලන්න පුළුවන්ද? ඒකෙන් ගැටලුව විසඳුනේ නැත්නම් අපි තවදුරටත් check කරමු."
+    },
+    {
+      "title": "Security Reminder",
+      "content": "ඔබතුමාගේ password, OTP හෝ banking details කිසිම අවස්ථාවක phone එකෙන් හෝ message එකකින් share කරන්න එපා. Support සඳහා අවශ්‍ය නම් අපි ආරක්ෂිත ක්‍රමයක් දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Escalate to Team",
+      "content": "ඔබතුමා ලබාදුන් විස්තර අනුව මේක technical team එකට යොමු කරන්නම්. පරීක්ෂා කරලා update එකක් ලබාදෙන්නම්."
+    },
+    {
+      "title": "Closing",
+      "content": "Issue එක report කළාට ස්තුතියි. මේ request එක [ticket/reference number] යටතේ සටහන් කරගත්තා. ඉදිරි update එක [channel] හරහා දැනුම් දෙන්නම්."
+    }
+  ]
+}

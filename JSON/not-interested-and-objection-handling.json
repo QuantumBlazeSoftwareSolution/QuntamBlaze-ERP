@@ -1,0 +1,37 @@
+{
+  "title": "Customer Objections and Not Interested",
+  "category": "Lead Management",
+  "summary": "Customer කෙනෙකුට දැනට අවශ්‍යතාවයක් නැති විට, මිල ගැන සැකයක් ඇති විට හෝ වෙනත් provider කෙනෙකු තෝරාගෙන ඇති විට ගෞරවයෙන් ප්‍රතිචාර දැක්වීමට.",
+  "defaultLeadSource": "Sales Follow-up",
+  "defaultServiceType": "To Be Identified",
+  "items": [
+    {
+      "title": "Not Interested",
+      "content": "හරි සර්/මිස්, ඔබතුමාගේ තීරණයට ස්තුතියි. මේ අවස්ථාවේදී අවශ්‍යතාවයක් නැති බව සටහන් කරගන්නම්."
+    },
+    {
+      "title": "Already Have Provider",
+      "content": "හොඳයි සර්/මිස්. දැනට ඔබතුමාට service provider කෙනෙක් ඉන්නවා නම් ඒක තේරෙනවා. ඉදිරියේදී වෙනත් අවශ්‍යතාවයක් හෝ second opinion එකක් අවශ්‍ය වුණොත් අපිව සම්බන්ධ කරගන්න පුළුවන්."
+    },
+    {
+      "title": "Too Expensive",
+      "content": "ඔබතුමාට cost එක වැඩියි කියලා දැනෙන එක මට තේරෙනවා. අවශ්‍ය නම් අත්‍යවශ්‍ය features විතරක් ඇතුළත් වෙන විකල්ප scope එකක් සකස් කළ හැකිද කියලා බලන්න පුළුවන්."
+    },
+    {
+      "title": "Need to Think",
+      "content": "අනිවාර්යයෙන්ම සර්/මිස්. මෙවැනි තීරණයක් හොඳින් සලකා බලලා ගන්න එක වැදගත්. ඔබතුමා කැමති නම් [දිනය] දවසේ කෙටි follow-up එකක් ගන්නම්."
+    },
+    {
+      "title": "Send Details First",
+      "content": "හරි. ඔබතුමාට අවශ්‍ය service එකට අදාළ මූලික විස්තර [email/WhatsApp] හරහා එවන්නම්. ඒවා review කරලා අවශ්‍ය නම් අපිට නැවත සාකච්ඡා කරන්න පුළුවන්."
+    },
+    {
+      "title": "No Further Calls",
+      "content": "තේරුණා සර්/මිස්. මේ සම්බන්ධයෙන් තවදුරටත් follow-up calls අවශ්‍ය නැහැ කියලා සටහන් කරගන්නම්. අපට කාලය ලබාදුන්නාට ස්තුතියි."
+    },
+    {
+      "title": "Closing",
+      "content": "ඔබතුමාගේ කාලයට සහ පැහැදිලි කිරීමකට ස්තුතියි. ඉදිරි වැඩකටයුතු සාර්ථක වේවා!"
+    }
+  ]
+}

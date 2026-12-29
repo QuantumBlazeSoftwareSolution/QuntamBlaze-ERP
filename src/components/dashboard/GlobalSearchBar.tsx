@@ -8,11 +8,11 @@ export function GlobalSearchBar() {
 
   return (
     <div className="relative w-full max-w-lg hidden md:block">
-      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
+      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-sidebar-text" />
       <input
         type="text"
         placeholder="Search any ID — PRJ, CLI, INV, TSK..."
-        className="w-full bg-bg-surface border-0 border-b border-border focus:border-accent focus:ring-0 focus:outline-none pl-10 py-2 font-mono text-[13px] transition-colors focus:shadow-[0_1px_0_0_#00E5FF] placeholder:text-text-muted text-text-primary"
+        className="w-full bg-white/[0.04] border border-sidebar-border rounded-xl focus:border-sidebar-accent focus:ring-1 focus:ring-sidebar-accent focus:outline-none pl-9 py-2 font-mono text-[13px] transition-colors placeholder:text-sidebar-text/60 text-white"
         onFocus={(e) => {
           e.target.blur(); // Prevent actual focus, trigger overlay
           open();
@@ -20,10 +20,14 @@ export function GlobalSearchBar() {
         onClick={open}
         readOnly // Makes it act more like a button until we build the full combobox
       />
-      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-50 pointer-events-none">
-        <kbd className="px-1.5 py-0.5 bg-bg-card rounded text-[10px] font-mono border border-border">Ctrl</kbd>
-        <span className="text-xs">+</span>
-        <kbd className="px-1.5 py-0.5 bg-bg-card rounded text-[10px] font-mono border border-border">K</kbd>
+      <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-70 pointer-events-none">
+        <kbd className="px-1.5 py-0.5 bg-sidebar-bg rounded text-[10px] font-mono border border-sidebar-border text-sidebar-text">
+          Ctrl
+        </kbd>
+        <span className="text-xs text-sidebar-text">+</span>
+        <kbd className="px-1.5 py-0.5 bg-sidebar-bg rounded text-[10px] font-mono border border-sidebar-border text-sidebar-text">
+          K
+        </kbd>
       </div>
     </div>
   );

@@ -1,28 +1,63 @@
-import { notFound } from "next/navigation";
-import { getProjectDetail } from "@/lib/mockData/projectDetails";
-import { ProjectDetailClient } from "@/components/projects/detail/ProjectDetailClient";
+import { notFound, redirect } from "next/navigation";
+import { projectsCrud } from "@/lib/db/crud/projects";
+import { ProjectDetailClient } from "@/components/projects/ProjectDetailClient";
+import { getSession } from "@/lib/session";
 
-interface ProjectDetailPageProps {
+export default async function ProjectDetailPage({
+  params,
+}: {
   params: Promise<{ prjId: string }>;
-}
+}) {
+  const session = await getSession();
+  if (!session || !session.userId) {
+    redirect("/login");
+  }
 
-export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   const { prjId } = await params;
+  const projectData = await projectsCrud.getById(prjId);
 
-  // Decode URL-encoded IDs (e.g., PRJ-GOOG-26-001 might be URL-encoded)
-  const decodedId = decodeURIComponent(prjId);
-  const project = getProjectDetail(decodedId);
-
-  if (!project) {
+  if (!projectData) {
     notFound();
   }
 
-  return <ProjectDetailClient project={project} />;
-}
+  // Format data to match what the frontend expects
+  const formattedProject: any = {
+    ...projectData,
+    budget: Number(projectData.budget || 0),
+    budgetSpent: Number(projectData.budget || 0) * ((projectData.progress || 0) / 100),
+    clientName: projectData.client?.name || "N/A",
+    openTasks: 24, // TODO: Wire this up to actual tasks when task schema is finalized
+    blockers: 2, // TODO: Wire this up
+    team:
+      projectData.team?.map((pt) => ({
+        id: pt.employeeId,
+        initials: pt.employee?.name?.substring(0, 2).toUpperCase() || "??",
+        name: pt.employee?.name || "Unknown",
+        avatar: pt.employee?.avatar || null,
+        email: pt.employee?.email || "",
+        role: pt.projectRole || "Dev",
+        employeeRole: pt.employee?.role || "Team Member",
+        color:
+          pt.projectRole === "PM"
+            ? "bg-purple-500"
+            : pt.projectRole === "TL"
+              ? "bg-blue-600"
+              : pt.projectRole === "QA"
+                ? "bg-amber-500"
+                : pt.projectRole === "UI/UX"
+                  ? "bg-pink-500"
+                  : "bg-emerald-500",
+      })) || [],
+    linkedDocuments: [], // TODO: Wire this up
+  };
 
-export async function generateStaticParams() {
-  return [
-    { prjId: "PRJ-GOOG-26-001" },
-    { prjId: "PRJ-MSFT-26-002" },
-  ];
+  const currentUser = {
+    userId: session.userId,
+    name: session.name || "Unknown User",
+    email: session.email || "",
+    roleName: session.roleName || "Member",
+    roleColor: session.roleColor || "#10B981",
+  };
+
+  return <ProjectDetailClient project={formattedProject} currentUser={currentUser} />;
 }

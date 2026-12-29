@@ -1,206 +1,414 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Mail, CheckCircle2, User, Send, RefreshCcw, Loader2 } from "lucide-react";
+import {
+  Mail,
+  ArrowLeft,
+  CheckCircle2,
+  Loader2,
+  Key,
+  Lock,
+  Eye,
+  EyeOff,
+  AlertCircle,
+} from "lucide-react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Countdown } from "@/components/ui/Countdown";
+import { requestPasswordResetAction, verifyOtpAndResetPasswordAction } from "@/app/actions/auth";
 
-const resetSchema = z.object({
-  email: z.string().email("Invalid authorization email"),
+const requestSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
 });
 
-type ResetFormInputs = z.infer<typeof resetSchema>;
-
-type ViewState = "idle" | "sent";
-
-export function ForgotPasswordCard() {
-  const [viewState, setViewState] = useState<ViewState>("idle");
-  const [isLoading, setIsLoading] = useState(false);
-  const [submittedEmail, setSubmittedEmail] = useState("");
-  const [canResend, setCanResend] = useState(false);
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ResetFormInputs>({
-    resolver: zodResolver(resetSchema),
-    defaultValues: {
-      email: "",
-    },
+const resetSchema = z
+  .object({
+    email: z.string().email("Please enter a valid email address"),
+    otp: z.string().min(6, "OTP code must be 6 digits").max(6, "OTP code must be 6 digits"),
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    confirmPassword: z.string().min(8, "Password must be at least 8 characters"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
   });
 
-  const onSubmit = async (data: ResetFormInputs) => {
-    setIsLoading(true);
-    // Mock authentication delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    // Generate a random 4 digit token for the mock
-    // eslint-disable-next-line react-hooks/purity
-    const randomToken = Math.floor(1000 + Math.random() * 9000);
-    console.log(`[AUTH] Password reset requested for ${data.email} — Token: RST-2605-${randomToken}`);
-    
-    setSubmittedEmail(data.email);
-    setViewState("sent");
-    setCanResend(false); // Start countdown
-    setIsLoading(false);
+type RequestValues = z.infer<typeof requestSchema>;
+type ResetValues = z.infer<typeof resetSchema>;
+
+// Inner component to handle Search Params with Suspense
+const ForgotPasswordContent = () => {
+  const [state, setState] = useState<"idle" | "sent" | "success">("idle");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedEmail, setSubmittedEmail] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successRedirectTimer, setSuccessRedirectTimer] = useState(5);
+
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Step 1 Form
+  const {
+    register: registerRequest,
+    handleSubmit: handleSubmitRequest,
+    formState: { errors: requestErrors },
+    setValue: setRequestValue,
+  } = useForm<RequestValues>({
+    resolver: zodResolver(requestSchema),
+  });
+
+  // Step 2 Form
+  const {
+    register: registerReset,
+    handleSubmit: handleSubmitReset,
+    formState: { errors: resetErrors },
+    setValue: setResetValue,
+  } = useForm<ResetValues>({
+    resolver: zodResolver(resetSchema),
+  });
+
+  // Check URL parameters for pre-filling simulated email clicks
+  useEffect(() => {
+    const email = searchParams.get("email");
+    const otp = searchParams.get("otp");
+
+    if (email) {
+      setSubmittedEmail(email);
+      setResetValue("email", email);
+      setRequestValue("email", email);
+      if (otp) {
+        setResetValue("otp", otp);
+        setState("sent");
+      }
+    }
+  }, [searchParams, setResetValue, setRequestValue]);
+
+  // Handle countdown redirect on success
+  useEffect(() => {
+    if (state === "success") {
+      const interval = setInterval(() => {
+        setSuccessRedirectTimer((prev) => {
+          if (prev <= 1) {
+            clearInterval(interval);
+            router.push("/login");
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [state, router]);
+
+  // Submit Step 1: Send OTP
+  const onSubmitRequest = async (data: RequestValues) => {
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const response = await requestPasswordResetAction(data);
+      if (response.success) {
+        setSubmittedEmail(data.email);
+        setResetValue("email", data.email);
+        setState("sent");
+      } else {
+        setErrorMessage(response.error || "Failed to issue verification code");
+      }
+    } catch (err) {
+      setErrorMessage("System error occurred. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleReturnToStart = () => {
-    setViewState("idle");
-  };
-
-  const handleResend = async () => {
-    // Mock resend logic
-    setIsLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setCanResend(false);
-    setIsLoading(false);
+  // Submit Step 2: Verify OTP and reset password
+  const onSubmitReset = async (data: ResetValues) => {
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    try {
+      const response = await verifyOtpAndResetPasswordAction(data);
+      if (response.success) {
+        setState("success");
+      } else {
+        setErrorMessage(response.error || "OTP verification failed");
+      }
+    } catch (err) {
+      setErrorMessage("System error occurred. Please verify details and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-bg-surface border border-border rounded-xl p-10 shadow-2xl relative overflow-hidden backdrop-blur-sm">
-      {/* Subtle top inner glow matching the design */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <AnimatePresence mode="wait">
-        {viewState === "idle" && (
+    <div className="bg-surface-white border border-border rounded-2xl  p-10 w-full max-w-[440px] relative overflow-hidden">
+      {/* Error Alert Box */}
+      <AnimatePresence>
+        {errorMessage && (
           <motion.div
-            key="idle"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-col"
+            initial={{ opacity: 0, height: 0, y: -10 }}
+            animate={{ opacity: 1, height: "auto", y: 0 }}
+            exit={{ opacity: 0, height: 0, y: -10 }}
+            className="bg-red-500/10 border border-red-500/25 rounded-lg p-3.5 flex items-start gap-3 text-red-600 dark:text-red-400 text-sm overflow-hidden mb-6"
           >
-            {/* Back Link */}
-            <Link 
-              href="/login" 
-              className="inline-flex items-center text-text-secondary hover:text-accent transition-colors duration-200 mb-8 font-mono text-xs uppercase"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Login
-            </Link>
-
-            <div className="flex items-center mb-4">
-              <div className="w-10 h-10 rounded-md bg-accent/10 flex items-center justify-center border border-accent/20 mr-4">
-                <Mail className="w-5 h-5 text-accent" />
-              </div>
-              <h2 className="text-2xl font-medium text-text-primary">Reset your access</h2>
+            <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-red-700 dark:text-red-300">Unable to Reset Password</p>
+              <p className="text-xs text-red-600/90 dark:text-red-400/90 mt-0.5">{errorMessage}</p>
             </div>
-            
-            <p className="text-sm text-text-secondary mb-8">
-              Enter the email address associated with your Operations Control account to receive a secure reset link.
-            </p>
-
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-              <div className="flex flex-col gap-1.5 group">
-                <label htmlFor="email" className="text-[11px] font-bold tracking-[0.1em] text-text-secondary uppercase">
-                  Authorization Email
-                </label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-text-secondary group-focus-within:text-accent transition-colors" />
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="operative@quantumblaze.co"
-                    disabled={isLoading}
-                    className="w-full bg-bg-card border-0 border-b border-border/50 focus:border-accent focus:ring-0 text-sm text-text-primary pl-10 pr-4 py-3 rounded-md placeholder:text-text-muted transition-all focus:shadow-[0_4px_12px_-4px_rgba(0,229,255,0.3)] disabled:opacity-50"
-                    {...register("email")}
-                  />
-                </div>
-                {errors.email && (
-                  <span className="text-xs text-danger mt-1">{errors.email.message}</span>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full group relative px-4 py-3 bg-transparent text-accent text-[11px] font-bold tracking-[0.1em] uppercase border border-accent rounded-md hover:bg-accent/10 transition-all duration-300 overflow-hidden flex items-center justify-center gap-2 shadow-[0_0_12px_0_rgba(0,229,255,0.15)] hover:shadow-[0_0_16px_2px_rgba(0,229,255,0.25)] disabled:opacity-50 disabled:cursor-not-allowed mt-2"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      Processing...
-                    </>
-                  ) : (
-                    <>
-                      Send Reset Link
-                      <Send className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                    </>
-                  )}
-                </span>
-              </button>
-            </form>
           </motion.div>
         )}
+      </AnimatePresence>
 
-        {viewState === "sent" && (
+      <AnimatePresence mode="wait">
+        {state === "idle" ? (
+          <motion.div
+            key="idle"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+          >
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors mb-4"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back</span>
+            </Link>
+
+            <div className="flex flex-col items-center text-center mt-2">
+              <div className="bg-accent-light rounded-full p-4 mb-6">
+                <Mail className="w-10 h-10 text-accent" />
+              </div>
+              <h1 className="text-text-primary text-2xl font-bold mb-2">Reset password</h1>
+              <p className="text-text-secondary text-sm mb-8 font-sans">
+                Enter your email address and we'll send a secure OTP verification code to reset your
+                password.
+              </p>
+
+              <form onSubmit={handleSubmitRequest(onSubmitRequest)} className="w-full space-y-5">
+                <div className="text-left">
+                  <label className="block text-text-primary text-sm font-medium mb-1.5">
+                    Email Address
+                  </label>
+                  <input
+                    {...registerRequest("email")}
+                    type="email"
+                    className="w-full border border-border rounded-lg h-11 px-4 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all placeholder:text-text-muted"
+                    placeholder="name@company.com"
+                  />
+                  {requestErrors.email && (
+                    <p className="text-red-500 text-xs mt-1.5">{requestErrors.email.message}</p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg h-11 w-full flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : (
+                    "Send Verification Code"
+                  )}
+                </button>
+              </form>
+            </div>
+          </motion.div>
+        ) : state === "sent" ? (
           <motion.div
             key="sent"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-col items-center text-center py-6"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
           >
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
-              className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center border border-accent/30 mb-6 shadow-[0_0_12px_0_rgba(0,229,255,0.15)]"
+            <button
+              onClick={() => {
+                setErrorMessage(null);
+                setState("idle");
+              }}
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors bg-transparent border-0 cursor-pointer mb-4"
             >
-              <CheckCircle2 className="w-8 h-8 text-success drop-shadow-[0_0_8px_rgba(0,200,150,0.4)]" />
-            </motion.div>
-            
-            <h2 className="text-2xl font-medium text-text-primary mb-3">Transmission Sent</h2>
-            
-            <p className="text-sm text-text-secondary mb-4">
-              We&apos;ve dispatched a secure reset link to:
-            </p>
-            <div className="mb-8">
-               <code className="bg-accent/5 text-accent border border-accent/20 px-2 py-1 rounded text-sm font-mono tracking-wide">
-                 {submittedEmail}
-               </code>
+              <ArrowLeft className="w-4 h-4" />
+              <span>Change Email</span>
+            </button>
+
+            <div className="flex flex-col items-center text-center mt-2">
+              <div className="bg-accent-light rounded-full p-4 mb-6">
+                <Key className="w-10 h-10 text-accent" />
+              </div>
+              <h1 className="text-text-primary text-2xl font-bold mb-2">Verify Security Code</h1>
+              <p className="text-text-secondary text-sm mb-6">
+                We've sent a 6-digit OTP code to <br />
+                <span className="font-mono bg-accent-light text-accent-text px-2.5 py-0.5 rounded text-sm inline-block mt-2">
+                  {submittedEmail}
+                </span>
+              </p>
+
+              <form
+                onSubmit={handleSubmitReset(onSubmitReset)}
+                className="w-full space-y-4 text-left"
+              >
+                {/* Email (Hidden, but in DOM for react-hook-form schema compatibility) */}
+                <input type="hidden" {...registerReset("email")} />
+
+                {/* OTP Code */}
+                <div>
+                  <label className="block text-text-primary text-sm font-medium mb-1.5">
+                    6-Digit OTP Code
+                  </label>
+                  <input
+                    {...registerReset("otp")}
+                    type="text"
+                    maxLength={6}
+                    className="w-full border border-border rounded-lg h-11 px-4 text-center font-mono text-lg tracking-[0.3em] text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all placeholder:text-text-muted"
+                    placeholder="000000"
+                  />
+                  {resetErrors.otp && (
+                    <p className="text-red-500 text-xs mt-1.5">{resetErrors.otp.message}</p>
+                  )}
+                </div>
+
+                {/* New Password */}
+                <div>
+                  <label className="block text-text-primary text-sm font-medium mb-1.5">
+                    New Password
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <Lock className="h-4 h-4 text-text-muted" />
+                    </div>
+                    <input
+                      {...registerReset("password")}
+                      type={showPassword ? "text" : "password"}
+                      className="w-full border border-border rounded-lg h-11 pl-10 pr-10 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all placeholder:text-text-muted bg-white"
+                      placeholder="Min 8 characters"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-text-muted hover:text-text-primary transition-colors bg-transparent border-0 cursor-pointer"
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
+                  </div>
+                  {resetErrors.password && (
+                    <p className="text-red-500 text-xs mt-1.5">{resetErrors.password.message}</p>
+                  )}
+                </div>
+
+                {/* Confirm Password */}
+                <div>
+                  <label className="block text-text-primary text-sm font-medium mb-1.5">
+                    Confirm Password
+                  </label>
+                  <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                      <Lock className="h-4 h-4 text-text-muted" />
+                    </div>
+                    <input
+                      {...registerReset("confirmPassword")}
+                      type={showConfirmPassword ? "text" : "password"}
+                      className="w-full border border-border rounded-lg h-11 pl-10 pr-10 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all placeholder:text-text-muted bg-white"
+                      placeholder="Confirm your password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-text-muted hover:text-text-primary transition-colors bg-transparent border-0 cursor-pointer"
+                    >
+                      {showConfirmPassword ? (
+                        <EyeOff className="h-5 w-5" />
+                      ) : (
+                        <Eye className="h-5 w-5" />
+                      )}
+                    </button>
+                  </div>
+                  {resetErrors.confirmPassword && (
+                    <p className="text-red-500 text-xs mt-1.5">
+                      {resetErrors.confirmPassword.message}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg h-11 w-full flex items-center justify-center transition-colors cursor-pointer mt-4"
+                >
+                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : "Reset Password"}
+                </button>
+              </form>
+
+              <div className="pt-6 mt-6 border-t border-divider w-full space-y-4">
+                <p className="text-text-muted text-xs">
+                  OTP Code expires in <Countdown initialSeconds={900} />
+                </p>
+                <p className="text-text-secondary text-sm">
+                  Didn't receive the email?{" "}
+                  <button
+                    onClick={handleSubmitRequest(onSubmitRequest)}
+                    className="text-accent hover:underline font-medium bg-transparent border-0 cursor-pointer"
+                  >
+                    Click to resend
+                  </button>
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="success"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", stiffness: 200, damping: 15 }}
+            className="flex flex-col items-center text-center"
+          >
+            <div className="bg-accent-light rounded-full p-4 mb-6">
+              <CheckCircle2 className="w-12 h-12 text-accent" />
             </div>
 
-            <p className="text-sm text-text-secondary mb-8">
-              Check your inbox — link expires in <Countdown seconds={900} className="ml-1 font-bold" />.
+            <h1 className="text-text-primary text-2xl font-bold mb-2">Password Updated</h1>
+            <p className="text-text-secondary text-sm mb-6">
+              Your security password was changed successfully. Your session key has been updated.
             </p>
 
-            <div className="flex flex-col items-center gap-4">
-               {canResend ? (
-                 <button 
-                   onClick={handleResend}
-                   disabled={isLoading}
-                   className="text-xs font-mono text-text-secondary hover:text-accent transition-colors underline flex items-center disabled:opacity-50"
-                 >
-                   {isLoading ? <Loader2 className="w-3 h-3 mr-1 animate-spin" /> : null}
-                   Resend transmission
-                 </button>
-               ) : (
-                 <span className="text-xs font-mono text-text-secondary flex items-center">
-                   Resend available in <Countdown seconds={60} onComplete={() => setCanResend(true)} className="ml-1" />
-                 </span>
-               )}
-              
-               <button 
-                 onClick={handleReturnToStart}
-                 className="inline-flex items-center text-text-secondary hover:text-accent transition-colors duration-200 font-mono text-xs uppercase border-b border-transparent hover:border-accent pb-0.5 mt-2"
-               >
-                 <RefreshCcw className="w-4 h-4 mr-2" />
-                 Return to Start
-               </button>
+            <div className="bg-accent-light/50 px-4 py-3 rounded-lg border border-accent/20 w-full mb-6">
+              <p className="text-text-primary text-xs font-mono font-semibold">
+                Redirecting to secure login in {successRedirectTimer} seconds...
+              </p>
             </div>
+
+            <Link
+              href="/login"
+              className="bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg h-11 w-full flex items-center justify-center transition-colors"
+            >
+              Sign In Now
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
-}
+};
+
+export const ForgotPasswordCard = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-surface-white border border-border rounded-2xl  p-10 w-full max-w-[440px] flex items-center justify-center min-h-[300px]">
+          <Loader2 className="w-8 h-8 text-accent animate-spin" />
+        </div>
+      }
+    >
+      <ForgotPasswordContent />
+    </Suspense>
+  );
+};

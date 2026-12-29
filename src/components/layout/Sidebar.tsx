@@ -1,0 +1,71 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Settings } from "lucide-react";
+import { SidebarNavItem } from "./SidebarNavItem";
+import { NAV_CONFIG } from "@/lib/navigation/navConfig";
+import { useSidebarStore } from "@/store/sidebarStore";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+
+export function Sidebar() {
+  const { isCollapsed } = useSidebarStore();
+
+  return (
+    <motion.aside
+      initial={false}
+      animate={{ width: isCollapsed ? 72 : 260 }}
+      transition={{ type: "spring", stiffness: 200, damping: 25 }}
+      className="h-screen bg-sidebar-bg border-r border-sidebar-border flex flex-col relative z-50 shrink-0"
+    >
+      {/* Header / Logo */}
+      <div className="h-20 flex items-center px-6 gap-3 overflow-hidden">
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="/logo.png" alt="Quantum Blaze Logo" className="w-8 h-8 object-cover" />
+        </div>
+        {!isCollapsed && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col">
+            <span className="text-lg font-black text-white tracking-tighter leading-none">
+              Quantum Blaze
+            </span>
+            <span className="text-[10px] font-bold text-text-muted uppercase tracking-[0.2em] mt-0.5">
+              Ops Control v4.2
+            </span>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Navigation Scroll Area */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 custom-scrollbar space-y-8">
+        {NAV_CONFIG.map((section) => (
+          <div key={section.label} className="space-y-1">
+            {!isCollapsed && (
+              <motion.h3
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="px-3 text-[10px] font-bold text-sidebar-text uppercase tracking-[0.2em] mb-3"
+              >
+                {section.label}
+              </motion.h3>
+            )}
+            <div className="space-y-0.5">
+              {section.items.map((item) => (
+                <SidebarNavItem key={item.label} item={item} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Footer Actions */}
+      <div className="p-3 border-t border-sidebar-border">
+        <Link href="/dashboard/settings" className="block">
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-text hover:text-white hover:bg-white/[0.03] transition-all">
+            <Settings className="w-[18px] h-[18px] shrink-0" />
+            {!isCollapsed && <span className="text-[13px] font-medium">System Settings</span>}
+          </div>
+        </Link>
+      </div>
+    </motion.aside>
+  );
+}

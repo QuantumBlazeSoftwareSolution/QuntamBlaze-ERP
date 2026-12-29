@@ -1,0 +1,33 @@
+{
+  "title": "Missed Call and Callback",
+  "category": "Call Management",
+  "summary": "Missed calls සඳහා නැවත call කිරීම, customer identity සහ call purpose තහවුරු කිරීම.",
+  "defaultLeadSource": "Callback",
+  "defaultServiceType": "To Be Identified",
+  "items": [
+    {
+      "title": "Callback Greeting",
+      "content": "Hello, Good Morning/Good Afternoon. මම [නම], Quantum Blaze Technology එකෙන් කතා කරන්නේ. අපට ඔබතුමාගෙන් missed call එකක් ලැබිලා තිබුණා. දැන් කතා කරන්න පහසුද?"
+    },
+    {
+      "title": "Identify Caller",
+      "content": "ස්තුතියි. ඔබතුමාගේ නම දැනගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Purpose",
+      "content": "ඔබතුමා අපට call කළේ මොන කාරණය සම්බන්ධයෙන්ද? අලුත් service එකක් ගැනද, දැනට තියෙන project එකක් ගැනද, නැත්නම් වෙනත් විමසීමක්ද?"
+    },
+    {
+      "title": "Not Convenient",
+      "content": "හරි සර්/මිස්, ඔබතුමාට දැන් කතා කරන්න අපහසු නම් පහසු වෙලාවක් කියන්න. ඒ වෙලාවට නැවත call කරන්නම්."
+    },
+    {
+      "title": "No Answer Context",
+      "content": "ඔබතුමා කලින් අපට සම්බන්ධ වෙන්න උත්සාහ කරලා තිබුණා නම් ඒ ගැන කණගාටුයි. දැන් ඔබතුමාගේ අවශ්‍යතාවය කියන්න, මම සහය වෙන්නම්."
+    },
+    {
+      "title": "Closing",
+      "content": "අපට නැවත සම්බන්ධ වුණාට ස්තුතියි. ඔබතුමාගේ විමසීම සටහන් කරගෙන ඉදිරි පියවර දැනුම් දෙන්නම්."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Project Status Inquiry",
+  "category": "Project Communication",
+  "summary": "Project progress, delivery dates, pending items සහ project updates ගැන customer විමසන විට.",
+  "defaultLeadSource": "Existing Customer",
+  "defaultServiceType": "Active Project",
+  "items": [
+    {
+      "title": "Greeting",
+      "content": "Hello සර්/මිස්. Quantum Blaze Technology එකෙන් [නම] කතා කරන්නේ. ඔබතුමාගේ [project name] එකේ progress ගැනද විමසන්නේ?"
+    },
+    {
+      "title": "Confirm Project",
+      "content": "නිවැරදි update එකක් ලබාදෙන්න project name එක සහ ඔබතුමාගේ නම confirm කරගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Understand Question",
+      "content": "ඔබතුමාට දැනගන්න අවශ්‍ය වෙන්නේ දැනට project එකේ progress එකද, pending items ද, නැත්නම් expected delivery date එකද?"
+    },
+    {
+      "title": "Status Not Immediately Available",
+      "content": "මේ වෙලාවේ නිවැරදි status එක මට confirm කරන්න බැහැ. අදාළ project team එකෙන් update එකක් අරගෙන ඔබතුමාට දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Pending Customer Feedback",
+      "content": "දැනට ඉදිරියට යන්න ඔබතුමාගේ feedback හෝ approval එකක් අවශ්‍ය item එකක් තියෙනවා නම් ඒක පැහැදිලි කරලා එවන්නම්."
+    },
+    {
+      "title": "Timeline Clarification",
+      "content": "Timeline එක සම්බන්ධයෙන් වෙනසක් තියෙනවාද කියලා project team එකෙන් confirm කරලා පමණක් නිශ්චිත දිනයක් දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Escalation",
+      "content": "මේ කාරණය ඔබතුමාගේ වැඩකටයුතුවලට බලපාන නිසා මම project coordinator/අදාළ team එකට priority එකෙන් යොමු කරන්නම්."
+    },
+    {
+      "title": "Closing",
+      "content": "විමසුවාට ස්තුතියි. තහවුරු කළ update එක ලැබුණු පසු [channel] හරහා ඔබතුමාට දැනුම් දෙන්නම්."
+    }
+  ]
+}

@@ -48,7 +48,7 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
   let currentIndex = 0;
   const groupIndices: Record<string, number> = {};
   const order: EntityType[] = ["PROJECTS", "CLIENTS", "INVOICES", "TASKS", "LEADS"];
-  
+
   order.forEach((type) => {
     groupIndices[type] = currentIndex;
     if (groupedResults[type]) {
@@ -62,7 +62,7 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -16, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className="w-full max-w-[600px] bg-[#0A0A0A] border border-[#252525] rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
+      className="w-full max-w-[600px] bg-[#0A0A0A] border border-[#252525] rounded-2xl -[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col"
       onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
     >
       {/* Search Input Area */}
@@ -77,7 +77,9 @@ export function SearchPanel({ onClose }: SearchPanelProps) {
           className="flex-1 bg-transparent border-none text-[18px] text-text-primary placeholder:text-[#3A3A3A] focus:outline-none focus:ring-0"
         />
         <div className="flex items-center gap-1 ml-4 opacity-50">
-          <kbd className="px-1.5 py-1 bg-bg-card rounded text-[10px] font-mono border border-border">Esc</kbd>
+          <kbd className="px-1.5 py-1 bg-bg-card rounded text-[10px] font-mono border border-border">
+            Esc
+          </kbd>
         </div>
       </div>
 

@@ -1,0 +1,41 @@
+{
+  "title": "Existing Customer Inquiry",
+  "category": "Existing Customers",
+  "summary": "දැනට Quantum Blaze සමඟ වැඩ කරන customer කෙනෙකුගේ අලුත් අවශ්‍යතාවයක්, වෙනස්කමක් හෝ අමතර සේවාවක් ගැන විමසීමක් ලැබුණු විට.",
+  "defaultLeadSource": "Existing Customer",
+  "defaultServiceType": "Existing Customer Service",
+  "items": [
+    {
+      "title": "Greeting and Verification",
+      "content": "Hello, Good Morning/Good Afternoon. Quantum Blaze Technology එකෙන් කතා කරන්නේ. මම [නම]. ඔබතුමාගේ නම සහ සම්බන්ධ project එක confirm කරගන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Identify Existing Project",
+      "content": "ඔබතුමා විමසන්නේ දැනට අපි කරගෙන යන [project/system name] එක සම්බන්ධයෙන්ද, නැත්නම් අලුත් requirement එකක් ගැනද?"
+    },
+    {
+      "title": "Understand Request",
+      "content": "ඔබතුමාට අවශ්‍ය වෙනස හෝ අලුත් පහසුකම මොකක්ද කියලා ටිකක් විස්තර කරන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Issue or New Feature",
+      "content": "මේක දැනට තියෙන system එකේ ගැටලුවක්ද, නැත්නම් අලුතින් feature එකක් එකතු කරන්න කරන request එකක්ද?"
+    },
+    {
+      "title": "Impact and Urgency",
+      "content": "මේ ගැටලුව නිසා දැනට වැඩකටයුතු නවතිලාද, නැත්නම් workaround එකක් භාවිතා කරගෙන වැඩ කරගෙන යන්න පුළුවන්ද?"
+    },
+    {
+      "title": "Record Details",
+      "content": "හොඳයි. මේ request එක [project name] යටතේ සටහන් කරගන්නම්. අදාළ screenshot එකක් හෝ error message එකක් තියෙනවා නම් නිල channel එකෙන් share කරන්න පුළුවන්."
+    },
+    {
+      "title": "Explain Review",
+      "content": "අපේ අදාළ team එක request එක review කරලා, මේක existing scope එකට අදාළද නැත්නම් separate change request එකක්ද කියලා තහවුරු කරලා ඔබතුමාට දැනුම් දෙන්නම්."
+    },
+    {
+      "title": "Closing",
+      "content": "දැනුම් දුන්නාට ස්තුතියි සර්/මිස්. Request එක සටහන් කරගත්තා. Review එකෙන් පස්සේ ඊළඟ පියවර ඔබතුමාට දැනුම් දෙන්නම්."
+    }
+  ]
+}

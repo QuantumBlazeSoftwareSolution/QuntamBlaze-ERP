@@ -32,7 +32,7 @@ export function ViewToggle({ onChange }: ViewToggleProps) {
         className={cn(
           "flex items-center gap-2 px-3 py-1.5 rounded text-[11px] font-bold tracking-[0.1em] uppercase transition-all",
           view === "table"
-            ? "bg-bg-card text-text-primary shadow-sm"
+            ? "bg-bg-card text-text-primary "
             : "text-text-secondary hover:text-text-primary"
         )}
       >
@@ -44,7 +44,7 @@ export function ViewToggle({ onChange }: ViewToggleProps) {
         className={cn(
           "flex items-center gap-2 px-3 py-1.5 rounded text-[11px] font-bold tracking-[0.1em] uppercase transition-all",
           view === "card"
-            ? "bg-bg-card text-text-primary shadow-sm"
+            ? "bg-bg-card text-text-primary "
             : "text-text-secondary hover:text-text-primary"
         )}
       >
