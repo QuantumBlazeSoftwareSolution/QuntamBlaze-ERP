@@ -153,12 +153,12 @@ const ForgotPasswordContent = () => {
             initial={{ opacity: 0, height: 0, y: -10 }}
             animate={{ opacity: 1, height: "auto", y: 0 }}
             exit={{ opacity: 0, height: 0, y: -10 }}
-            className="bg-red-500/10 border border-red-500/20 rounded-lg p-3.5 flex items-start gap-3 text-red-400 text-sm overflow-hidden mb-6"
+            className="bg-red-500/10 border border-red-500/25 rounded-lg p-3.5 flex items-start gap-3 text-red-600 dark:text-red-400 text-sm overflow-hidden mb-6"
           >
             <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-red-300">Security Exception</p>
-              <p className="text-xs text-red-400/90 mt-0.5">{errorMessage}</p>
+              <p className="font-semibold text-red-700 dark:text-red-300">Unable to Reset Password</p>
+              <p className="text-xs text-red-600/90 dark:text-red-400/90 mt-0.5">{errorMessage}</p>
             </div>
           </motion.div>
         )}
@@ -175,13 +175,13 @@ const ForgotPasswordContent = () => {
           >
             <Link
               href="/login"
-              className="absolute top-0 left-0 mt-8 ml-10 flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
             </Link>
 
-            <div className="flex flex-col items-center text-center mt-6">
+            <div className="flex flex-col items-center text-center mt-2">
               <div className="bg-accent-light rounded-full p-4 mb-6">
                 <Mail className="w-10 h-10 text-accent" />
               </div>
@@ -234,13 +234,13 @@ const ForgotPasswordContent = () => {
                 setErrorMessage(null);
                 setState("idle");
               }}
-              className="absolute top-0 left-0 mt-8 ml-10 flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors bg-transparent border-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors bg-transparent border-0 cursor-pointer mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Change Email</span>
             </button>
 
-            <div className="flex flex-col items-center text-center mt-6">
+            <div className="flex flex-col items-center text-center mt-2">
               <div className="bg-accent-light rounded-full p-4 mb-6">
                 <Key className="w-10 h-10 text-accent" />
               </div>

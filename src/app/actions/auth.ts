@@ -177,38 +177,54 @@ export async function signOutAction() {
  */
 export async function requestPasswordResetAction(formData: any) {
   try {
-    const { email } = formData;
+    const rawEmail = formData?.email;
+    const email = typeof rawEmail === "string" ? rawEmail.trim() : "";
 
     if (!email) {
-      return { success: false, error: "Email address is required" };
+      return { success: false, error: "Email address is required." };
     }
 
-    // 1. Generate 6-digit numeric OTP code
+    // 1. Verify user exists before generating an OTP
+    const userResult = await db.select().from(users).where(eq(users.email, email));
+
+    if (userResult.length === 0) {
+      console.warn(`[QB-AUTH] Password reset requested for non-existent email: ${email}`);
+      return {
+        success: false,
+        error:
+          "We couldn't find an account with that email address. Please check for typos or contact your administrator.",
+      };
+    }
+
+    const user = userResult[0];
+
+    if (user.status !== "Active") {
+      return {
+        success: false,
+        error: "This account is inactive or suspended. Please contact your administrator.",
+      };
+    }
+
+    // 2. Generate 6-digit numeric OTP code
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-    // 2. Hash the OTP securely (SHA-256)
+    // 3. Hash the OTP securely (SHA-256)
     const hashedOtp = crypto.createHash("sha256").update(otpCode).digest("hex");
 
-    // 3. Store OTP in database
+    // 4. Store OTP in database
     const authId = uuidv4();
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes expiry
 
     await db.insert(authentication).values({
       id: authId,
-      email,
+      email: user.email,
       code: hashedOtp,
       expiresAt,
       isUsed: false,
     });
 
-    // 4. Verify user exists (to write simulated email)
-    const userResult = await db.select().from(users).where(eq(users.email, email));
-
-    if (userResult.length > 0) {
-      const user = userResult[0];
-
-      // Create simulated email HTML content
-      const emailHtml = `
+    // 5. Create simulated email HTML content
+    const emailHtml = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -321,32 +337,31 @@ export async function requestPasswordResetAction(formData: any) {
 </html>
       `;
 
-      // Save email template locally so developer can view it easily!
-      const emailDir = path.join(process.cwd(), "public", "emails");
-      if (!fs.existsSync(emailDir)) {
-        fs.mkdirSync(emailDir, { recursive: true });
-      }
-      fs.writeFileSync(path.join(emailDir, "last-reset-email.html"), emailHtml);
-
-      // Print a gorgeous console card for developer convenience
-      console.log("\n" + "═".repeat(60));
-      console.log("🔐 [QB-AUTH] PASSWORD RESET SIMULATOR");
-      console.log(`👤 Recipient: ${user.name} (${email})`);
-      console.log(`🔑 Secure Code: [ ${otpCode} ]`);
-      console.log(
-        `🔗 Reset Link: http://localhost:3000/forgot-password?email=${encodeURIComponent(email)}&otp=${otpCode}`
-      );
-      console.log("📂 E-Mail saved to: public/emails/last-reset-email.html");
-      console.log("═".repeat(60) + "\n");
-    } else {
-      console.warn(`[QB-AUTH] Password reset requested for non-existent email: ${email}`);
+    // Save email template locally so developer can view it easily!
+    const emailDir = path.join(process.cwd(), "public", "emails");
+    if (!fs.existsSync(emailDir)) {
+      fs.mkdirSync(emailDir, { recursive: true });
     }
+    fs.writeFileSync(path.join(emailDir, "last-reset-email.html"), emailHtml);
 
-    // Always return success to prevent user enumeration attacks
-    return { success: true, email };
+    // Print a gorgeous console card for developer convenience
+    console.log("\n" + "═".repeat(60));
+    console.log("🔐 [QB-AUTH] PASSWORD RESET SIMULATOR");
+    console.log(`👤 Recipient: ${user.name} (${user.email})`);
+    console.log(`🔑 Secure Code: [ ${otpCode} ]`);
+    console.log(
+      `🔗 Reset Link: http://localhost:3000/forgot-password?email=${encodeURIComponent(user.email)}&otp=${otpCode}`
+    );
+    console.log("📂 E-Mail saved to: public/emails/last-reset-email.html");
+    console.log("═".repeat(60) + "\n");
+
+    return { success: true, email: user.email };
   } catch (error: any) {
     console.error("[QB-AUTH] Request password reset failed:", error);
-    return { success: false, error: error.message || "An unexpected error occurred" };
+    return {
+      success: false,
+      error: "Unable to process your password reset request right now. Please try again later.",
+    };
   }
 }
 
