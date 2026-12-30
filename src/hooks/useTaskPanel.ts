@@ -8,27 +8,6 @@ export function useTaskPanel() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
 
-<<<<<<< HEAD
-  const activeTaskId = searchParams.get("task");
-
-  const openTask = useCallback((taskId: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("task", taskId);
-    router.push(`${pathname}?${params.toString()}`);
-  }, [router, pathname, searchParams]);
-
-  const closeTask = useCallback(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("task");
-    router.push(`${pathname}?${params.toString()}`);
-  }, [router, pathname, searchParams]);
-
-  return {
-    activeTaskId,
-    openTask,
-    closeTask,
-    isOpen: !!activeTaskId,
-=======
   const selectedTaskId = searchParams.get("task");
 
   const openTask = useCallback(
@@ -50,6 +29,5 @@ export function useTaskPanel() {
     selectedTaskId,
     openTask,
     closeTask,
->>>>>>> vihanga
   };
 }
