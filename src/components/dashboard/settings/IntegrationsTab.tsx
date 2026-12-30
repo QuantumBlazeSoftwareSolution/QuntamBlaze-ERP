@@ -57,6 +57,7 @@ import {
   getGithubStatusAction,
   disconnectGithubAction,
   listAppInstalledOrganizationsAction,
+  prepareGithubManifestAction,
 } from "@/app/actions/githubActions";
 import {
   getResendStatusAction,
@@ -196,6 +197,9 @@ export function IntegrationsTab() {
   const [isSavingGithubConfig, setIsSavingGithubConfig] = useState(false);
   const [isDisconnectingGithub, setIsDisconnectingGithub] = useState(false);
   const [githubInstalledOrgs, setGithubInstalledOrgs] = useState<string[]>([]);
+  const [manifestOrgInput, setManifestOrgInput] = useState("");
+  const [isLaunchingGithubManifest, setIsLaunchingGithubManifest] = useState(false);
+  const [showManualGithubForm, setShowManualGithubForm] = useState(false);
 
   // Resend Email states
   const [resendStatus, setResendStatus] = useState<{
@@ -464,6 +468,37 @@ export function IntegrationsTab() {
     }
   };
 
+  const handleOneClickGithubManifest = async () => {
+    setIsLaunchingGithubManifest(true);
+    setDrawerError("");
+    setDrawerSuccess("");
+    try {
+      const res = await prepareGithubManifestAction(
+        window.location.origin,
+        manifestOrgInput.trim() || undefined
+      );
+      if (!res.success || !res.actionUrl || !res.manifestJson) {
+        setDrawerError(res.error || "Failed to initialize GitHub Manifest flow.");
+        setIsLaunchingGithubManifest(false);
+        return;
+      }
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = res.actionUrl;
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "manifest";
+      input.value = res.manifestJson;
+      form.appendChild(input);
+      document.body.appendChild(form);
+      form.submit();
+    } catch (err: any) {
+      setDrawerError(err.message || "Failed to redirect to GitHub.");
+      setIsLaunchingGithubManifest(false);
+    }
+  };
+
   const handleDisconnectGithub = async () => {
     if (
       !confirm(
@@ -564,8 +599,26 @@ export function IntegrationsTab() {
     // Check URL query parameters
     const success = searchParams.get("gdrive_success");
     const error = searchParams.get("gdrive_error");
+    const githubSuccess = searchParams.get("github_manifest_success");
+    const githubError = searchParams.get("github_error");
 
-    if (success) {
+    if (githubSuccess) {
+      setUrlNotification({
+        type: "success",
+        message:
+          "GitHub App created, encrypted credentials saved, and installed successfully!",
+      });
+      setDrawerType("github");
+      loadGithubStatus();
+      router.replace("/dashboard/settings?tab=integrations");
+    } else if (githubError) {
+      setUrlNotification({
+        type: "error",
+        message: `GitHub setup failed: ${githubError}`,
+      });
+      setDrawerType("github");
+      router.replace("/dashboard/settings?tab=integrations");
+    } else if (success) {
       setUrlNotification({
         type: "success",
         message:
@@ -1564,75 +1617,119 @@ export function IntegrationsTab() {
                   </form>
                 ) : drawerType === "github" ? (
                   /* GITHUB DRAWER CONTENT */
-                  <form onSubmit={handleSaveGithubCredentials} className="space-y-6">
+                  <div className="space-y-6">
+                    {/* One-Click Manifest Setup */}
                     <div className="bg-slate-50 border border-border p-5 rounded-2xl space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[12px] font-bold text-slate-800 uppercase tracking-wider">
-                          <Settings className="w-4 h-4 text-accent" />
-                          GitHub Integration Guide
+                          <Sparkles className="w-4 h-4 text-accent" />
+                          One-Click GitHub Setup
                         </div>
-                        <span className="px-2 py-0.5 bg-neutral-100 text-neutral-800 border border-neutral-200 text-[9px] font-black uppercase tracking-widest rounded-full">
+                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-black uppercase tracking-widest rounded-full">
                           RECOMMENDED
                         </span>
                       </div>
                       <p className="text-[12px] text-text-secondary leading-relaxed">
-                        To enable the GitHub Developer Suite, create a dedicated GitHub App in your
-                        target organization and copy your App ID, Client ID, Client Secret, Org
-                        name, and Private Key. We've built a step-by-step setup guide to make this
-                        easy.
+                        Automatically create and connect your GitHub App without copying keys or
+                        secrets manually. You&apos;ll be asked to approve once on GitHub and install
+                        it on your organization.
                       </p>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest block">
+                          GitHub Organization Slug (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={manifestOrgInput}
+                          onChange={(e) => setManifestOrgInput(e.target.value)}
+                          placeholder="e.g. QuantumBlazeSoftwareSolution (leave blank for personal)"
+                          className="w-full h-10 px-3.5 bg-white border border-border rounded-xl text-[13px] text-text-primary focus:border-accent outline-none"
+                        />
+                      </div>
+
                       <button
                         type="button"
-                        onClick={() => setShowGithubSetupModal(true)}
-                        className="w-full flex items-center justify-center gap-2 h-11 border border-accent/20 hover:border-accent bg-accent/5 hover:bg-accent/10 text-accent font-bold rounded-xl text-[12px] uppercase tracking-widest transition-all cursor-pointer"
+                        disabled={isLaunchingGithubManifest}
+                        onClick={handleOneClickGithubManifest}
+                        className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest transition-all cursor-pointer disabled:opacity-60 border-0"
                       >
-                        <HelpCircle className="w-4 h-4" />
-                        View Setup Instructions
+                        {isLaunchingGithubManifest ? (
+                          <RefreshCw className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <GitBranch className="w-4 h-4" />
+                        )}
+                        {isLaunchingGithubManifest
+                          ? "Redirecting to GitHub..."
+                          : "Connect GitHub in 1 Click"}
                       </button>
                     </div>
 
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          GitHub App ID
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={githubAppIdInput}
-                          onChange={(e) => setGithubAppIdInput(e.target.value)}
-                          placeholder="e.g. 1042315"
-                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
-                        />
-                      </div>
+                    {/* Toggle for Manual Credentials */}
+                    <div className="flex items-center justify-between pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowManualGithubForm(!showManualGithubForm)}
+                        className="text-xs font-semibold text-text-secondary hover:text-text-primary underline bg-transparent border-0 cursor-pointer p-0"
+                      >
+                        {showManualGithubForm
+                          ? "Hide Manual Credential Fields"
+                          : "Or enter GitHub App credentials manually"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowGithubSetupModal(true)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline bg-transparent border-0 cursor-pointer p-0"
+                      >
+                        <HelpCircle className="w-3.5 h-3.5" />
+                        Manual Guide
+                      </button>
+                    </div>
 
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          App Client ID
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={githubClientIdInput}
-                          onChange={(e) => setGithubClientIdInput(e.target.value)}
-                          placeholder="e.g. Iv1.abcdef0123"
-                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
-                        />
-                      </div>
+                    {showManualGithubForm && (
+                      <form onSubmit={handleSaveGithubCredentials} className="space-y-6 pt-2 border-t border-divider">
+                        <div className="space-y-4">
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              GitHub App ID
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={githubAppIdInput}
+                              onChange={(e) => setGithubAppIdInput(e.target.value)}
+                              placeholder="e.g. 1042315"
+                              className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
+                            />
+                          </div>
 
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          App Client Secret
-                        </label>
-                        <div className="relative">
-                          <input
-                            type={showGithubClientSecret ? "text" : "password"}
-                            required
-                            value={githubClientSecretInput}
-                            onChange={(e) => setGithubClientSecretInput(e.target.value)}
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              App Client ID
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={githubClientIdInput}
+                              onChange={(e) => setGithubClientIdInput(e.target.value)}
+                              placeholder="e.g. Iv1.abcdef0123"
+                              className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              App Client Secret
+                            </label>
+                            <div className="relative">
+                              <input
+                                type={showGithubClientSecret ? "text" : "password"}
+                                required
+                                value={githubClientSecretInput}
+                                onChange={(e) => setGithubClientSecretInput(e.target.value)}
                             placeholder="Enter GitHub App Client Secret"
                             className="w-full h-11 pl-4 pr-10 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
                           />
@@ -1683,19 +1780,6 @@ export function IntegrationsTab() {
                       </div>
                     </div>
 
-                    {githubInstalledOrgs.length > 0 && (
-                      <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-[12px] space-y-1">
-                        <p className="font-bold text-emerald-800">
-                          ✓ App Installed & Verified on Orgs:
-                        </p>
-                        <ul className="list-disc pl-5 text-emerald-700 font-semibold">
-                          {githubInstalledOrgs.map((org) => (
-                            <li key={org}>{org}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
                     <button
                       type="submit"
                       disabled={isSavingGithubConfig}
@@ -1708,6 +1792,21 @@ export function IntegrationsTab() {
                       )}
                     </button>
                   </form>
+                    )}
+
+                    {githubInstalledOrgs.length > 0 && (
+                      <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-[12px] space-y-1">
+                        <p className="font-bold text-emerald-800">
+                          ✓ App Installed & Verified on Orgs:
+                        </p>
+                        <ul className="list-disc pl-5 text-emerald-700 font-semibold">
+                          {githubInstalledOrgs.map((org) => (
+                            <li key={org}>{org}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 ) : drawerType === "resend" ? (
                   /* RESEND EMAIL DRAWER CONTENT */
                   <div className="space-y-6">
