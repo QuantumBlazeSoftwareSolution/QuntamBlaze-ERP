@@ -6,6 +6,7 @@ import { userGithubAccounts, projectRepositories } from "@/lib/db/schema/github"
 import { projects, employees, tasks } from "@/lib/db/schema";
 import { eq, and, sql } from "drizzle-orm";
 import { getCurrentSessionAction } from "./auth";
+import { cookies } from "next/headers";
 import crypto from "crypto";
 import { v4 as uuidv4 } from "uuid";
 import { revalidatePath } from "next/cache";
@@ -92,6 +93,84 @@ export async function getGithubStatusAction() {
     };
   } catch (err: any) {
     return { success: false, error: err.message };
+  }
+}
+
+export async function prepareGithubManifestAction(
+  origin: string,
+  orgName?: string,
+  customAppName?: string
+) {
+  try {
+    const session = await getCurrentSessionAction();
+    if (!session?.userId) return { success: false, error: "Unauthorized." };
+
+    const cleanOrigin = origin.replace(/\/+$/, "");
+    const cleanOrg = orgName?.trim() || "";
+    const state = crypto.randomBytes(24).toString("hex");
+    const suffix = crypto.randomBytes(2).toString("hex").toUpperCase();
+    const appName = customAppName?.trim() || `Quantum Blaze ERP (${suffix})`;
+
+    const cookieStore = await cookies();
+    cookieStore.set("qb_gh_manifest_state", state, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 600,
+    });
+    if (cleanOrg) {
+      cookieStore.set("qb_gh_manifest_org", cleanOrg, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 600,
+      });
+    }
+
+    const isPublicHttps =
+      cleanOrigin.startsWith("https://") &&
+      !cleanOrigin.includes("localhost") &&
+      !cleanOrigin.includes("127.0.0.1");
+
+    const webhookBaseUrl = isPublicHttps
+      ? cleanOrigin
+      : (process.env.NEXT_PUBLIC_APP_URL || "https://erp.quantumblaze.lk").replace(/\/+$/, "");
+
+    const manifest = {
+      name: appName,
+      url: cleanOrigin,
+      hook_attributes: {
+        url: `${webhookBaseUrl}/api/webhooks/github`,
+        active: isPublicHttps,
+      },
+      redirect_url: `${cleanOrigin}/api/github/manifest/callback`,
+      setup_url: `${cleanOrigin}/dashboard/settings?tab=integrations&github_manifest_success=1`,
+      callback_urls: [`${cleanOrigin}/api/auth/github/callback`],
+      public: false,
+      default_permissions: {
+        administration: "write",
+        contents: "write",
+        issues: "write",
+        pull_requests: "write",
+        metadata: "read",
+        members: "read",
+      },
+      default_events: ["push", "pull_request", "issues", "repository"],
+    };
+
+    const actionUrl = cleanOrg
+      ? `https://github.com/organizations/${encodeURIComponent(cleanOrg)}/settings/apps/new?state=${state}`
+      : `https://github.com/settings/apps/new?state=${state}`;
+
+    return {
+      success: true,
+      actionUrl,
+      manifestJson: JSON.stringify(manifest),
+    };
+  } catch (err: any) {
+    return { success: false, error: err.message || "Failed to prepare GitHub manifest." };
   }
 }
 

@@ -57,7 +57,14 @@ import {
   getGithubStatusAction,
   disconnectGithubAction,
   listAppInstalledOrganizationsAction,
+  prepareGithubManifestAction,
 } from "@/app/actions/githubActions";
+import {
+  getResendStatusAction,
+  saveResendConfigAction,
+  disconnectResendAction,
+  testResendConnectionAction,
+} from "@/app/actions/resendActions";
 
 export function IntegrationsTab() {
   const searchParams = useSearchParams();
@@ -103,9 +110,9 @@ export function IntegrationsTab() {
   const [loadingStatus, setLoadingStatus] = useState(true);
 
   // Drawer & Selection states
-  const [drawerType, setDrawerType] = useState<"gdrive" | "pusher" | "gemini" | "github" | null>(
-    null
-  );
+  const [drawerType, setDrawerType] = useState<
+    "gdrive" | "pusher" | "gemini" | "github" | "resend" | null
+  >(null);
   const drawerOpen = !!drawerType;
   const setDrawerOpen = (open: boolean) => {
     if (!open) setDrawerType(null);
@@ -190,6 +197,34 @@ export function IntegrationsTab() {
   const [isSavingGithubConfig, setIsSavingGithubConfig] = useState(false);
   const [isDisconnectingGithub, setIsDisconnectingGithub] = useState(false);
   const [githubInstalledOrgs, setGithubInstalledOrgs] = useState<string[]>([]);
+  const [manifestOrgInput, setManifestOrgInput] = useState("");
+  const [isLaunchingGithubManifest, setIsLaunchingGithubManifest] = useState(false);
+  const [showManualGithubForm, setShowManualGithubForm] = useState(false);
+
+  // Resend Email states
+  const [resendStatus, setResendStatus] = useState<{
+    isConfigured: boolean;
+    maskedApiKey: string;
+    fromEmail: string;
+    fromName: string;
+  }>({
+    isConfigured: false,
+    maskedApiKey: "",
+    fromEmail: "onboarding@resend.dev",
+    fromName: "Quantum Blaze ERP",
+  });
+  const [loadingResendStatus, setLoadingResendStatus] = useState(true);
+  const [resendApiKeyInput, setResendApiKeyInput] = useState("");
+  const [resendFromEmailInput, setResendFromEmailInput] = useState("onboarding@resend.dev");
+  const [resendFromNameInput, setResendFromNameInput] = useState("Quantum Blaze ERP");
+  const [showResendApiKey, setShowResendApiKey] = useState(false);
+  const [isSavingResendConfig, setIsSavingResendConfig] = useState(false);
+  const [isTestingResendConnection, setIsTestingResendConnection] = useState(false);
+  const [isDisconnectingResend, setIsDisconnectingResend] = useState(false);
+  const [resendTestResult, setResendTestResult] = useState<{
+    success: boolean;
+    message: string;
+  } | null>(null);
 
   // Form states
   const [clientIdInput, setClientIdInput] = useState("");
@@ -282,6 +317,104 @@ export function IntegrationsTab() {
     }
   };
 
+  const loadResendStatus = async () => {
+    try {
+      const res = await getResendStatusAction();
+      if (res.success) {
+        setResendStatus({
+          isConfigured: res.isConfigured || false,
+          maskedApiKey: res.maskedApiKey || "",
+          fromEmail: res.fromEmail || "onboarding@resend.dev",
+          fromName: res.fromName || "Quantum Blaze ERP",
+        });
+        if (res.maskedApiKey) setResendApiKeyInput(res.maskedApiKey);
+        if (res.fromEmail) setResendFromEmailInput(res.fromEmail);
+        if (res.fromName) setResendFromNameInput(res.fromName);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoadingResendStatus(false);
+    }
+  };
+
+  const handleSaveResendConfig = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSavingResendConfig(true);
+    setDrawerError("");
+    setDrawerSuccess("");
+    setResendTestResult(null);
+    try {
+      const res = await saveResendConfigAction({
+        apiKey: resendApiKeyInput,
+        fromEmail: resendFromEmailInput,
+        fromName: resendFromNameInput,
+      });
+      if (res.success) {
+        setDrawerSuccess("Resend API key encrypted & saved successfully.");
+        await loadResendStatus();
+      } else {
+        setDrawerError(res.error || "Failed to save Resend configuration.");
+      }
+    } catch (err: any) {
+      setDrawerError(err.message || "Failed to save Resend configuration.");
+    } finally {
+      setIsSavingResendConfig(false);
+    }
+  };
+
+  const handleTestResendConnection = async () => {
+    setIsTestingResendConnection(true);
+    setResendTestResult(null);
+    setDrawerError("");
+    try {
+      const res = await testResendConnectionAction(resendApiKeyInput);
+      if (res.success) {
+        setResendTestResult({
+          success: true,
+          message: res.message || "Resend API connection verified!",
+        });
+      } else {
+        setResendTestResult({
+          success: false,
+          message: res.error || "Resend connection check failed.",
+        });
+      }
+    } catch (err: any) {
+      setResendTestResult({
+        success: false,
+        message: err.message || "Resend connection check failed.",
+      });
+    } finally {
+      setIsTestingResendConnection(false);
+    }
+  };
+
+  const handleDisconnectResend = async () => {
+    if (!confirm("Are you sure you want to disconnect Resend Email? Outbound emails will stop.")) {
+      return;
+    }
+    setIsDisconnectingResend(true);
+    setDrawerError("");
+    setDrawerSuccess("");
+    try {
+      const res = await disconnectResendAction();
+      if (res.success) {
+        setDrawerSuccess("Resend integration disconnected.");
+        setResendApiKeyInput("");
+        setResendTestResult(null);
+        await loadResendStatus();
+        setTimeout(() => setDrawerType(null), 1500);
+      } else {
+        setDrawerError(res.error || "Failed to disconnect Resend.");
+      }
+    } catch (err: any) {
+      setDrawerError(err.message || "Failed to disconnect Resend.");
+    } finally {
+      setIsDisconnectingResend(false);
+    }
+  };
+
   const loadGithubStatus = async () => {
     try {
       const res = await getGithubStatusAction();
@@ -332,6 +465,37 @@ export function IntegrationsTab() {
       setDrawerError(err.message || "An unexpected error occurred.");
     } finally {
       setIsSavingGithubConfig(false);
+    }
+  };
+
+  const handleOneClickGithubManifest = async () => {
+    setIsLaunchingGithubManifest(true);
+    setDrawerError("");
+    setDrawerSuccess("");
+    try {
+      const res = await prepareGithubManifestAction(
+        window.location.origin,
+        manifestOrgInput.trim() || undefined
+      );
+      if (!res.success || !res.actionUrl || !res.manifestJson) {
+        setDrawerError(res.error || "Failed to initialize GitHub Manifest flow.");
+        setIsLaunchingGithubManifest(false);
+        return;
+      }
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = res.actionUrl;
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = "manifest";
+      input.value = res.manifestJson;
+      form.appendChild(input);
+      document.body.appendChild(form);
+      form.submit();
+    } catch (err: any) {
+      setDrawerError(err.message || "Failed to redirect to GitHub.");
+      setIsLaunchingGithubManifest(false);
     }
   };
 
@@ -430,12 +594,31 @@ export function IntegrationsTab() {
     loadPusherStatus();
     loadGeminiStatus();
     loadGithubStatus();
+    loadResendStatus();
 
     // Check URL query parameters
     const success = searchParams.get("gdrive_success");
     const error = searchParams.get("gdrive_error");
+    const githubSuccess = searchParams.get("github_manifest_success");
+    const githubError = searchParams.get("github_error");
 
-    if (success) {
+    if (githubSuccess) {
+      setUrlNotification({
+        type: "success",
+        message:
+          "GitHub App created, encrypted credentials saved, and installed successfully!",
+      });
+      setDrawerType("github");
+      loadGithubStatus();
+      router.replace("/dashboard/settings?tab=integrations");
+    } else if (githubError) {
+      setUrlNotification({
+        type: "error",
+        message: `GitHub setup failed: ${githubError}`,
+      });
+      setDrawerType("github");
+      router.replace("/dashboard/settings?tab=integrations");
+    } else if (success) {
       setUrlNotification({
         type: "success",
         message:
@@ -812,6 +995,21 @@ export function IntegrationsTab() {
       onAction: () => handleBrowserPushSubscribe(),
     },
     {
+      id: "resend",
+      name: "Resend Email",
+      description:
+        "Send transactional password resets, invites, and notifications using encrypted Resend API credentials.",
+      icon: Mail,
+      status: loadingResendStatus
+        ? "Loading..."
+        : resendStatus.isConfigured
+          ? "Connected"
+          : "Not Connected",
+      color: "text-emerald-600",
+      actionLabel: "CONFIGURE HUB",
+      onAction: () => setDrawerType("resend"),
+    },
+    {
       id: "gmail",
       name: "Gmail SMTP",
       description: "Send outbound invoices and reports using your corporate SMTP server.",
@@ -942,7 +1140,8 @@ export function IntegrationsTab() {
                 integration.id !== "pusher" &&
                 integration.id !== "gemini" &&
                 integration.id !== "github" &&
-                integration.id !== "browser_push"
+                integration.id !== "browser_push" &&
+                integration.id !== "resend"
               }
               className={cn(
                 "mt-8 flex items-center justify-between w-full p-4 rounded-xl bg-page-bg border border-divider group-hover:border-accent/50 transition-all cursor-pointer",
@@ -951,6 +1150,7 @@ export function IntegrationsTab() {
                   integration.id !== "gemini" &&
                   integration.id !== "github" &&
                   integration.id !== "browser_push" &&
+                  integration.id !== "resend" &&
                   "opacity-50 cursor-not-allowed"
               )}
             >
@@ -1042,6 +1242,20 @@ export function IntegrationsTab() {
                         </h3>
                         <p className="text-[11px] text-text-muted uppercase tracking-widest font-bold">
                           Repository Sync Settings
+                        </p>
+                      </div>
+                    </div>
+                  ) : drawerType === "resend" ? (
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-600">
+                        <Mail className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-text-primary">
+                          Resend Email
+                        </h3>
+                        <p className="text-[11px] text-text-muted uppercase tracking-widest font-bold">
+                          Transactional Email Settings
                         </p>
                       </div>
                     </div>
@@ -1403,75 +1617,119 @@ export function IntegrationsTab() {
                   </form>
                 ) : drawerType === "github" ? (
                   /* GITHUB DRAWER CONTENT */
-                  <form onSubmit={handleSaveGithubCredentials} className="space-y-6">
+                  <div className="space-y-6">
+                    {/* One-Click Manifest Setup */}
                     <div className="bg-slate-50 border border-border p-5 rounded-2xl space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 text-[12px] font-bold text-slate-800 uppercase tracking-wider">
-                          <Settings className="w-4 h-4 text-accent" />
-                          GitHub Integration Guide
+                          <Sparkles className="w-4 h-4 text-accent" />
+                          One-Click GitHub Setup
                         </div>
-                        <span className="px-2 py-0.5 bg-neutral-100 text-neutral-800 border border-neutral-200 text-[9px] font-black uppercase tracking-widest rounded-full">
+                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-black uppercase tracking-widest rounded-full">
                           RECOMMENDED
                         </span>
                       </div>
                       <p className="text-[12px] text-text-secondary leading-relaxed">
-                        To enable the GitHub Developer Suite, create a dedicated GitHub App in your
-                        target organization and copy your App ID, Client ID, Client Secret, Org
-                        name, and Private Key. We've built a step-by-step setup guide to make this
-                        easy.
+                        Automatically create and connect your GitHub App without copying keys or
+                        secrets manually. You&apos;ll be asked to approve once on GitHub and install
+                        it on your organization.
                       </p>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest block">
+                          GitHub Organization Slug (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={manifestOrgInput}
+                          onChange={(e) => setManifestOrgInput(e.target.value)}
+                          placeholder="e.g. QuantumBlazeSoftwareSolution (leave blank for personal)"
+                          className="w-full h-10 px-3.5 bg-white border border-border rounded-xl text-[13px] text-text-primary focus:border-accent outline-none"
+                        />
+                      </div>
+
                       <button
                         type="button"
-                        onClick={() => setShowGithubSetupModal(true)}
-                        className="w-full flex items-center justify-center gap-2 h-11 border border-accent/20 hover:border-accent bg-accent/5 hover:bg-accent/10 text-accent font-bold rounded-xl text-[12px] uppercase tracking-widest transition-all cursor-pointer"
+                        disabled={isLaunchingGithubManifest}
+                        onClick={handleOneClickGithubManifest}
+                        className="w-full flex items-center justify-center gap-2 h-11 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[12px] uppercase tracking-widest transition-all cursor-pointer disabled:opacity-60 border-0"
                       >
-                        <HelpCircle className="w-4 h-4" />
-                        View Setup Instructions
+                        {isLaunchingGithubManifest ? (
+                          <RefreshCw className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <GitBranch className="w-4 h-4" />
+                        )}
+                        {isLaunchingGithubManifest
+                          ? "Redirecting to GitHub..."
+                          : "Connect GitHub in 1 Click"}
                       </button>
                     </div>
 
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          GitHub App ID
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={githubAppIdInput}
-                          onChange={(e) => setGithubAppIdInput(e.target.value)}
-                          placeholder="e.g. 1042315"
-                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
-                        />
-                      </div>
+                    {/* Toggle for Manual Credentials */}
+                    <div className="flex items-center justify-between pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowManualGithubForm(!showManualGithubForm)}
+                        className="text-xs font-semibold text-text-secondary hover:text-text-primary underline bg-transparent border-0 cursor-pointer p-0"
+                      >
+                        {showManualGithubForm
+                          ? "Hide Manual Credential Fields"
+                          : "Or enter GitHub App credentials manually"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowGithubSetupModal(true)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline bg-transparent border-0 cursor-pointer p-0"
+                      >
+                        <HelpCircle className="w-3.5 h-3.5" />
+                        Manual Guide
+                      </button>
+                    </div>
 
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          App Client ID
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={githubClientIdInput}
-                          onChange={(e) => setGithubClientIdInput(e.target.value)}
-                          placeholder="e.g. Iv1.abcdef0123"
-                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
-                        />
-                      </div>
+                    {showManualGithubForm && (
+                      <form onSubmit={handleSaveGithubCredentials} className="space-y-6 pt-2 border-t border-divider">
+                        <div className="space-y-4">
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              GitHub App ID
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={githubAppIdInput}
+                              onChange={(e) => setGithubAppIdInput(e.target.value)}
+                              placeholder="e.g. 1042315"
+                              className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
+                            />
+                          </div>
 
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-accent" />
-                          App Client Secret
-                        </label>
-                        <div className="relative">
-                          <input
-                            type={showGithubClientSecret ? "text" : "password"}
-                            required
-                            value={githubClientSecretInput}
-                            onChange={(e) => setGithubClientSecretInput(e.target.value)}
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              App Client ID
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={githubClientIdInput}
+                              onChange={(e) => setGithubClientIdInput(e.target.value)}
+                              placeholder="e.g. Iv1.abcdef0123"
+                              className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
+                            />
+                          </div>
+
+                          <div className="space-y-2">
+                            <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-1.5">
+                              <Key className="w-3 h-3 text-accent" />
+                              App Client Secret
+                            </label>
+                            <div className="relative">
+                              <input
+                                type={showGithubClientSecret ? "text" : "password"}
+                                required
+                                value={githubClientSecretInput}
+                                onChange={(e) => setGithubClientSecretInput(e.target.value)}
                             placeholder="Enter GitHub App Client Secret"
                             className="w-full h-11 pl-4 pr-10 border border-border rounded-xl text-[13px] text-text-primary focus:border-accent focus:ring-1 focus:ring-accent outline-none"
                           />
@@ -1522,19 +1780,6 @@ export function IntegrationsTab() {
                       </div>
                     </div>
 
-                    {githubInstalledOrgs.length > 0 && (
-                      <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-[12px] space-y-1">
-                        <p className="font-bold text-emerald-800">
-                          ✓ App Installed & Verified on Orgs:
-                        </p>
-                        <ul className="list-disc pl-5 text-emerald-700 font-semibold">
-                          {githubInstalledOrgs.map((org) => (
-                            <li key={org}>{org}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
                     <button
                       type="submit"
                       disabled={isSavingGithubConfig}
@@ -1547,6 +1792,138 @@ export function IntegrationsTab() {
                       )}
                     </button>
                   </form>
+                    )}
+
+                    {githubInstalledOrgs.length > 0 && (
+                      <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-[12px] space-y-1">
+                        <p className="font-bold text-emerald-800">
+                          ✓ App Installed & Verified on Orgs:
+                        </p>
+                        <ul className="list-disc pl-5 text-emerald-700 font-semibold">
+                          {githubInstalledOrgs.map((org) => (
+                            <li key={org}>{org}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                ) : drawerType === "resend" ? (
+                  /* RESEND EMAIL DRAWER CONTENT */
+                  <div className="space-y-6">
+                    <div className="bg-slate-50 border border-border p-5 rounded-2xl space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-[12px] font-bold text-slate-800 uppercase tracking-wider">
+                          <Mail className="w-4 h-4 text-emerald-600" />
+                          Resend Transactional Email
+                        </div>
+                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-black uppercase tracking-widest rounded-full">
+                          AES-256 ENCRYPTED
+                        </span>
+                      </div>
+                      <p className="text-[12px] text-text-secondary leading-relaxed">
+                        Enter your Resend API key and sender details. Your API key is encrypted with
+                        AES-256-GCM before being stored in PostgreSQL.
+                      </p>
+                    </div>
+
+                    <form onSubmit={handleSaveResendConfig} className="space-y-5">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest flex items-center justify-between">
+                          <span className="flex items-center gap-1.5">
+                            <Key className="w-3.5 h-3.5 text-emerald-600" />
+                            Resend API Key
+                          </span>
+                          <a
+                            href="https://resend.com/api-keys"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[10px] text-emerald-600 font-semibold normal-case hover:underline"
+                          >
+                            Get API Key from Resend ↗
+                          </a>
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={showResendApiKey ? "text" : "password"}
+                            required
+                            value={resendApiKeyInput}
+                            onChange={(e) => setResendApiKeyInput(e.target.value)}
+                            placeholder={resendStatus.isConfigured ? "••••••••" : "re_..."}
+                            className="w-full h-11 pl-4 pr-10 border border-border rounded-xl text-[13px] text-text-primary focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowResendApiKey(!showResendApiKey)}
+                            className="absolute inset-y-0 right-3 flex items-center text-text-muted hover:text-text-primary cursor-pointer border-0 bg-transparent p-0"
+                          >
+                            {showResendApiKey ? (
+                              <EyeOff className="w-4 h-4" />
+                            ) : (
+                              <Eye className="w-4 h-4" />
+                            )}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest block">
+                          Sender Email (From)
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={resendFromEmailInput}
+                          onChange={(e) => setResendFromEmailInput(e.target.value)}
+                          placeholder="no-reply@yourdomain.com"
+                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-emerald-500 outline-none"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest block">
+                          Sender Display Name
+                        </label>
+                        <input
+                          type="text"
+                          value={resendFromNameInput}
+                          onChange={(e) => setResendFromNameInput(e.target.value)}
+                          placeholder="Quantum Blaze ERP"
+                          className="w-full h-11 px-4 border border-border rounded-xl text-[13px] text-text-primary focus:border-emerald-500 outline-none"
+                        />
+                      </div>
+
+                      {resendTestResult && (
+                        <div
+                          className={cn(
+                            "p-3 rounded-xl text-xs font-medium border",
+                            resendTestResult.success
+                              ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700"
+                              : "bg-red-500/10 border-red-500/25 text-red-600"
+                          )}
+                        >
+                          {resendTestResult.message}
+                        </div>
+                      )}
+
+                      <div className="flex items-center gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={handleTestResendConnection}
+                          disabled={isTestingResendConnection || !resendApiKeyInput}
+                          className="px-4 h-11 rounded-xl border border-border text-xs font-bold uppercase tracking-wider text-text-primary hover:bg-page-bg transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          {isTestingResendConnection ? "Testing..." : "Test Key"}
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isSavingResendConfig}
+                          className="flex-1 h-11 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold uppercase tracking-wider transition-colors border-0 cursor-pointer disabled:opacity-50"
+                        >
+                          {isSavingResendConfig ? "Encrypting & Saving..." : "Save Resend Config"}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
                 ) : (
                   /* GEMINI DRAWER CONTENT */
                   <div className="space-y-6">
@@ -1812,6 +2189,25 @@ export function IntegrationsTab() {
                       <>
                         <Trash2 className="w-4 h-4" />
                         Disconnect Gemini AI
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {drawerType === "resend" && resendStatus.isConfigured && (
+                <div className="pt-6 border-t border-divider mt-auto">
+                  <button
+                    onClick={handleDisconnectResend}
+                    disabled={isDisconnectingResend}
+                    className="w-full flex items-center justify-center gap-2 h-12 border border-danger/25 text-danger/80 hover:text-white hover:bg-danger hover:border-transparent font-bold rounded-xl text-[12px] uppercase tracking-widest transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    {isDisconnectingResend ? (
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <>
+                        <Trash2 className="w-4 h-4" />
+                        Disconnect Resend Email
                       </>
                     )}
                   </button>
