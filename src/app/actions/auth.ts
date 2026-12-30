@@ -13,6 +13,8 @@ import { v4 as uuidv4 } from "uuid";
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { sendEmail } from "@/lib/email/resend";
+import { PasswordResetEmail } from "@/emails/PasswordResetEmail";
 
 /**
  * Server Action to register a new user.
@@ -223,136 +225,54 @@ export async function requestPasswordResetAction(formData: any) {
       isUsed: false,
     });
 
-    // 5. Create simulated email HTML content
-    const emailHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>Reset Your Quantum Blaze Password</title>
-  <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0B0F19;
-      color: #F8FAFC;
-      margin: 0;
-      padding: 40px 20px;
-    }
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      background-color: #111827;
-      border: 1px solid #1F2937;
-      border-radius: 16px;
-      padding: 40px;
-      box-: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-    }
-    .logo {
-      color: #10B981;
-      font-size: 24px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    h1 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-top: 0;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #9CA3AF;
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    .otp-card {
-      background-color: #1F2937;
-      border: 1px solid #374151;
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .otp-code {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: 0.25em;
-      color: #10B981;
-      margin: 0;
-    }
-    .btn-container {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    .btn {
-      display: inline-block;
-      background-color: #10B981;
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 12px 32px;
-      border-radius: 8px;
-      transition: background-color 0.2s;
-    }
-    .footer {
-      font-size: 11px;
-      color: #4B5563;
-      text-align: center;
-      border-top: 1px solid #1F2937;
-      padding-top: 20px;
-      margin-top: 30px;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="logo">QUANTUM BLAZE</div>
-    <h1>Password Reset Request</h1>
-    <p>Hi ${user.name}, we received a request to reset your password. Use the secure verification code below to complete your reset. This code will expire in 15 minutes.</p>
-    
-    <div class="otp-card">
-      <p style="margin-bottom: 8px; font-size: 12px; color: #6B7280; text-transform: uppercase; tracking: 0.05em;">Your OTP Code</p>
-      <div class="otp-code">${otpCode}</div>
-    </div>
-    
-    <div class="btn-container">
-      <a href="http://localhost:3000/forgot-password?email=${encodeURIComponent(email)}&otp=${otpCode}" class="btn">Verify and Reset Password</a>
-    </div>
-    
-    <p style="font-size: 12px; color: #4B5563;">If you didn't request a password reset, you can safely ignore this email.</p>
-    
-    <div class="footer">
-      Quantum Blaze ERP · Secure Identity Services · System Operations
-    </div>
-  </div>
-</body>
-</html>
-      `;
+    const appBaseUrl =
+      process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const resetUrl = `${appBaseUrl}/forgot-password?email=${encodeURIComponent(user.email)}&otp=${otpCode}`;
 
-    // Save email template locally so developer can view it easily!
+    // 5. Send real email via Resend TSX template
+    const emailResult = await sendEmail({
+      to: user.email,
+      subject: "Reset Your Quantum Blaze Password",
+      react: PasswordResetEmail({
+        name: user.name,
+        email: user.email,
+        otpCode,
+        resetUrl,
+      }),
+    });
+
+    if (emailResult.success) {
+      console.log(
+        `[QB-AUTH] Password reset email sent via Resend to ${user.email} (ID: ${emailResult.id})`
+      );
+      return { success: true, email: user.email };
+    }
+
+    if (!emailResult.notConfigured) {
+      return {
+        success: false,
+        error: emailResult.error || "Failed to send password reset email.",
+      };
+    }
+
+    // Fallback simulator ONLY when Resend API key is not configured yet
+    console.warn(
+      "[QB-AUTH] Resend API key not configured. Falling back to local email simulator."
+    );
     const emailDir = path.join(process.cwd(), "public", "emails");
     if (!fs.existsSync(emailDir)) {
       fs.mkdirSync(emailDir, { recursive: true });
     }
-    fs.writeFileSync(path.join(emailDir, "last-reset-email.html"), emailHtml);
+    fs.writeFileSync(
+      path.join(emailDir, "last-reset-email.html"),
+      `<p>Hi ${user.name}, your OTP code is <strong>${otpCode}</strong>. <a href="${resetUrl}">Verify and Reset Password</a></p>`
+    );
 
-    // Print a gorgeous console card for developer convenience
     console.log("\n" + "═".repeat(60));
-    console.log("🔐 [QB-AUTH] PASSWORD RESET SIMULATOR");
+    console.log("🔐 [QB-AUTH] PASSWORD RESET SIMULATOR (Resend not configured)");
     console.log(`👤 Recipient: ${user.name} (${user.email})`);
     console.log(`🔑 Secure Code: [ ${otpCode} ]`);
-    console.log(
-      `🔗 Reset Link: http://localhost:3000/forgot-password?email=${encodeURIComponent(user.email)}&otp=${otpCode}`
-    );
-    console.log("📂 E-Mail saved to: public/emails/last-reset-email.html");
+    console.log(`🔗 Reset Link: ${resetUrl}`);
     console.log("═".repeat(60) + "\n");
 
     return { success: true, email: user.email };
