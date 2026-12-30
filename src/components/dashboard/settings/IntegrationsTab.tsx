@@ -1087,7 +1087,8 @@ export function IntegrationsTab() {
                 integration.id !== "pusher" &&
                 integration.id !== "gemini" &&
                 integration.id !== "github" &&
-                integration.id !== "browser_push"
+                integration.id !== "browser_push" &&
+                integration.id !== "resend"
               }
               className={cn(
                 "mt-8 flex items-center justify-between w-full p-4 rounded-xl bg-page-bg border border-divider group-hover:border-accent/50 transition-all cursor-pointer",
@@ -1096,6 +1097,7 @@ export function IntegrationsTab() {
                   integration.id !== "gemini" &&
                   integration.id !== "github" &&
                   integration.id !== "browser_push" &&
+                  integration.id !== "resend" &&
                   "opacity-50 cursor-not-allowed"
               )}
             >
@@ -1187,6 +1189,20 @@ export function IntegrationsTab() {
                         </h3>
                         <p className="text-[11px] text-text-muted uppercase tracking-widest font-bold">
                           Repository Sync Settings
+                        </p>
+                      </div>
+                    </div>
+                  ) : drawerType === "resend" ? (
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-600">
+                        <Mail className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-text-primary">
+                          Resend Email
+                        </h3>
+                        <p className="text-[11px] text-text-muted uppercase tracking-widest font-bold">
+                          Transactional Email Settings
                         </p>
                       </div>
                     </div>
